@@ -1,6 +1,4 @@
-# Stage 0 scaffold: Postgres and Nginx only.
-# Layout-agnostic: lives at repo root, works whether services end up in a monorepo or elsewhere.
-# Repo layout, Java build tool, and frontend framework are still open (see docs/plan.md).
+# Infra (Postgres, Redis) always. API and Nginx (with the built frontend) under the "app" profile.
 services:
   postgres:
     image: postgres:16
@@ -32,13 +30,38 @@ services:
       timeout: 3s
       retries: 10
 
+  # The app services below only start with the "app" profile: docker compose --profile app up -d --build
+  # Day to day you can skip them and run the API and web dev server on the host instead.
+  api:
+    profiles: ["app"]
+    build: ./api
+    env_file: .env
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-driftline}
+      REDIS_HOST: redis
+      # The browser reaches the app through Nginx on host port 8081.
+      FRONTEND_URL: http://localhost:8081
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8082 && printf \"GET /actuator/health HTTP/1.0\\r\\n\\r\\n\" >&3 && grep -q UP <&3'"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
   nginx:
-    image: nginx:1.27
+    profiles: ["app"]
+    build:
+      context: .
+      dockerfile: nginx/Dockerfile
     ports:
       - "8081:80"
-    volumes:
-      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
-    # No upstreams yet: frontend and API do not exist (Stage 1).
+    depends_on:
+      - api
 
 volumes:
   pgdata:
