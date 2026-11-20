@@ -99,7 +99,7 @@ Stages 0 and 1 can overlap. Stage 6 is deliberately late and optional until user
 **Decisions needed**
 - Registry format and where it lives (file in repo vs table)
 - How the collector writes to the Java side (direct Postgres, queue, or API). Listed as open in `architecture.md`
-- First 3 vendors (prefer ones with public OpenAPI specs)
+- First 3 vendors (prefer ones with public OpenAPI specs). Research done, see `research/vendor-sources.md`. The pick is still open
 - LLM provider and where its output is stored
 
 **Exit criteria**
