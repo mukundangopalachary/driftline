@@ -69,6 +69,19 @@ class AuthFlowTests {
 	}
 
 	@Test
+	void cookieAuthenticatedPostWithoutCsrfHeaderIs403() throws Exception {
+		User user = newUser(users);
+		String token = accessTokens.issue(user.getId()).value();
+
+		// Spring skips its own CSRF check when the bearer resolver finds a token, so ours must catch this.
+		mvc.perform(post("/api/auth/logout-all").cookie(access(token))).andExpect(status().isForbidden());
+		mvc.perform(post("/api/auth/logout-all").cookie(access(token), new jakarta.servlet.http.Cookie("XSRF-TOKEN", "a"))
+				.header("X-XSRF-TOKEN", "b"))
+			.andExpect(status().isForbidden());
+		mvc.perform(postWithCsrf("/api/auth/logout-all", access(token))).andExpect(status().isNoContent());
+	}
+
+	@Test
 	void noCookieIs401() throws Exception {
 		mvc.perform(get("/api/auth/me")).andExpect(status().isUnauthorized());
 	}

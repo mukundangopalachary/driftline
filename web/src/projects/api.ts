@@ -1,0 +1,99 @@
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { apiFetch } from '../lib/api.ts'
+
+export type Vendor = { id: string; slug: string; name: string }
+export type Project = { id: string; name: string; createdAt: string; declaredCount: number }
+export type Usage = {
+  id: string
+  vendorId: string
+  vendorSlug: string
+  vendorName: string
+  apiVersion: string
+}
+
+/** Error with the HTTP status, so screens can tell "already exists" (409) from other failures. */
+export class ApiError extends Error {
+  status: number
+  constructor(status: number, message: string) {
+    super(message)
+    this.status = status
+  }
+}
+
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const response = await apiFetch(path, init)
+  if (!response.ok) {
+    let message = `Request failed (${response.status})`
+    try {
+      const body = (await response.json()) as { message?: string }
+      if (body.message) message = body.message
+    } catch {
+      // Not JSON. Keep the generic message.
+    }
+    throw new ApiError(response.status, message)
+  }
+  return response.status === 204 ? (undefined as T) : ((await response.json()) as T)
+}
+
+const json = (method: string, body: unknown): RequestInit => ({
+  method,
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(body),
+})
+
+export const useVendors = () =>
+  useQuery({
+    queryKey: ['vendors'],
+    queryFn: () => request<Vendor[]>('/api/vendors'),
+    staleTime: 300_000,
+  })
+
+export const useProjects = () =>
+  useQuery({ queryKey: ['projects'], queryFn: () => request<Project[]>('/api/projects') })
+
+export const useProject = (id: string) =>
+  useQuery({
+    queryKey: ['projects', id],
+    queryFn: () => request<Project>(`/api/projects/${id}`),
+    retry: false,
+  })
+
+export const useUsage = (projectId: string) =>
+  useQuery({
+    queryKey: ['projects', projectId, 'usage'],
+    queryFn: () => request<Usage[]>(`/api/projects/${projectId}/usage`),
+  })
+
+export function useCreateProject() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (name: string) => request<Project>('/api/projects', json('POST', { name })),
+    onSuccess: () => client.invalidateQueries({ queryKey: ['projects'] }),
+  })
+}
+
+export function useDeleteProject() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (id: string) => request<void>(`/api/projects/${id}`, { method: 'DELETE' }),
+    onSuccess: () => client.invalidateQueries({ queryKey: ['projects'] }),
+  })
+}
+
+export function useDeclareUsage(projectId: string) {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (v: { vendorId: string; apiVersion: string }) =>
+      request<Usage>(`/api/projects/${projectId}/usage`, json('POST', v)),
+    onSuccess: () => client.invalidateQueries({ queryKey: ['projects'] }),
+  })
+}
+
+export function useRemoveUsage(projectId: string) {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (usageId: string) =>
+      request<void>(`/api/projects/${projectId}/usage/${usageId}`, { method: 'DELETE' }),
+    onSuccess: () => client.invalidateQueries({ queryKey: ['projects'] }),
+  })
+}

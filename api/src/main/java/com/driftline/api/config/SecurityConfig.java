@@ -4,6 +4,7 @@ import com.driftline.api.auth.AccessTokenService;
 import com.driftline.api.auth.AuthCookies;
 import com.driftline.api.auth.CookieBearerTokenResolver;
 import com.driftline.api.auth.CsrfCookieFilter;
+import com.driftline.api.auth.CsrfEnforcementFilter;
 import com.driftline.api.auth.OAuthLoginSuccessHandler;
 import com.driftline.api.auth.RateLimitFilter;
 import com.driftline.api.auth.RefreshTokenService;
@@ -37,13 +38,14 @@ public class SecurityConfig {
 	SecurityFilterChain securityFilterChain(HttpSecurity http, UserService users, AccessTokenService accessTokens,
 			RefreshTokenService refreshTokens, RevocationService revocation, AuthCookies cookies,
 			StringRedisTemplate redis, AppProperties props) throws Exception {
+		CookieCsrfTokenRepository csrfRepository = CookieCsrfTokenRepository.withHttpOnlyFalse();
 		http
 			// IF_REQUIRED, not STATELESS: the OAuth login handshake keeps its state value in a short-lived
 			// session. The success handler invalidates it. Nothing else creates a session.
 			.sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
 			// Plain handler, not the default XOR one, so the frontend can send the cookie value as the header.
 			.csrf(csrf -> csrf
-				.csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
+				.csrfTokenRepository(csrfRepository)
 				.csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler()))
 			.authorizeHttpRequests(auth -> auth
 				.requestMatchers("/actuator/health/**").permitAll()
@@ -67,6 +69,8 @@ public class SecurityConfig {
 			// We never replay (the success handler redirects to the frontend), so it would only create sessions.
 			.requestCache(cache -> cache.disable())
 			.addFilterAfter(new CsrfCookieFilter(), BasicAuthenticationFilter.class)
+			// Spring skips its CSRF check for cookie-authenticated requests. This filter closes that gap.
+			.addFilterBefore(new CsrfEnforcementFilter(csrfRepository), BearerTokenAuthenticationFilter.class)
 			.addFilterAfter(
 				new RateLimitFilter(redis, revocation, cookies, props.rateLimit().requestsPerMinute()),
 				BearerTokenAuthenticationFilter.class);

@@ -24,6 +24,7 @@ API changelog watcher. Watches third-party APIs a team depends on, diffs their s
 - CVE catalog is a non-goal
 - Postgres is the system of record. No further datastore until a measured problem needs one. One exception, chosen by the owner: Redis for token state only, the JWT blacklist, refresh-token cache and rate-limit counters (`docs/decisions/0012-redis-token-blacklist.md`)
 - Schema conventions: `docs/decisions/0013-schema-conventions.md`. Frontend stack: `docs/decisions/0014-frontend-stack.md`
+- Vendor registry: curated table seeded by migration, declared usage per project (`docs/decisions/0016-vendor-registry-and-declared-usage.md`)
 - Monorepo, one folder per service: `api/`, `scan/`, `aggregator/`, `collector/`, `web/`. Compose and `nginx/` at root (`docs/decisions/0004-monorepo.md`)
 
 ## Commands

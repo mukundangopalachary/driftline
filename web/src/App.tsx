@@ -1,7 +1,9 @@
-import { Link, Route, Routes } from 'react-router'
+import { Link, Navigate, Outlet, Route, Routes } from 'react-router'
 import { useCurrentUser, useLogout } from './auth/useAuth.ts'
 import HomePage from './pages/HomePage.tsx'
 import LoginPage from './pages/LoginPage.tsx'
+import ProjectPage from './pages/ProjectPage.tsx'
+import ProjectsPage from './pages/ProjectsPage.tsx'
 
 function UserMenu() {
   const { data: user, isPending } = useCurrentUser()
@@ -30,6 +32,13 @@ function UserMenu() {
   )
 }
 
+/** Pages that need a signed-in user. Signed-out visitors go to the login page. */
+function RequireLogin() {
+  const { data: user, isPending } = useCurrentUser()
+  if (isPending) return null
+  return user ? <Outlet /> : <Navigate to="/login" replace />
+}
+
 export default function App() {
   return (
     <div className="min-h-screen bg-white text-slate-900">
@@ -45,6 +54,10 @@ export default function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/login" element={<LoginPage />} />
+          <Route element={<RequireLogin />}>
+            <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/projects/:projectId" element={<ProjectPage />} />
+          </Route>
         </Routes>
       </main>
     </div>

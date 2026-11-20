@@ -125,3 +125,7 @@ What the code in `api/` does, including choices made while building it.
 - Manual revoke tool for the operator.
 - Purging expired refresh token rows from Postgres. They stay until the user logs out. Harmless for now, add a scheduled cleanup later.
 - Unauthenticated rate limits (owner will ask).
+
+## CSRF gap found and fixed (2026-11-20)
+
+Spring Security's resource-server setup turns CSRF protection off for any request where the bearer token resolver finds a token. It assumes the token is in an `Authorization` header. Ours is in a cookie the browser sends automatically, so every request with the access cookie skipped CSRF, which defeated the CSRF decision above. Found when a new endpoint test posted without the header and got 201. Fixed with `CsrfEnforcementFilter`, which checks the `X-XSRF-TOKEN` header against the `XSRF-TOKEN` cookie on every non-safe request. Covered by tests in `AuthFlowTests` and `ProjectApiTests`.

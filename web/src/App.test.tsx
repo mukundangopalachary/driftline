@@ -43,6 +43,12 @@ describe('App, signed out', () => {
     expect(await screen.findByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/login')
   })
 
+  it('sends a signed-out visitor from a projects page to login', async () => {
+    signedOut()
+    renderApp('/projects')
+    expect(await screen.findByRole('link', { name: 'Sign in with GitHub' })).toBeInTheDocument()
+  })
+
   it('login page links to the GitHub login on the API', async () => {
     signedOut()
     renderApp('/login')
@@ -65,6 +71,7 @@ describe('App, signed in', () => {
   it('shows the user and signs out', async () => {
     fetchMock.mockImplementation(async (input) => {
       if (String(input) === '/api/auth/me') return json(me)
+      if (String(input) === '/api/projects') return json([])
       return new Response(null, { status: 204 }) // logout
     })
     renderApp('/')
@@ -77,10 +84,12 @@ describe('App, signed in', () => {
   })
 
   it('sends a signed-in user away from the login page', async () => {
-    fetchMock.mockImplementation(async () => json(me))
+    fetchMock.mockImplementation(async (input) =>
+      String(input) === '/api/projects' ? json([]) : json(me),
+    )
     renderApp('/login')
 
-    expect(await screen.findByRole('heading', { name: 'Driftline' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Projects' })).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'Sign in with GitHub' })).not.toBeInTheDocument()
   })
 })

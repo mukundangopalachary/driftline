@@ -56,7 +56,7 @@ Stages 0 and 1 can overlap. Stage 6 is deliberately late and optional until user
 
 ## Stage 1: Core skeleton
 
-> Progress 2026-11-18: `api/` and `web/` scaffolded and verified. **Auth flow built**: GitHub OAuth login, ES256 JWT access tokens and refresh tokens in httpOnly cookies, CSRF, revocation and blacklist in Redis, rate limit, logout and logout-all, plus the frontend sign-in, sign-out and silent refresh. 32 API tests and 10 web tests pass. Not yet run against real GitHub (needs the owner's OAuth app, see `decisions/0011`). Not built yet: Postgres schema for projects, vendors and declared usage, the declare screen, Nginx routing to API and web, CI.
+> Progress 2026-11-18: `api/` and `web/` scaffolded and verified. **Auth flow built**: GitHub OAuth login, ES256 JWT access tokens and refresh tokens in httpOnly cookies, CSRF, revocation and blacklist in Redis, rate limit, logout and logout-all, plus the frontend sign-in, sign-out and silent refresh. 32 API tests and 10 web tests pass. Verified with real GitHub login by the owner (2026-11-20). **Projects built** (2026-11-20): schema, API, project list and declare screens (`decisions/0016`). 46 API tests and 17 web tests pass. Not built yet: Nginx routing to API and web, CI, a full end-to-end pass of the exit criteria in the browser.
 
 **Goal:** A logged-in user can create a project and declare the APIs and versions they use.
 
@@ -70,7 +70,7 @@ Stages 0 and 1 can overlap. Stage 6 is deliberately late and optional until user
 **Decisions needed**
 - ~~Auth approach~~ decided: GitHub OAuth, see `decisions/0006-github-oauth-auth.md`. JWT access tokens (1 day) with refresh tokens (30 days, Redis and Postgres), revocation and a Redis blacklist (`0009`, `0012`), plain OAuth app (`0011`). Signing: ES256 with Docker secrets (`0015`). Refresh token: opaque base64, replaced at expiry, httpOnly cookie (`0009`). CSRF token, forced logout on excessive requests (`0009`). The 14-day inactivity rule is deferred to near the end of the project. Dev keys via openssl in git-ignored `.env` (`0015`). Refresh token hashed in storage, both tokens in httpOnly cookies, Spring Security CSRF, 300 req/min forced-logout limit, 7 revocation triggers (`0009`). Rate limit applies to authenticated endpoints only. Rate counters live in Redis (`0012`). Still open: key rotation
 - ~~Schema conventions~~ decided: `0013`. Migration tool: Flyway, `decisions/0007-flyway-migrations.md`
-- Vendor registry shape (shared with Stage 2)
+- ~~Vendor registry shape~~ decided: curated table seeded by migration, `decisions/0016`. Stage 2 may extend it
 
 **Exit criteria**
 - Create account, project, and declare 3 vendors end to end through the UI
