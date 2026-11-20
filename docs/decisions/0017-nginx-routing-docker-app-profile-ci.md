@@ -15,7 +15,7 @@
 
 ## Login through the Docker stack
 
-The GitHub OAuth app allows one callback URL, currently `http://localhost:5173/...` (`0011`). Through Nginx the API asks GitHub to return to `http://localhost:8081/api/auth/oauth2/callback/github`, so GitHub login on `:8081` fails until that URL is registered, either by editing the OAuth app or by creating a second one for the Docker stack. Not done. Everything else about the stack (pages, deep links, proxying, the redirect URL) was checked with curl.
+Through Nginx the API asks GitHub to return to `http://localhost:8081/api/auth/oauth2/callback/github`. The GitHub OAuth app lists up to 10 redirect URIs (seen on the app's settings page, 2026-11-20), and wildcard matching lets any path under a listed URI through. So the owner added `http://localhost:8081` as a second redirect URI next to `http://localhost:5173`, and one app serves both setups. An earlier version of this record wrongly said an OAuth app has one callback URL.
 
 ## CI
 
