@@ -16,7 +16,7 @@ Vendors are a **curated `vendors` table, seeded by a Flyway migration**. Users p
 - Seed list (starting point only): Stripe, GitHub, Twilio, SendGrid, Slack, Shopify, OpenAI, Anthropic. Chosen as well-known names. **Not verified** whether each publishes a public OpenAPI spec or a usable changelog. Stage 2 picks the first monitored vendors after checking.
 - API (all need login and CSRF on writes): `GET /api/vendors`, `GET/POST /api/projects`, `GET/DELETE /api/projects/{id}`, `GET/POST /api/projects/{id}/usage`, `DELETE /api/projects/{id}/usage/{usageId}`.
 - Another user's project returns 404, same as a missing one, so ids cannot be probed.
-- Vendors are read-only through the API. Adding one means a new migration for now.
+- Vendors are read-only through the API.
 
 ## Decided later, 2026-11-20 (owner)
 
@@ -37,8 +37,12 @@ Vendors are a **curated `vendors` table, seeded by a Flyway migration**. Users p
 
 Shopify also has an unstable version and release candidates. Their handles were not verified, so they are rejected for now. Rules are in migration V4. The patterns are shaped by what the docs show, so a vendor changing its scheme means a new migration.
 
+## Adding vendors: keep migrations (owner, 2026-11-20)
+
+New vendors and version rules are added as Flyway migrations. Rejected for now: a registry file synced at startup, an admin screen, collector-fed. Reason: few vendors, and an admin screen is the over-building the plan warns about. Revisit when Stage 2 decides its source registry format. The table stays the same, so switching later needs no data migration. Cost accepted: each vendor or rule change needs a deploy.
+
 ## Open
 
 - Vendors with no verified rule (Twilio, SendGrid, Slack). OpenAI's rule needs a firmer source.
-- How vendors and their version rules get added without a migration once there are many. Options listed to the owner, none chosen.
+- Revisit how vendors are added once Stage 2 picks its registry format.
 - Per-user limit on declarations (none now).
