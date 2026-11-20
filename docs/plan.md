@@ -56,6 +56,8 @@ Stages 0 and 1 can overlap. Stage 6 is deliberately late and optional until user
 
 ## Stage 1: Core skeleton
 
+> Status: CLOSED 2026-11-20 except that CI has not run on GitHub yet. Auth leftovers moved to the TODO list at the end of this file.
+
 > Progress 2026-11-18: `api/` and `web/` scaffolded and verified. **Auth flow built**: GitHub OAuth login, ES256 JWT access tokens and refresh tokens in httpOnly cookies, CSRF, revocation and blacklist in Redis, rate limit, logout and logout-all, plus the frontend sign-in, sign-out and silent refresh. 32 API tests and 10 web tests pass. Verified with real GitHub login by the owner (2026-11-20). **Projects built** (2026-11-20): schema, API, project list and declare screens (`decisions/0016`). API and web tests pass (49 and 19). Declared versions are validated per vendor and may be unknown, 3 projects per user max. **Nginx routing, API and web images, and CI written** (`decisions/0017`). The stack was checked with curl through Nginx on 8081. CI has not run on GitHub yet. GitHub login through 8081 needs its callback URL registered. Owner confirmed in the browser (2026-11-20) that signing in and adding vendors to a project works.
 
 **Goal:** A logged-in user can create a project and declare the APIs and versions they use.
@@ -246,3 +248,22 @@ Stages 0 and 1 can overlap. Stage 6 is deliberately late and optional until user
 - RabbitMQ consumer timeout and heartbeat for long scans
 - Runtime collection method
 - First scan language
+
+---
+
+## TODO (later, not tied to a stage yet)
+
+Auth leftovers from Stage 1. Details in `decisions/0009-jwt-sessions.md`. The owner picks when and where each one goes.
+
+- **14-day inactivity rule.** Owner deferred it to near the end of the project. Includes the definition of a "visit" and daily activity tracking.
+- **Account deletion.** Endpoint and a confirm step in the UI. The database already cascades to tokens and projects, and the revoke-all call exists. Overlaps with the Stage 5 retention and deletion policy.
+- **Manual revoke tool.** Lets the operator sign out one user whose account may be compromised. No admin role exists, so the form (script, command, or screen) is undecided.
+- **Purge expired refresh tokens.** Old rows stay in Postgres until the user logs out. Needs a scheduled cleanup.
+- **Rate limits on unauthenticated endpoints.** Login, refresh and the OAuth callback have none. The owner will say if they want it. Overlaps with Stage 5.
+
+Other loose ends:
+
+- CI has not run on GitHub. Push, then fix anything it finds.
+- Vendors with no verified version format (Twilio, SendGrid, Slack), and OpenAI's rule needs a firmer source (`decisions/0016`).
+- Postgres 16 vs 18 and Java 27 vs LTS 25 are open.
+- Hosting is open.
