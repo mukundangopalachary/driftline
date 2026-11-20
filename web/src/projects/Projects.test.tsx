@@ -7,8 +7,8 @@ import App from '../App.tsx'
 
 const fetchMock = vi.fn<typeof fetch>()
 const me = { id: 'u1', githubLogin: 'octocat', name: 'Octo Cat', avatarUrl: null }
-const stripe = { id: 'v1', slug: 'stripe', name: 'Stripe' }
-const github = { id: 'v2', slug: 'github', name: 'GitHub' }
+const stripe = { id: 'v1', slug: 'stripe', name: 'Stripe', versionHint: '2024-09-30.acacia' }
+const github = { id: 'v2', slug: 'github', name: 'GitHub', versionHint: '2022-11-28' }
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
@@ -78,6 +78,20 @@ describe('projects list', () => {
     expect(fetchMock.mock.calls.some((c) => c[1]?.method === 'POST')).toBe(false)
   })
 
+  it('explains the 3 project limit', async () => {
+    fetchMock.mockImplementation(async (input, init) => {
+      const url = String(input)
+      if (url === '/api/auth/me') return json(me)
+      if (url === '/api/projects' && init?.method === 'POST') return json({}, 422)
+      return json([])
+    })
+    renderApp('/projects')
+
+    await userEvent.type(await screen.findByLabelText('Project name'), 'Fourth')
+    await userEvent.click(screen.getByRole('button', { name: 'Create project' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('at most 3 projects')
+  })
+
   it('explains a duplicate name', async () => {
     fetchMock.mockImplementation(async (input, init) => {
       const url = String(input)
@@ -144,19 +158,61 @@ describe('declare dependencies', () => {
     expect(await screen.findByText('Nothing declared yet.')).toBeInTheDocument()
   })
 
-  it('requires a vendor and a version', async () => {
-    fetchMock.mockImplementation(async (input) => {
+  it('requires a vendor but not a version, and sends a blank version as unknown', async () => {
+    let posted: unknown = null
+    fetchMock.mockImplementation(async (input, init) => {
       const url = String(input)
       if (url === '/api/auth/me') return json(me)
       if (url === '/api/vendors') return json([stripe])
       if (url === '/api/projects/p1') return json(project)
+      if (url === '/api/projects/p1/usage' && init?.method === 'POST') {
+        posted = JSON.parse(String(init.body))
+        return json(
+          {
+            id: 'u1',
+            vendorId: 'v1',
+            vendorSlug: 'stripe',
+            vendorName: 'Stripe',
+            apiVersion: null,
+          },
+          201,
+        )
+      }
       return json([])
     })
     renderApp('/projects/p1')
 
     await userEvent.click(await screen.findByRole('button', { name: 'Declare' }))
-    const alerts = await screen.findAllByRole('alert')
-    expect(alerts.map((a) => a.textContent)).toEqual(['Choose a vendor', 'Enter the API version'])
+    expect((await screen.findAllByRole('alert')).map((a) => a.textContent)).toEqual([
+      'Choose a vendor',
+    ])
+
+    await userEvent.selectOptions(screen.getByLabelText('Vendor'), 'v1')
+    expect(screen.getByLabelText('API version')).toHaveAttribute(
+      'placeholder',
+      'API version, e.g. 2024-09-30.acacia',
+    )
+    await userEvent.click(screen.getByRole('button', { name: 'Declare' }))
+    await vi.waitFor(() => expect(posted).toEqual({ vendorId: 'v1', apiVersion: '' }))
+  })
+
+  it('explains a version the API rejects using the vendor hint', async () => {
+    fetchMock.mockImplementation(async (input, init) => {
+      const url = String(input)
+      if (url === '/api/auth/me') return json(me)
+      if (url === '/api/vendors') return json([stripe])
+      if (url === '/api/projects/p1') return json(project)
+      if (url === '/api/projects/p1/usage' && init?.method === 'POST') return json({}, 400)
+      return json([])
+    })
+    renderApp('/projects/p1')
+
+    await userEvent.selectOptions(await screen.findByLabelText('Vendor'), 'v1')
+    await userEvent.type(screen.getByLabelText('API version'), 'v1')
+    await userEvent.click(screen.getByRole('button', { name: 'Declare' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Stripe versions look like 2024-09-30.acacia',
+    )
   })
 
   it('shows not found for a project that is not yours', async () => {

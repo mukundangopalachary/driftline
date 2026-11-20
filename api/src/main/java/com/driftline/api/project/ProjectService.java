@@ -1,5 +1,6 @@
 package com.driftline.api.project;
 
+import com.driftline.api.config.AppProperties;
 import com.driftline.api.vendor.Vendor;
 import com.driftline.api.vendor.VendorRepository;
 import java.util.List;
@@ -21,7 +22,11 @@ public class ProjectService {
 	private final DeclaredUsageRepository usages;
 	private final VendorRepository vendors;
 
-	public ProjectService(ProjectRepository projects, DeclaredUsageRepository usages, VendorRepository vendors) {
+	private final int maxProjects;
+
+	public ProjectService(ProjectRepository projects, DeclaredUsageRepository usages, VendorRepository vendors,
+			AppProperties props) {
+		this.maxProjects = props.limits().maxProjectsPerUser();
 		this.projects = projects;
 		this.usages = usages;
 		this.vendors = vendors;
@@ -43,6 +48,10 @@ public class ProjectService {
 		if (projects.existsByUserIdAndName(userId, trimmed)) {
 			throw new ResponseStatusException(HttpStatus.CONFLICT, "You already have a project with that name");
 		}
+		if (projects.countByUserId(userId) >= maxProjects) {
+			throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_ENTITY,
+					"Project limit reached (" + maxProjects + ")");
+		}
 		return projects.saveAndFlush(new Project(userId, trimmed));
 	}
 
@@ -60,8 +69,13 @@ public class ProjectService {
 		get(userId, projectId);
 		Vendor vendor = vendors.findById(vendorId)
 			.orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "Unknown vendor"));
-		String version = apiVersion.trim();
-		if (usages.existsByProjectIdAndVendorIdAndApiVersion(projectId, vendorId, version)) {
+		// Blank means the version is unknown. It is stored as null.
+		String version = apiVersion == null || apiVersion.isBlank() ? null : apiVersion.trim();
+		if (version != null && !vendor.acceptsVersion(version)) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+					vendor.getName() + " versions look like " + vendor.getVersionHint());
+		}
+		if (usages.existsDeclared(projectId, vendorId, version)) {
 			throw new ResponseStatusException(HttpStatus.CONFLICT, "Already declared");
 		}
 		return usages.saveAndFlush(new DeclaredUsage(projectId, vendor, version));

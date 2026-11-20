@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useForm } from 'react-hook-form'
+import { useForm, useWatch } from 'react-hook-form'
 import { Link, useParams } from 'react-router'
 import { z } from 'zod'
 import {
@@ -13,7 +13,8 @@ import {
 
 const schema = z.object({
   vendorId: z.string().min(1, 'Choose a vendor'),
-  apiVersion: z.string().trim().min(1, 'Enter the API version').max(50, 'At most 50 characters'),
+  // Optional. Blank means the version is unknown.
+  apiVersion: z.string().trim().max(50, 'At most 50 characters'),
 })
 type Form = z.infer<typeof schema>
 
@@ -28,11 +29,15 @@ export default function ProjectPage() {
     register,
     handleSubmit,
     reset,
+    control,
     formState: { errors },
   } = useForm<Form>({
     resolver: zodResolver(schema),
     defaultValues: { vendorId: '', apiVersion: '' },
   })
+
+  const chosenVendorId = useWatch({ control, name: 'vendorId' })
+  const selectedVendor = vendors.data?.find((v) => v.id === chosenVendorId)
 
   if (project.isPending) return <p className="text-slate-600">Loading…</p>
   if (project.isError) {
@@ -51,9 +56,11 @@ export default function ProjectPage() {
   const declareError =
     declare.error instanceof ApiError && declare.error.status === 409
       ? 'Already declared with that version'
-      : declare.error
-        ? 'Could not save'
-        : null
+      : declare.error instanceof ApiError && declare.error.status === 400
+        ? `That version does not look right${selectedVendor?.versionHint ? `. ${selectedVendor.name} versions look like ${selectedVendor.versionHint}` : ''}`
+        : declare.error
+          ? 'Could not save'
+          : null
 
   return (
     <section>
@@ -62,7 +69,8 @@ export default function ProjectPage() {
       </Link>
       <h1 className="mt-2 text-2xl font-semibold">{project.data.name}</h1>
       <p className="mt-1 text-slate-600">
-        Declare each third-party API this project uses, and the version.
+        Declare each third-party API this project uses. The version is optional, leave it blank if
+        you do not know it.
       </p>
 
       <form
@@ -98,7 +106,11 @@ export default function ProjectPage() {
           </label>
           <input
             id="apiVersion"
-            placeholder="API version, e.g. v1"
+            placeholder={
+              selectedVendor?.versionHint
+                ? `API version, e.g. ${selectedVendor.versionHint}`
+                : 'API version (optional)'
+            }
             className="w-48 rounded border border-slate-300 px-3 py-1.5 text-sm"
             {...register('apiVersion')}
           />
@@ -128,11 +140,11 @@ export default function ProjectPage() {
           <li key={u.id} className="flex items-center justify-between px-4 py-3">
             <span>
               <span className="font-medium">{u.vendorName}</span>{' '}
-              <span className="text-slate-500">{u.apiVersion}</span>
+              <span className="text-slate-500">{u.apiVersion ?? 'version unknown'}</span>
             </span>
             <button
               type="button"
-              aria-label={`Remove ${u.vendorName} ${u.apiVersion}`}
+              aria-label={`Remove ${u.vendorName} ${u.apiVersion ?? 'version unknown'}`}
               disabled={remove.isPending}
               onClick={() => remove.mutate(u.id)}
               className="text-sm text-slate-500 hover:text-red-600 disabled:opacity-50"

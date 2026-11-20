@@ -14,7 +14,7 @@ import jakarta.persistence.Table;
 import java.time.Instant;
 import java.util.UUID;
 
-/** "This project uses vendor X at API version Y." The declared (first, least certain) kind of usage. */
+/** "This project uses vendor X at API version Y" (Y may be unknown). The declared (first, least certain) kind of usage. */
 @Entity
 @Table(name = "declared_usage")
 public class DeclaredUsage {
@@ -30,7 +30,7 @@ public class DeclaredUsage {
 	@JoinColumn(name = "vendor_id", nullable = false, updatable = false)
 	private Vendor vendor;
 
-	@Column(name = "api_version", nullable = false, updatable = false)
+	@Column(name = "api_version", updatable = false)
 	private String apiVersion;
 
 	@Column(name = "created_at", nullable = false, updatable = false)

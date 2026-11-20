@@ -27,9 +27,11 @@ export default function ProjectsPage() {
   const createError =
     create.error instanceof ApiError && create.error.status === 409
       ? 'You already have a project with that name'
-      : create.error
-        ? 'Could not create the project'
-        : null
+      : create.error instanceof ApiError && create.error.status === 422
+        ? 'You can have at most 3 projects. Delete one to add another.'
+        : create.error
+          ? 'Could not create the project'
+          : null
 
   return (
     <section>

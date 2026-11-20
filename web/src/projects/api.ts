@@ -1,14 +1,14 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { apiFetch } from '../lib/api.ts'
 
-export type Vendor = { id: string; slug: string; name: string }
+export type Vendor = { id: string; slug: string; name: string; versionHint: string | null }
 export type Project = { id: string; name: string; createdAt: string; declaredCount: number }
 export type Usage = {
   id: string
   vendorId: string
   vendorSlug: string
   vendorName: string
-  apiVersion: string
+  apiVersion: string | null
 }
 
 /** Error with the HTTP status, so screens can tell "already exists" (409) from other failures. */

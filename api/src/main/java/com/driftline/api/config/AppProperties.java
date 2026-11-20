@@ -16,7 +16,8 @@ public record AppProperties(
 		@Valid @NotNull Jwt jwt,
 		@NotNull Duration refreshTtl,
 		@Valid @NotNull Cookie cookie,
-		@Valid @NotNull RateLimit rateLimit) {
+		@Valid @NotNull RateLimit rateLimit,
+		@Valid @NotNull Limits limits) {
 
 	public record Jwt(
 			@NotBlank(message = "JWT_PRIVATE_KEY_B64 is not set. Run scripts/gen-dev-keys.sh") String privateKeyB64,
@@ -29,5 +30,8 @@ public record AppProperties(
 	}
 
 	public record RateLimit(@Positive int requestsPerMinute) {
+	}
+
+	public record Limits(@Positive int maxProjectsPerUser) {
 	}
 }

@@ -18,9 +18,27 @@ Vendors are a **curated `vendors` table, seeded by a Flyway migration**. Users p
 - Another user's project returns 404, same as a missing one, so ids cannot be probed.
 - Vendors are read-only through the API. Adding one means a new migration for now.
 
+## Decided later, 2026-11-20 (owner)
+
+- **Version is validated per vendor.** `vendors.version_pattern` (regex) and `version_hint` (example shown in the UI). A vendor with no rule accepts any text.
+- **Version may be left blank.** Blank means unknown, stored as null. Unknown can be declared once per vendor per project.
+- **At most 3 projects per user.** Setting `driftline.limits.max-projects-per-user`. The 4th gets 422. Deleting a project frees a slot. No limit on declarations yet.
+
+### Version formats (Claude's work, checked against vendor docs 2026-11-20)
+
+| Vendor | Rule | Source |
+|---|---|---|
+| Stripe | `YYYY-MM-DD`, optional `.codename` (`2024-09-30.acacia`) | docs.stripe.com/api-versions |
+| GitHub | `YYYY-MM-DD` (`2022-11-28`) | docs.github.com REST API versions |
+| Shopify | `YYYY-MM`, months 01, 04, 07, 10 only | shopify.dev API versioning |
+| Anthropic | `YYYY-MM-DD` (`2023-06-01`) | platform.claude.com API versioning |
+| OpenAI | `v<number>` (`v1`) | only a search snippet, weakly sourced |
+| Twilio, SendGrid, Slack | **not verified**, free text | |
+
+Shopify also has an unstable version and release candidates. Their handles were not verified, so they are rejected for now. Rules are in migration V4. The patterns are shaped by what the docs show, so a vendor changing its scheme means a new migration.
+
 ## Open
 
-- Whether `api_version` should be validated per vendor (for example Stripe's date versions) or stay free text.
-- Whether an unversioned vendor needs a blank or "latest" option.
-- How vendors get added without a migration once there are many (admin tool, or move to a file/collector-fed registry in Stage 2).
-- Per-user limits on projects and declarations (none now).
+- Vendors with no verified rule (Twilio, SendGrid, Slack). OpenAI's rule needs a firmer source.
+- How vendors and their version rules get added without a migration once there are many. Options listed to the owner, none chosen.
+- Per-user limit on declarations (none now).

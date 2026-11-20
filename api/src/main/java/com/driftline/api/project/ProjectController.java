@@ -26,7 +26,7 @@ public class ProjectController {
 	public record CreateProjectRequest(@NotBlank @Size(max = 100) String name) {
 	}
 
-	public record DeclareUsageRequest(@NotNull UUID vendorId, @NotBlank @Size(max = 50) String apiVersion) {
+	public record DeclareUsageRequest(@NotNull UUID vendorId, @Size(max = 50) String apiVersion) {
 	}
 
 	public record ProjectResponse(UUID id, String name, Instant createdAt, long declaredCount) {

@@ -23,6 +23,12 @@ public class Vendor {
 	@Column(nullable = false)
 	private String name;
 
+	@Column(name = "version_pattern")
+	private String versionPattern;
+
+	@Column(name = "version_hint")
+	private String versionHint;
+
 	protected Vendor() {
 	}
 
@@ -32,6 +38,15 @@ public class Vendor {
 
 	public String getSlug() {
 		return slug;
+	}
+
+	public String getVersionHint() {
+		return versionHint;
+	}
+
+	/** True when the version fits this vendor's known format. Vendors with no known rule accept any text. */
+	public boolean acceptsVersion(String version) {
+		return versionPattern == null || version.matches(versionPattern);
 	}
 
 	public String getName() {

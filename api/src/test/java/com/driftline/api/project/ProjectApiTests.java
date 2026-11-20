@@ -59,12 +59,19 @@ class ProjectApiTests {
 		return com.jayway.jsonpath.JsonPath.read(body, "$.id");
 	}
 
+	private UUID vendor(String slug) {
+		return vendors.findAllByOrderByNameAsc().stream().filter(v -> v.getSlug().equals(slug)).findFirst()
+			.orElseThrow().getId();
+	}
+
+	/** Slack has no verified version format, so it accepts any text. */
 	private UUID anyVendor() {
-		return vendors.findAllByOrderByNameAsc().getFirst().getId();
+		return vendor("slack");
 	}
 
 	private String declareBody(UUID vendorId, String version) {
-		return "{\"vendorId\":\"" + vendorId + "\",\"apiVersion\":\"" + version + "\"}";
+		String v = version == null ? "null" : "\"" + version + "\"";
+		return "{\"vendorId\":\"" + vendorId + "\",\"apiVersion\":" + v + "}";
 	}
 
 	// ---- vendors ----
@@ -214,7 +221,7 @@ class ProjectApiTests {
 				.content(declareBody(UUID.randomUUID(), "v1")))
 			.andExpect(status().isBadRequest());
 		mvc.perform(withAuth(post(url), me).contentType(MediaType.APPLICATION_JSON)
-				.content(declareBody(anyVendor(), "  ")))
+				.content(declareBody(anyVendor(), "x".repeat(51))))
 			.andExpect(status().isBadRequest());
 		mvc.perform(withAuth(post(url), me).contentType(MediaType.APPLICATION_JSON)
 				.content("{\"apiVersion\":\"v1\"}"))
@@ -240,5 +247,61 @@ class ProjectApiTests {
 		users.deleteById(me.user().getId());
 		users.flush();
 		assertThat(projects.findById(UUID.fromString(id))).isEmpty();
+	}
+
+	// ---- per-vendor versions, unknown version, project limit ----
+
+	@Test
+	void versionMustMatchTheVendorsFormat() throws Exception {
+		Login me = login();
+		String url = "/api/projects/" + createProject(me, "Formats") + "/usage";
+		String[][] cases = {
+			{"stripe", "2024-09-30.acacia", "201"}, {"stripe", "2020-08-27", "201"}, {"stripe", "v1", "400"},
+			{"github", "2022-11-28", "201"}, {"github", "2022-11", "400"},
+			{"shopify", "2025-01", "201"}, {"shopify", "2025-02", "400"},
+			{"anthropic", "2023-06-01", "201"}, {"anthropic", "latest", "400"},
+			{"openai", "v1", "201"}, {"openai", "1", "400"},
+			{"slack", "whatever 7", "201"},
+		};
+		for (String[] c : cases) {
+			mvc.perform(withAuth(post(url), me).contentType(MediaType.APPLICATION_JSON)
+					.content(declareBody(vendor(c[0]), c[1])))
+				.andExpect(status().is(Integer.parseInt(c[2])));
+		}
+	}
+
+	@Test
+	void versionMayBeLeftBlankAndIsStoredAsUnknown() throws Exception {
+		Login me = login();
+		String id = createProject(me, "Unknown");
+		String url = "/api/projects/" + id + "/usage";
+		UUID stripe = vendor("stripe");
+		mvc.perform(withAuth(post(url), me).contentType(MediaType.APPLICATION_JSON).content(declareBody(stripe, null)))
+			.andExpect(status().isCreated())
+			.andExpect(jsonPath("$.apiVersion").doesNotExist());
+		// A blank string is the same as unknown, and unknown can only be declared once per vendor.
+		mvc.perform(withAuth(post(url), me).contentType(MediaType.APPLICATION_JSON).content(declareBody(stripe, "  ")))
+			.andExpect(status().isConflict());
+		mvc.perform(withAuth(post(url), me).contentType(MediaType.APPLICATION_JSON)
+				.content(declareBody(stripe, "2024-09-30.acacia")))
+			.andExpect(status().isCreated());
+		mvc.perform(withAuth(get(url), me)).andExpect(jsonPath("$.length()").value(2));
+	}
+
+	@Test
+	void aUserCanHaveAtMostThreeProjectsAndDeletingFreesASlot() throws Exception {
+		Login me = login();
+		String first = createProject(me, "One");
+		createProject(me, "Two");
+		createProject(me, "Three");
+		mvc.perform(withAuth(post("/api/projects"), me).contentType(MediaType.APPLICATION_JSON)
+				.content("{\"name\":\"Four\"}"))
+			.andExpect(status().isUnprocessableEntity());
+
+		// Another user is not affected.
+		createProject(login(), "Mine");
+
+		mvc.perform(withAuth(delete("/api/projects/" + first), me)).andExpect(status().isNoContent());
+		createProject(me, "Four");
 	}
 }

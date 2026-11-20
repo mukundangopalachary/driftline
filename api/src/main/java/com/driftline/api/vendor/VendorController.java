@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/vendors")
 public class VendorController {
 
-	public record VendorResponse(UUID id, String slug, String name) {
+	public record VendorResponse(UUID id, String slug, String name, String versionHint) {
 	}
 
 	private final VendorRepository vendors;
@@ -22,7 +22,7 @@ public class VendorController {
 	@GetMapping
 	public List<VendorResponse> list() {
 		return vendors.findAllByOrderByNameAsc().stream()
-			.map(v -> new VendorResponse(v.getId(), v.getSlug(), v.getName()))
+			.map(v -> new VendorResponse(v.getId(), v.getSlug(), v.getName(), v.getVersionHint()))
 			.toList();
 	}
 }
