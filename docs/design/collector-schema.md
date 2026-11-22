@@ -126,6 +126,7 @@ create table api_changes (
     effective_date      date,                    -- deprecation or sunset date when known
     source_url          text        not null,    -- 0013 rule 10
     source_quote        text        not null,    -- 0013 rule 10
+    quote_truncated     boolean     not null default false,
     classifier          text        not null,
     confidence          numeric(3,2),            -- LLM only
     status              text        not null,
@@ -195,11 +196,30 @@ create index ix_api_change_endpoints_path on api_change_endpoints (path);
 
 The collector gets its own Postgres role with exactly these grants (`0019`). Set up in the migration that creates the tables, or separately (open).
 
+## Answered by the owner (2026-11-22)
+
+- **Severity meanings:**
+  - `high`: needs fixing quickly.
+  - `medium`: fix within a set time, or before the next update. Example: something is deprecated now and its removal in a later version would become `high`.
+  - `low`: there is plenty of time, or it is only a warning.
+  The time windows for `medium` and `low` are not set yet.
+- **Quote cap:** spec-diff quotes are capped at **1000 characters**, with `quote_truncated` set when cut. The full content stays in the snapshots, so nothing is lost. Changelog quotes are not cut, because the LLM check needs the exact text (`0021`).
+- **Collector role:** **not** created by a Flyway migration. Claude's note on why that is fine: a migration would have to carry the password, which would then sit in git. Instead the role is created outside Flyway (in dev, a Postgres init script that reads the password from `.env`; in production, by whoever runs the database, hosting is open). The migration only grants table permissions to the role by name.
+
+## Measured snapshot sizes (gzip, 2026-11-22)
+
+| Spec | Raw | Compressed |
+|---|---|---|
+| OpenAI `openapi.json` | 5.1 MB | 0.52 MB |
+| Stripe `latest/openapi.spec3.json` | 5.2 MB | 0.62 MB |
+| GitHub `api.github.com.2026-03-10.json` | 14.2 MB | 1.0 MB |
+| Twilio `twilio_api_v2010.json` | 1.9 MB | 0.11 MB |
+
+Rough estimate for the first 3 vendors at the commit rates seen in `research/vendor-sources.md`: about 1 GB a year with every version kept, about 80 to 100 MB for a month. An estimate, not a measurement over time.
+
 ## Open in this sketch
 
-- Severity levels: `high`, `medium`, `low` is a placeholder. How each `change_type` maps to a default severity.
+- Time windows for `medium` and `low`, and how each `change_type` maps to a default severity.
 - Retention for `source_snapshots` (keep all, keep the last N per source, or drop content after the diffs are stored).
 - Thresholds for `failing` and `broken`.
-- Whether `source_quote` for a large spec diff is capped in length.
 - Whether one spec commit that changes many endpoints becomes one `api_changes` row or one per endpoint (affects alert grouping in Stage 3).
-- Whether the collector role is created by a Flyway migration (it needs a password, which then lives in config).
