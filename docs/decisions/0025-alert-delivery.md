@@ -1,7 +1,7 @@
 # 0025: Alert delivery: timing, deduplication, email and Slack
 
 - Date: 2026-11-22
-- Decided by: owner (timing, email provider choice delegated as "whichever is easier", Slack), Claude (deduplication, delegated as "you choose")
+- Decided by: owner (timing, Resend, Slack), Claude (deduplication, delegated as "you choose")
 - Status: accepted
 
 ## Timing (owner)
@@ -29,16 +29,22 @@ Per project, one of three modes:
 - **Controls:** acknowledged alerts get no reminder; snoozed alerts send nothing until the snooze ends; a muted vendor creates alerts that are visible in the dashboard but sends nothing.
 - **Empty digests are not sent.**
 
-## Email provider: Brevo (Claude, delegated as "Resend or Brevo, whichever is easier to set up")
+## Email provider: Resend (owner, 2026-11-22)
+
+**Brevo was picked first** (Claude, delegated as "Resend or Brevo, whichever is easier to set up"), because it can email anyone without a domain. Then the owner could not sign up: Brevo's sign-in did not redirect back after the OAuth permission. So the owner chose **Resend**.
 
 Checked 2026-11-22 from the providers' own pages and third-party reviews:
 
 | | Brevo | Resend |
 |---|---|---|
 | Free sending | 300 a day | 100 a day, 3,000 a month |
-| Without your own domain | can send to anyone after verifying one sender address with a 6-digit code. Without domain authentication Brevo rewrites the sender to `@brevosend.com` | can only send to the account's own address (`onboarding@resend.dev`). A verified domain is needed for real recipients |
+| Without your own domain | can send to anyone after verifying one sender address with a 6-digit code. Without domain authentication Brevo rewrites the sender to `@brevosend.com` | can only send to the account's own address, from `onboarding@resend.dev`. Other recipients get a 403 |
 
-Brevo is easier: it works today with no domain. Authenticating a domain later improves deliverability and keeps the real From address.
+Consequences:
+
+- Until a domain is verified in Resend, alert email only reaches the owner's own address (the Resend account's email). That is enough for the Stage 3 exit check, a real alert in a real inbox. Sends to other users fail with 403, are recorded as failed, and stop after 5 attempts. Slack works for everyone.
+- Verifying a domain lifts this with no code change: set `ALERT_SENDER_EMAIL` to an address on that domain.
+- Options considered when Brevo failed: retry Brevo with email and password, Resend, Gmail SMTP with an app password.
 
 ## Second channel: Slack incoming webhook (owner)
 

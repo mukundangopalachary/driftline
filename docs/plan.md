@@ -116,7 +116,7 @@ Stages 0 and 1 can overlap. Stage 6 is deliberately late and optional until user
 
 ## Stage 3: Impact matching and alerts
 
-> Progress 2026-11-22: decisions `0024` and `0025`. **Built:** migration V6 (alerts, deliveries, mutes, plan and alert mode). Login asks for `user:email` and stores the GitHub primary verified address. The matcher runs every 5 minutes inside the API (vendor and version level, only changes found after the declaration, one alert per project per change). The notifier sends Brevo email and Slack (digest, high-immediate, immediate per plan and choice; daily digest and 7-day reminders at 08:00 UTC; every send recorded, failed sends retried up to 5 times). The dashboard on the project page shows alerts grouped by vendor and type, with endpoint detail for premium, upcoming deadlines, acknowledge, snooze, per-vendor mute, alert mode and Slack webhook. 81 API tests, 22 web tests. **Not done yet:** a real email to a real inbox (needs the owner's Brevo account), and pilot feedback.
+> Progress 2026-11-22: decisions `0024` and `0025`. **Built:** migration V6 (alerts, deliveries, mutes, plan and alert mode). Login asks for `user:email` and stores the GitHub primary verified address. The matcher runs every 5 minutes inside the API (vendor and version level, only changes found after the declaration, one alert per project per change). The notifier sends Resend email and Slack (digest, high-immediate, immediate per plan and choice; daily digest and 7-day reminders at 08:00 UTC; every send recorded, failed sends retried up to 5 times). The dashboard on the project page shows alerts grouped by vendor and type, with endpoint detail for premium, upcoming deadlines, acknowledge, snooze, per-vendor mute, alert mode and Slack webhook. 81 API tests, 22 web tests. **Not done yet:** a real email to a real inbox (Resend key in `.env`, then the first real change), and pilot feedback.
 
 **Goal:** Close the loop with declared usage. First end-to-end product.
 
@@ -130,7 +130,7 @@ Stages 0 and 1 can overlap. Stage 6 is deliberately late and optional until user
 **Decisions needed**
 - ~~Matcher and notifier as separate services or inside the API~~ decided: inside the API, polling Postgres (`decisions/0024`)
 - ~~Alert deduplication and grouping rules~~ decided (`decisions/0025`)
-- ~~Digest vs immediate alerts~~ decided: digest by default for free, high-severity immediate for premium, user can choose (`decisions/0025`). Email via Brevo, second channel Slack incoming webhook
+- ~~Digest vs immediate alerts~~ decided: digest by default for free, high-severity immediate for premium, user can choose (`decisions/0025`). Email via Resend (Brevo dropped, see 0025), second channel Slack incoming webhook
 - ~~Where alert emails go, which modes free users get~~ decided: GitHub primary verified email; free users get digest or high-immediate, all-immediate is premium (`decisions/0025`)
 
 **Exit criteria**

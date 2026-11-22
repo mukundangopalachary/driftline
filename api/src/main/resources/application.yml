@@ -76,9 +76,9 @@ driftline:
     max-attempts: 5
     # Longer messages list the first items and point to the dashboard.
     max-items-per-message: 50
-    brevo:
-      api-url: https://api.brevo.com
-      api-key: ${BREVO_API_KEY:}
-      # Must be a sender verified in Brevo (a 6-digit code is sent to it).
-      sender-email: ${ALERT_SENDER_EMAIL:}
+    resend:
+      api-url: https://api.resend.com
+      api-key: ${RESEND_API_KEY:}
+      # Without a verified domain only onboarding@resend.dev works, and only to the Resend account's own address.
+      sender-email: ${ALERT_SENDER_EMAIL:onboarding@resend.dev}
       sender-name: Driftline

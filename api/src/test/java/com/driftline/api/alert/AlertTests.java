@@ -177,13 +177,13 @@ class AlertTests {
 		UUID changeId = accepted("stripe", null, "breaking", "high");
 		matcher.matchAll();
 
-		email.failWith = new IllegalStateException("Brevo said no");
+		email.failWith = new IllegalStateException("Resend said no");
 		notifier.sendDigest();
 		String sql = """
 				select status || ':' || attempts || ':' || coalesce(last_error, '') from alert_deliveries d
 				join alerts a on a.id = d.alert_id where a.api_change_id = ? and a.project_id = ?""";
 		assertThat(jdbc.queryForObject(sql, String.class, changeId, o.projectId()))
-			.isEqualTo("failed:1:IllegalStateException: Brevo said no");
+			.isEqualTo("failed:1:IllegalStateException: Resend said no");
 
 		email.failWith = null;
 		notifier.sendDigest();

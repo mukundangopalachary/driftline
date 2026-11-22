@@ -45,11 +45,11 @@ public record AppProperties(
 			boolean jobsEnabled,
 			@Positive int maxAttempts,
 			@Positive int maxItemsPerMessage,
-			@Valid @NotNull Brevo brevo) {
+			@Valid @NotNull Resend resend) {
 	}
 
-	/** Brevo transactional email. Without an API key and sender, email alerts are off and Slack still works. */
-	public record Brevo(@NotBlank String apiUrl, String apiKey, String senderEmail, String senderName) {
+	/** Resend email. Without an API key, email alerts are off and Slack still works. */
+	public record Resend(@NotBlank String apiUrl, String apiKey, String senderEmail, String senderName) {
 
 		public boolean configured() {
 			return apiKey != null && !apiKey.isBlank() && senderEmail != null && !senderEmail.isBlank();

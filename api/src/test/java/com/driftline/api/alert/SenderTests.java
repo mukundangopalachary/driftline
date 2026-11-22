@@ -20,7 +20,7 @@ import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
 
-/** The HTTP shapes Driftline sends to Brevo, Slack and GitHub, without the network. */
+/** The HTTP shapes Driftline sends to Resend, Slack and GitHub, without the network. */
 class SenderTests {
 
 	private static AppProperties props(String apiKey, String sender) {
@@ -29,36 +29,37 @@ class SenderTests {
 				new AppProperties.Cookie(true), new AppProperties.RateLimit(300), new AppProperties.Limits(3),
 				new AppProperties.Github("https://api.github.com"),
 				new AppProperties.Alerts(false, 5, 50,
-						new AppProperties.Brevo("https://api.brevo.test", apiKey, sender, "Driftline")));
+						new AppProperties.Resend("https://api.resend.test", apiKey, sender, "Driftline")));
 	}
 
 	@Test
-	void brevoGetsTheApiKeyHeaderAndAPlainTextBody() {
+	void resendGetsABearerKeyAndAPlainTextBody() {
 		RestClient.Builder builder = RestClient.builder();
 		MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
-		server.expect(requestTo("https://api.brevo.test/v3/smtp/email"))
+		server.expect(requestTo("https://api.resend.test/emails"))
 			.andExpect(method(HttpMethod.POST))
-			.andExpect(header("api-key", "secret-key"))
+			.andExpect(header("Authorization", "Bearer re_secret"))
 			.andExpect(content().json("""
-					{"sender": {"email": "alerts@example.test", "name": "Driftline"},
-					 "to": [{"email": "dev@example.test"}], "subject": "Hi", "textContent": "Body"}""", true))
-			.andRespond(withSuccess("{\"messageId\":\"<1@brevo>\"}", MediaType.APPLICATION_JSON));
+					{"from": "Driftline <onboarding@resend.dev>", "to": ["dev@example.test"],
+					 "subject": "Hi", "text": "Body"}""", true))
+			.andRespond(withSuccess("{\"id\":\"49a3999c\"}", MediaType.APPLICATION_JSON));
 
-		var sender = new BrevoEmailSender(props("secret-key", "alerts@example.test"), builder);
+		var sender = new ResendEmailSender(props("re_secret", "onboarding@resend.dev"), builder);
 		assertThat(sender.enabled()).isTrue();
 		sender.send("dev@example.test", "Hi", "Body");
 		server.verify();
 	}
 
 	@Test
-	void brevoIsOffWithoutAKeyAndErrorsAreThrownForRetry() {
-		assertThat(new BrevoEmailSender(props("", "a@example.test"), RestClient.builder()).enabled()).isFalse();
+	void resendIsOffWithoutAKeyAndErrorsAreThrownForRetry() {
+		assertThat(new ResendEmailSender(props("", "onboarding@resend.dev"), RestClient.builder()).enabled()).isFalse();
 
 		RestClient.Builder builder = RestClient.builder();
 		MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
-		server.expect(requestTo("https://api.brevo.test/v3/smtp/email")).andRespond(withStatus(HttpStatus.UNAUTHORIZED));
-		var sender = new BrevoEmailSender(props("bad", "a@example.test"), builder);
-		assertThatThrownBy(() -> sender.send("dev@example.test", "Hi", "Body"))
+		// What Resend answers when the free sandbox sender writes to someone other than the account owner.
+		server.expect(requestTo("https://api.resend.test/emails")).andRespond(withStatus(HttpStatus.FORBIDDEN));
+		var sender = new ResendEmailSender(props("re_bad", "onboarding@resend.dev"), builder);
+		assertThatThrownBy(() -> sender.send("someone@example.test", "Hi", "Body"))
 			.isInstanceOf(HttpClientErrorException.class);
 	}
 
