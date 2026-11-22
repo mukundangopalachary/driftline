@@ -2,6 +2,8 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm, useWatch } from 'react-hook-form'
 import { Link, useParams } from 'react-router'
 import { z } from 'zod'
+import AlertSettingsPanel from '../alerts/AlertSettingsPanel.tsx'
+import AlertsPanel from '../alerts/AlertsPanel.tsx'
 import {
   ApiError,
   useDeclareUsage,
@@ -154,6 +156,9 @@ export default function ProjectPage() {
           </li>
         ))}
       </ul>
+
+      <AlertsPanel projectId={projectId} />
+      <AlertSettingsPanel projectId={projectId} usage={usage.data ?? []} />
     </section>
   )
 }

@@ -6,6 +6,8 @@ export type User = {
   githubLogin: string
   name: string | null
   avatarUrl: string | null
+  email: string | null
+  plan: 'free' | 'premium'
 }
 
 const ME_KEY = ['me'] as const
