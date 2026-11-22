@@ -2,7 +2,7 @@
 
 - Date: 2026-11-22
 - Decided by: owner (Stage 4 questions)
-- Status: accepted. Retry policy and some details still open, see the end.
+- Status: accepted
 
 ## Decision
 
@@ -21,9 +21,12 @@
 - **Tarball download:** the worker downloads one commit's archive over HTTPS and unpacks it into a temporary directory. No git runs, so nothing in the repo (hooks, submodules, LFS filters) can trigger anything. GitHub only, which matches GitHub App access.
 - **Safety rules for untrusted repos**, whatever the fetch method: never run code from the repo (no install, no build), limit archive size, file count and scan time, skip symlinks pointing outside the directory, skip binaries and vendored folders such as `node_modules`, and delete the files after the scan.
 
-## Open (owner)
+## Accepted later, 2026-11-22 (owner: "your defaults sound reasonable")
 
-- **Retry, dead-letter and idempotency policy for scan jobs.** Claude's proposal, not decided: one job at a time per worker, acknowledged only after the usage map is saved; 3 retries with increasing waits, then a dead-letter queue; a scan identified by repo plus commit, so the same commit is not scanned twice.
-- Limits for archive size, file count and scan time.
+- **Scan jobs:** one job at a time per worker, acknowledged only after the usage map is saved, so a job from a worker that dies goes back to the queue. 3 retries with increasing waits, then a dead-letter queue. A scan is identified by repo plus commit, so the same commit is not scanned twice.
+- **Limits:** archive up to 200 MB, up to 50,000 files read, up to 10 minutes per scan. `node_modules`, `dist`, `build`, minified files and binaries are skipped.
+
+## Still open
+
 - Where RabbitMQ runs on free hosting (hosting is open).
 - How the matcher combines declared usage with found usage. `architecture.md` already says alerts carry a confidence label (`declared`, `found in code`).
