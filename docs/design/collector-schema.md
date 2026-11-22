@@ -1,6 +1,6 @@
 # Collector tables (draft)
 
-> Status: DRAFT sketch by Claude, 2026-11-22. Not applied, not decided. It becomes a Flyway migration in `api/` once the owner accepts it (the `api` service owns the schema, `decisions/0013` rule 9, `0019`). Follows the conventions in `0013`.
+> Status: accepted by the owner 2026-11-22, written as migration `api/src/main/resources/db/migration/V5__collector_tables.sql`. Originally a sketch by Claude. It becomes a Flyway migration in `api/` once the owner accepts it (the `api` service owns the schema, `decisions/0013` rule 9, `0019`). Follows the conventions in `0013`.
 
 ## How the pieces fit
 
@@ -213,6 +213,28 @@ The collector gets its own Postgres role with exactly these grants (`0019`). Set
 - **Change granularity:** one record per endpoint change in `api_changes` plus `api_change_endpoints`. Free users see changes grouped by type, premium users per endpoint, both read from the same rows (`0022`).
 - **Source health:** `failing` after 1 failed check, `broken` after 3 failed checks in a row, and `broken` at once when the content downloads but no longer parses. The owner is told when a source becomes `broken`.
 
+## Claude's choices (delegated by owner, 2026-11-22)
+
+### Default severity
+
+Severity is set by code from the change type and the vendor's date, not by the LLM. The LLM only extracts the type and the date. The reviewer can override.
+
+| Change | Severity | Deadline |
+|---|---|---|
+| Breaking, already live or no date given | `high` | now |
+| Breaking, vendor date in the future | `medium` | the vendor's date |
+| Deprecation (still works, removal announced) | `medium` | the sunset date, else 1 week |
+| Additive | `low` | 2 weeks, or just a warning |
+| Docs only | `low` | warning |
+| Any change whose vendor date is 7 days away or less | `high` | the vendor's date |
+
+The stored `severity` is the value at detection time. A `medium` with a date becomes more urgent as the date nears, so Stage 3 works out the current urgency from `severity` and `effective_date` instead of trusting the stored value forever.
+
+### Snapshot rows after the 1-month retention
+
+- The **row stays, the content goes**: `content_gzip` is set to null and `content_deleted_at` records when. Changes and LLM extractions point at snapshots as evidence, and the row is small (hash, size, dates).
+- The **newest snapshot of each source keeps its content** however old it is, because the next diff needs a base. Without this, a source that has not changed for over a month would lose the version the next change is compared against.
+
 ## Measured snapshot sizes (gzip, 2026-11-22)
 
 | Spec | Raw | Compressed |
@@ -224,7 +246,7 @@ The collector gets its own Postgres role with exactly these grants (`0019`). Set
 
 Rough estimate for the first 3 vendors at the commit rates seen in `research/vendor-sources.md`: about 1 GB a year with every version kept, about 80 to 100 MB for a month. An estimate, not a measurement over time.
 
-## Open in this sketch
+## Open
 
-- How each `change_type` maps to a default severity.
-- Whether a snapshot row outlives its content after the 1-month retention.
+- Nothing left in the table design itself. Collector behaviour (retention job schedule, review command) is built with the collector.
+
