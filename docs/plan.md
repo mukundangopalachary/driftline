@@ -85,7 +85,7 @@ Stages 0 and 1 can overlap. Stage 6 is deliberately late and optional until user
 
 ## Stage 2: Upstream collector (Tier 1)
 
-> Progress 2026-11-22: decisions made for first vendors (`0018`), handoff (`0019`), registry format (`0020`), LLM provider and its rules (`0021`), tiers (`0022`). Collector tables written as migration V5 (`design/collector-schema.md`), with constraint tests, and a dev script for the collector's own database role, checked against the local database. No collector code yet.
+> Progress 2026-11-22: decisions made for first vendors (`0018`), handoff (`0019`), registry format (`0020`), LLM provider and its rules (`0021`), tiers (`0022`). Collector tables written as migration V5 (`design/collector-schema.md`), with constraint tests, and a dev script for the collector's own database role, checked against the local database. **Collector started** (2026-11-22, `collector/`): loads and validates `sources.yml`, syncs it into `sources`, fetches with ETag, stores compressed snapshots on change, tracks health (failing, broken), purges old snapshot content. 32 tests against real Postgres. Checked live against GitHub, Stripe and OpenAI: first run stored 4 snapshots, repeat run got 304 for all. Not built yet: spec diff, change classification, LLM step, review command, Docker service.
 
 **Goal:** Reliably capture real changes from a few vendors.
 

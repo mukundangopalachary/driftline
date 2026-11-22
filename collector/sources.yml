@@ -1,0 +1,36 @@
+# Where the collector looks for each vendor's changes (docs/decisions/0020).
+# `vendor` must match a slug in the vendors table. Runtime state (ETag, hash, health) lives in Postgres, not here.
+# Facts about these sources: docs/research/vendor-sources.md. First vendors: docs/decisions/0018.
+version: 1
+
+vendors:
+  - vendor: github
+    sources:
+      - id: github-rest-2026-03-10
+        kind: openapi_spec
+        api_version: "2026-03-10"
+        url: https://raw.githubusercontent.com/github/rest-api-description/main/descriptions/api.github.com/api.github.com.2026-03-10.json
+        format: json
+        poll_interval: 6h
+      - id: github-rest-breaking-changes
+        kind: changelog_markdown
+        url: https://raw.githubusercontent.com/github/rest-api-description/main/descriptions/api.github.com/CHANGELOG.md
+        format: markdown
+        poll_interval: 6h
+
+  - vendor: stripe
+    sources:
+      # Watch the file itself. Release tags can hold an identical spec (research/vendor-sources.md).
+      - id: stripe-latest
+        kind: openapi_spec
+        url: https://raw.githubusercontent.com/stripe/openapi/master/latest/openapi.spec3.json
+        format: json
+        poll_interval: 6h
+
+  - vendor: openai
+    sources:
+      - id: openai-openapi
+        kind: openapi_spec
+        url: https://raw.githubusercontent.com/openai/openai-openapi/main/openapi.json
+        format: json
+        poll_interval: 1h

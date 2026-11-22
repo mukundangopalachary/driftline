@@ -21,6 +21,7 @@ Through Nginx the API asks GitHub to return to `http://localhost:8081/api/auth/o
 
 - `.github/workflows/ci.yml`, GitHub Actions, on pushes to `main` and on pull requests.
 - Jobs: `api` (`./gradlew build`, includes tests, uses Testcontainers on the runner's Docker), `web` (lint, format check, test, build), `images` (builds the compose `app` images).
+- A `collector` job was added 2026-11-22 (Ruff, mypy, pytest via uv, `astral-sh/setup-uv@v6`, version from memory, unverified).
 - Action versions are pinned to majors (`checkout@v4`, `setup-java@v4`, `setup-gradle@v4`, `pnpm/action-setup@v4`, `setup-node@v4`). Written from memory of those actions. **Not run on GitHub yet.** The same commands pass locally. Java 27 availability in `setup-java` is unverified.
 
 ## Not decided
