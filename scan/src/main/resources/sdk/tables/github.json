@@ -1,0 +1,4171 @@
+{
+  "vendor" : "github",
+  "sdk" : "@octokit/plugin-rest-endpoint-methods",
+  "sdkVersion" : "18.0.0",
+  "methods" : {
+    "actions.addCustomLabelsToSelfHostedRunnerForOrg" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/actions/runners/{runner_id}/labels"
+    },
+    "actions.addCustomLabelsToSelfHostedRunnerForRepo" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/actions/runners/{runner_id}/labels"
+    },
+    "actions.addRepoAccessToSelfHostedRunnerGroupInOrg" : {
+      "method" : "PUT",
+      "path" : "/orgs/{org}/actions/runner-groups/{runner_group_id}/repositories/{repository_id}"
+    },
+    "actions.addSelectedRepoToOrgSecret" : {
+      "method" : "PUT",
+      "path" : "/orgs/{org}/actions/secrets/{secret_name}/repositories/{repository_id}"
+    },
+    "actions.addSelectedRepoToOrgVariable" : {
+      "method" : "PUT",
+      "path" : "/orgs/{org}/actions/variables/{name}/repositories/{repository_id}"
+    },
+    "actions.approveWorkflowRun" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/actions/runs/{run_id}/approve"
+    },
+    "actions.cancelWorkflowRun" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/actions/runs/{run_id}/cancel"
+    },
+    "actions.createEnvironmentVariable" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/environments/{environment_name}/variables"
+    },
+    "actions.createHostedRunnerForOrg" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/actions/hosted-runners"
+    },
+    "actions.createOrUpdateEnvironmentSecret" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/environments/{environment_name}/secrets/{secret_name}"
+    },
+    "actions.createOrUpdateOrgSecret" : {
+      "method" : "PUT",
+      "path" : "/orgs/{org}/actions/secrets/{secret_name}"
+    },
+    "actions.createOrUpdateRepoSecret" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/actions/secrets/{secret_name}"
+    },
+    "actions.createOrgVariable" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/actions/variables"
+    },
+    "actions.createRegistrationTokenForOrg" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/actions/runners/registration-token"
+    },
+    "actions.createRegistrationTokenForRepo" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/actions/runners/registration-token"
+    },
+    "actions.createRemoveTokenForOrg" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/actions/runners/remove-token"
+    },
+    "actions.createRemoveTokenForRepo" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/actions/runners/remove-token"
+    },
+    "actions.createRepoVariable" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/actions/variables"
+    },
+    "actions.createWorkflowDispatch" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/actions/workflows/{workflow_id}/dispatches"
+    },
+    "actions.deleteActionsCacheById" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/actions/caches/{cache_id}"
+    },
+    "actions.deleteActionsCacheByKey" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/actions/caches{?key,ref}"
+    },
+    "actions.deleteArtifact" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/actions/artifacts/{artifact_id}"
+    },
+    "actions.deleteCustomImageFromOrg" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/actions/hosted-runners/images/custom/{image_definition_id}"
+    },
+    "actions.deleteCustomImageVersionFromOrg" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/actions/hosted-runners/images/custom/{image_definition_id}/versions/{version}"
+    },
+    "actions.deleteEnvironmentSecret" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/environments/{environment_name}/secrets/{secret_name}"
+    },
+    "actions.deleteEnvironmentVariable" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/environments/{environment_name}/variables/{name}"
+    },
+    "actions.deleteHostedRunnerForOrg" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/actions/hosted-runners/{hosted_runner_id}"
+    },
+    "actions.deleteOrgSecret" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/actions/secrets/{secret_name}"
+    },
+    "actions.deleteOrgVariable" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/actions/variables/{name}"
+    },
+    "actions.deleteRepoSecret" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/actions/secrets/{secret_name}"
+    },
+    "actions.deleteRepoVariable" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/actions/variables/{name}"
+    },
+    "actions.deleteSelfHostedRunnerFromOrg" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/actions/runners/{runner_id}"
+    },
+    "actions.deleteSelfHostedRunnerFromRepo" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/actions/runners/{runner_id}"
+    },
+    "actions.deleteWorkflowRun" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/actions/runs/{run_id}"
+    },
+    "actions.deleteWorkflowRunLogs" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/actions/runs/{run_id}/logs"
+    },
+    "actions.disableSelectedRepositoryGithubActionsOrganization" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/actions/permissions/repositories/{repository_id}"
+    },
+    "actions.disableWorkflow" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/actions/workflows/{workflow_id}/disable"
+    },
+    "actions.downloadArtifact" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/artifacts/{artifact_id}/{archive_format}"
+    },
+    "actions.downloadJobLogsForWorkflowRun" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/jobs/{job_id}/logs"
+    },
+    "actions.downloadWorkflowRunAttemptLogs" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/runs/{run_id}/attempts/{attempt_number}/logs"
+    },
+    "actions.downloadWorkflowRunLogs" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/runs/{run_id}/logs"
+    },
+    "actions.enableSelectedRepositoryGithubActionsOrganization" : {
+      "method" : "PUT",
+      "path" : "/orgs/{org}/actions/permissions/repositories/{repository_id}"
+    },
+    "actions.enableWorkflow" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/actions/workflows/{workflow_id}/enable"
+    },
+    "actions.forceCancelWorkflowRun" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/actions/runs/{run_id}/force-cancel"
+    },
+    "actions.generateRunnerJitconfigForOrg" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/actions/runners/generate-jitconfig"
+    },
+    "actions.generateRunnerJitconfigForRepo" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/actions/runners/generate-jitconfig"
+    },
+    "actions.getActionsCacheList" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/caches"
+    },
+    "actions.getActionsCacheRetentionLimitForEnterprise" : {
+      "method" : "GET",
+      "path" : "/enterprises/{enterprise}/actions/cache/retention-limit"
+    },
+    "actions.getActionsCacheRetentionLimitForOrganization" : {
+      "method" : "GET",
+      "path" : "/organizations/{org}/actions/cache/retention-limit"
+    },
+    "actions.getActionsCacheRetentionLimitForRepository" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/cache/retention-limit"
+    },
+    "actions.getActionsCacheStorageLimitForEnterprise" : {
+      "method" : "GET",
+      "path" : "/enterprises/{enterprise}/actions/cache/storage-limit"
+    },
+    "actions.getActionsCacheStorageLimitForOrganization" : {
+      "method" : "GET",
+      "path" : "/organizations/{org}/actions/cache/storage-limit"
+    },
+    "actions.getActionsCacheStorageLimitForRepository" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/cache/storage-limit"
+    },
+    "actions.getActionsCacheUsage" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/cache/usage"
+    },
+    "actions.getActionsCacheUsageByRepoForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/actions/cache/usage-by-repository"
+    },
+    "actions.getActionsCacheUsageForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/actions/cache/usage"
+    },
+    "actions.getAllowedActionsOrganization" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/actions/permissions/selected-actions"
+    },
+    "actions.getAllowedActionsRepository" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/permissions/selected-actions"
+    },
+    "actions.getArtifact" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/artifacts/{artifact_id}"
+    },
+    "actions.getCustomImageForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/actions/hosted-runners/images/custom/{image_definition_id}"
+    },
+    "actions.getCustomImageVersionForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/actions/hosted-runners/images/custom/{image_definition_id}/versions/{version}"
+    },
+    "actions.getCustomOidcSubClaimForRepo" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/oidc/customization/sub"
+    },
+    "actions.getEnvironmentPublicKey" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/environments/{environment_name}/secrets/public-key"
+    },
+    "actions.getEnvironmentSecret" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/environments/{environment_name}/secrets/{secret_name}"
+    },
+    "actions.getEnvironmentVariable" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/environments/{environment_name}/variables/{name}"
+    },
+    "actions.getGithubActionsDefaultWorkflowPermissionsOrganization" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/actions/permissions/workflow"
+    },
+    "actions.getGithubActionsDefaultWorkflowPermissionsRepository" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/permissions/workflow"
+    },
+    "actions.getGithubActionsPermissionsOrganization" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/actions/permissions"
+    },
+    "actions.getGithubActionsPermissionsRepository" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/permissions"
+    },
+    "actions.getHostedRunnerForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/actions/hosted-runners/{hosted_runner_id}"
+    },
+    "actions.getHostedRunnersGithubOwnedImagesForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/actions/hosted-runners/images/github-owned"
+    },
+    "actions.getHostedRunnersLimitsForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/actions/hosted-runners/limits"
+    },
+    "actions.getHostedRunnersMachineSpecsForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/actions/hosted-runners/machine-sizes"
+    },
+    "actions.getHostedRunnersPartnerImagesForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/actions/hosted-runners/images/partner"
+    },
+    "actions.getHostedRunnersPlatformsForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/actions/hosted-runners/platforms"
+    },
+    "actions.getJobForWorkflowRun" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/jobs/{job_id}"
+    },
+    "actions.getOrgPublicKey" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/actions/secrets/public-key"
+    },
+    "actions.getOrgSecret" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/actions/secrets/{secret_name}"
+    },
+    "actions.getOrgVariable" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/actions/variables/{name}"
+    },
+    "actions.getPendingDeploymentsForRun" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments"
+    },
+    "actions.getRepoPermissions" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/permissions"
+    },
+    "actions.getRepoPublicKey" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/secrets/public-key"
+    },
+    "actions.getRepoSecret" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/secrets/{secret_name}"
+    },
+    "actions.getRepoVariable" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/variables/{name}"
+    },
+    "actions.getReviewsForRun" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/runs/{run_id}/approvals"
+    },
+    "actions.getSelfHostedRunnerForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/actions/runners/{runner_id}"
+    },
+    "actions.getSelfHostedRunnerForRepo" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/runners/{runner_id}"
+    },
+    "actions.getWorkflow" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/workflows/{workflow_id}"
+    },
+    "actions.getWorkflowAccessToRepository" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/permissions/access"
+    },
+    "actions.getWorkflowRun" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/runs/{run_id}"
+    },
+    "actions.getWorkflowRunAttempt" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/runs/{run_id}/attempts/{attempt_number}"
+    },
+    "actions.getWorkflowRunUsage" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/runs/{run_id}/timing"
+    },
+    "actions.getWorkflowUsage" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/workflows/{workflow_id}/timing"
+    },
+    "actions.listArtifactsForRepo" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/artifacts"
+    },
+    "actions.listCustomImageVersionsForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/actions/hosted-runners/images/custom/{image_definition_id}/versions"
+    },
+    "actions.listCustomImagesForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/actions/hosted-runners/images/custom"
+    },
+    "actions.listEnvironmentSecrets" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/environments/{environment_name}/secrets"
+    },
+    "actions.listEnvironmentVariables" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/environments/{environment_name}/variables"
+    },
+    "actions.listGithubHostedRunnersInGroupForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/actions/runner-groups/{runner_group_id}/hosted-runners"
+    },
+    "actions.listHostedRunnersForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/actions/hosted-runners"
+    },
+    "actions.listJobsForWorkflowRun" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/runs/{run_id}/jobs"
+    },
+    "actions.listJobsForWorkflowRunAttempt" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/runs/{run_id}/attempts/{attempt_number}/jobs"
+    },
+    "actions.listLabelsForSelfHostedRunnerForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/actions/runners/{runner_id}/labels"
+    },
+    "actions.listLabelsForSelfHostedRunnerForRepo" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/runners/{runner_id}/labels"
+    },
+    "actions.listOrgSecrets" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/actions/secrets"
+    },
+    "actions.listOrgVariables" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/actions/variables"
+    },
+    "actions.listRepoOrganizationSecrets" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/organization-secrets"
+    },
+    "actions.listRepoOrganizationVariables" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/organization-variables"
+    },
+    "actions.listRepoSecrets" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/secrets"
+    },
+    "actions.listRepoVariables" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/variables"
+    },
+    "actions.listRepoWorkflows" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/workflows"
+    },
+    "actions.listRunnerApplicationsForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/actions/runners/downloads"
+    },
+    "actions.listRunnerApplicationsForRepo" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/runners/downloads"
+    },
+    "actions.listSelectedReposForOrgSecret" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/actions/secrets/{secret_name}/repositories"
+    },
+    "actions.listSelectedReposForOrgVariable" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/actions/variables/{name}/repositories"
+    },
+    "actions.listSelectedRepositoriesEnabledGithubActionsOrganization" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/actions/permissions/repositories"
+    },
+    "actions.listSelfHostedRunnersForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/actions/runners"
+    },
+    "actions.listSelfHostedRunnersForRepo" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/runners"
+    },
+    "actions.listWorkflowRunArtifacts" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/runs/{run_id}/artifacts"
+    },
+    "actions.listWorkflowRuns" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/workflows/{workflow_id}/runs"
+    },
+    "actions.listWorkflowRunsForRepo" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/actions/runs"
+    },
+    "actions.reRunJobForWorkflowRun" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/actions/jobs/{job_id}/rerun"
+    },
+    "actions.reRunWorkflow" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/actions/runs/{run_id}/rerun"
+    },
+    "actions.reRunWorkflowFailedJobs" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/actions/runs/{run_id}/rerun-failed-jobs"
+    },
+    "actions.removeAllCustomLabelsFromSelfHostedRunnerForOrg" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/actions/runners/{runner_id}/labels"
+    },
+    "actions.removeAllCustomLabelsFromSelfHostedRunnerForRepo" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/actions/runners/{runner_id}/labels"
+    },
+    "actions.removeCustomLabelFromSelfHostedRunnerForOrg" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/actions/runners/{runner_id}/labels/{name}"
+    },
+    "actions.removeCustomLabelFromSelfHostedRunnerForRepo" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/actions/runners/{runner_id}/labels/{name}"
+    },
+    "actions.removeSelectedRepoFromOrgSecret" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/actions/secrets/{secret_name}/repositories/{repository_id}"
+    },
+    "actions.removeSelectedRepoFromOrgVariable" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/actions/variables/{name}/repositories/{repository_id}"
+    },
+    "actions.reviewCustomGatesForRun" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/actions/runs/{run_id}/deployment_protection_rule"
+    },
+    "actions.reviewPendingDeploymentsForRun" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments"
+    },
+    "actions.setActionsCacheRetentionLimitForEnterprise" : {
+      "method" : "PUT",
+      "path" : "/enterprises/{enterprise}/actions/cache/retention-limit"
+    },
+    "actions.setActionsCacheRetentionLimitForOrganization" : {
+      "method" : "PUT",
+      "path" : "/organizations/{org}/actions/cache/retention-limit"
+    },
+    "actions.setActionsCacheRetentionLimitForRepository" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/actions/cache/retention-limit"
+    },
+    "actions.setActionsCacheStorageLimitForEnterprise" : {
+      "method" : "PUT",
+      "path" : "/enterprises/{enterprise}/actions/cache/storage-limit"
+    },
+    "actions.setActionsCacheStorageLimitForOrganization" : {
+      "method" : "PUT",
+      "path" : "/organizations/{org}/actions/cache/storage-limit"
+    },
+    "actions.setActionsCacheStorageLimitForRepository" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/actions/cache/storage-limit"
+    },
+    "actions.setAllowedActionsOrganization" : {
+      "method" : "PUT",
+      "path" : "/orgs/{org}/actions/permissions/selected-actions"
+    },
+    "actions.setAllowedActionsRepository" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/actions/permissions/selected-actions"
+    },
+    "actions.setCustomLabelsForSelfHostedRunnerForOrg" : {
+      "method" : "PUT",
+      "path" : "/orgs/{org}/actions/runners/{runner_id}/labels"
+    },
+    "actions.setCustomLabelsForSelfHostedRunnerForRepo" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/actions/runners/{runner_id}/labels"
+    },
+    "actions.setCustomOidcSubClaimForRepo" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/actions/oidc/customization/sub"
+    },
+    "actions.setGithubActionsDefaultWorkflowPermissionsOrganization" : {
+      "method" : "PUT",
+      "path" : "/orgs/{org}/actions/permissions/workflow"
+    },
+    "actions.setGithubActionsDefaultWorkflowPermissionsRepository" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/actions/permissions/workflow"
+    },
+    "actions.setGithubActionsPermissionsOrganization" : {
+      "method" : "PUT",
+      "path" : "/orgs/{org}/actions/permissions"
+    },
+    "actions.setGithubActionsPermissionsRepository" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/actions/permissions"
+    },
+    "actions.setSelectedReposForOrgSecret" : {
+      "method" : "PUT",
+      "path" : "/orgs/{org}/actions/secrets/{secret_name}/repositories"
+    },
+    "actions.setSelectedReposForOrgVariable" : {
+      "method" : "PUT",
+      "path" : "/orgs/{org}/actions/variables/{name}/repositories"
+    },
+    "actions.setSelectedRepositoriesEnabledGithubActionsOrganization" : {
+      "method" : "PUT",
+      "path" : "/orgs/{org}/actions/permissions/repositories"
+    },
+    "actions.setWorkflowAccessToRepository" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/actions/permissions/access"
+    },
+    "actions.updateEnvironmentVariable" : {
+      "method" : "PATCH",
+      "path" : "/repos/{owner}/{repo}/environments/{environment_name}/variables/{name}"
+    },
+    "actions.updateHostedRunnerForOrg" : {
+      "method" : "PATCH",
+      "path" : "/orgs/{org}/actions/hosted-runners/{hosted_runner_id}"
+    },
+    "actions.updateOrgVariable" : {
+      "method" : "PATCH",
+      "path" : "/orgs/{org}/actions/variables/{name}"
+    },
+    "actions.updateRepoVariable" : {
+      "method" : "PATCH",
+      "path" : "/repos/{owner}/{repo}/actions/variables/{name}"
+    },
+    "activity.checkRepoIsStarredByAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/starred/{owner}/{repo}"
+    },
+    "activity.deleteRepoSubscription" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/subscription"
+    },
+    "activity.deleteThreadSubscription" : {
+      "method" : "DELETE",
+      "path" : "/notifications/threads/{thread_id}/subscription"
+    },
+    "activity.getFeeds" : {
+      "method" : "GET",
+      "path" : "/feeds"
+    },
+    "activity.getRepoSubscription" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/subscription"
+    },
+    "activity.getThread" : {
+      "method" : "GET",
+      "path" : "/notifications/threads/{thread_id}"
+    },
+    "activity.getThreadSubscriptionForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/notifications/threads/{thread_id}/subscription"
+    },
+    "activity.listEventsForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/users/{username}/events"
+    },
+    "activity.listNotificationsForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/notifications"
+    },
+    "activity.listOrgEventsForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/users/{username}/events/orgs/{org}"
+    },
+    "activity.listPublicEvents" : {
+      "method" : "GET",
+      "path" : "/events"
+    },
+    "activity.listPublicEventsForRepoNetwork" : {
+      "method" : "GET",
+      "path" : "/networks/{owner}/{repo}/events"
+    },
+    "activity.listPublicEventsForUser" : {
+      "method" : "GET",
+      "path" : "/users/{username}/events/public"
+    },
+    "activity.listPublicOrgEvents" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/events"
+    },
+    "activity.listReceivedEventsForUser" : {
+      "method" : "GET",
+      "path" : "/users/{username}/received_events"
+    },
+    "activity.listReceivedPublicEventsForUser" : {
+      "method" : "GET",
+      "path" : "/users/{username}/received_events/public"
+    },
+    "activity.listRepoEvents" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/events"
+    },
+    "activity.listRepoNotificationsForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/notifications"
+    },
+    "activity.listReposStarredByAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/starred"
+    },
+    "activity.listReposStarredByUser" : {
+      "method" : "GET",
+      "path" : "/users/{username}/starred"
+    },
+    "activity.listReposWatchedByUser" : {
+      "method" : "GET",
+      "path" : "/users/{username}/subscriptions"
+    },
+    "activity.listStargazersForRepo" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/stargazers"
+    },
+    "activity.listWatchedReposForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/subscriptions"
+    },
+    "activity.listWatchersForRepo" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/subscribers"
+    },
+    "activity.markNotificationsAsRead" : {
+      "method" : "PUT",
+      "path" : "/notifications"
+    },
+    "activity.markRepoNotificationsAsRead" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/notifications"
+    },
+    "activity.markThreadAsDone" : {
+      "method" : "DELETE",
+      "path" : "/notifications/threads/{thread_id}"
+    },
+    "activity.markThreadAsRead" : {
+      "method" : "PATCH",
+      "path" : "/notifications/threads/{thread_id}"
+    },
+    "activity.setRepoSubscription" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/subscription"
+    },
+    "activity.setThreadSubscription" : {
+      "method" : "PUT",
+      "path" : "/notifications/threads/{thread_id}/subscription"
+    },
+    "activity.starRepoForAuthenticatedUser" : {
+      "method" : "PUT",
+      "path" : "/user/starred/{owner}/{repo}"
+    },
+    "activity.unstarRepoForAuthenticatedUser" : {
+      "method" : "DELETE",
+      "path" : "/user/starred/{owner}/{repo}"
+    },
+    "apps.addRepoToInstallation" : {
+      "method" : "PUT",
+      "path" : "/user/installations/{installation_id}/repositories/{repository_id}"
+    },
+    "apps.addRepoToInstallationForAuthenticatedUser" : {
+      "method" : "PUT",
+      "path" : "/user/installations/{installation_id}/repositories/{repository_id}"
+    },
+    "apps.checkToken" : {
+      "method" : "POST",
+      "path" : "/applications/{client_id}/token"
+    },
+    "apps.createFromManifest" : {
+      "method" : "POST",
+      "path" : "/app-manifests/{code}/conversions"
+    },
+    "apps.createInstallationAccessToken" : {
+      "method" : "POST",
+      "path" : "/app/installations/{installation_id}/access_tokens"
+    },
+    "apps.deleteAuthorization" : {
+      "method" : "DELETE",
+      "path" : "/applications/{client_id}/grant"
+    },
+    "apps.deleteInstallation" : {
+      "method" : "DELETE",
+      "path" : "/app/installations/{installation_id}"
+    },
+    "apps.deleteToken" : {
+      "method" : "DELETE",
+      "path" : "/applications/{client_id}/token"
+    },
+    "apps.getAuthenticated" : {
+      "method" : "GET",
+      "path" : "/app"
+    },
+    "apps.getBySlug" : {
+      "method" : "GET",
+      "path" : "/apps/{app_slug}"
+    },
+    "apps.getInstallation" : {
+      "method" : "GET",
+      "path" : "/app/installations/{installation_id}"
+    },
+    "apps.getOrgInstallation" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/installation"
+    },
+    "apps.getRepoInstallation" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/installation"
+    },
+    "apps.getSubscriptionPlanForAccount" : {
+      "method" : "GET",
+      "path" : "/marketplace_listing/accounts/{account_id}"
+    },
+    "apps.getSubscriptionPlanForAccountStubbed" : {
+      "method" : "GET",
+      "path" : "/marketplace_listing/stubbed/accounts/{account_id}"
+    },
+    "apps.getUserInstallation" : {
+      "method" : "GET",
+      "path" : "/users/{username}/installation"
+    },
+    "apps.getWebhookConfigForApp" : {
+      "method" : "GET",
+      "path" : "/app/hook/config"
+    },
+    "apps.getWebhookDelivery" : {
+      "method" : "GET",
+      "path" : "/app/hook/deliveries/{delivery_id}"
+    },
+    "apps.listAccountsForPlan" : {
+      "method" : "GET",
+      "path" : "/marketplace_listing/plans/{plan_id}/accounts"
+    },
+    "apps.listAccountsForPlanStubbed" : {
+      "method" : "GET",
+      "path" : "/marketplace_listing/stubbed/plans/{plan_id}/accounts"
+    },
+    "apps.listInstallationReposForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/installations/{installation_id}/repositories"
+    },
+    "apps.listInstallationRequestsForAuthenticatedApp" : {
+      "method" : "GET",
+      "path" : "/app/installation-requests"
+    },
+    "apps.listInstallations" : {
+      "method" : "GET",
+      "path" : "/app/installations"
+    },
+    "apps.listInstallationsForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/installations"
+    },
+    "apps.listPlans" : {
+      "method" : "GET",
+      "path" : "/marketplace_listing/plans"
+    },
+    "apps.listPlansStubbed" : {
+      "method" : "GET",
+      "path" : "/marketplace_listing/stubbed/plans"
+    },
+    "apps.listReposAccessibleToInstallation" : {
+      "method" : "GET",
+      "path" : "/installation/repositories"
+    },
+    "apps.listSubscriptionsForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/marketplace_purchases"
+    },
+    "apps.listSubscriptionsForAuthenticatedUserStubbed" : {
+      "method" : "GET",
+      "path" : "/user/marketplace_purchases/stubbed"
+    },
+    "apps.listWebhookDeliveries" : {
+      "method" : "GET",
+      "path" : "/app/hook/deliveries"
+    },
+    "apps.redeliverWebhookDelivery" : {
+      "method" : "POST",
+      "path" : "/app/hook/deliveries/{delivery_id}/attempts"
+    },
+    "apps.removeRepoFromInstallation" : {
+      "method" : "DELETE",
+      "path" : "/user/installations/{installation_id}/repositories/{repository_id}"
+    },
+    "apps.removeRepoFromInstallationForAuthenticatedUser" : {
+      "method" : "DELETE",
+      "path" : "/user/installations/{installation_id}/repositories/{repository_id}"
+    },
+    "apps.resetToken" : {
+      "method" : "PATCH",
+      "path" : "/applications/{client_id}/token"
+    },
+    "apps.revokeInstallationAccessToken" : {
+      "method" : "DELETE",
+      "path" : "/installation/token"
+    },
+    "apps.scopeToken" : {
+      "method" : "POST",
+      "path" : "/applications/{client_id}/token/scoped"
+    },
+    "apps.suspendInstallation" : {
+      "method" : "PUT",
+      "path" : "/app/installations/{installation_id}/suspended"
+    },
+    "apps.unsuspendInstallation" : {
+      "method" : "DELETE",
+      "path" : "/app/installations/{installation_id}/suspended"
+    },
+    "apps.updateWebhookConfigForApp" : {
+      "method" : "PATCH",
+      "path" : "/app/hook/config"
+    },
+    "billing.deleteBudgetOrg" : {
+      "method" : "DELETE",
+      "path" : "/organizations/{org}/settings/billing/budgets/{budget_id}"
+    },
+    "billing.getAllBudgetsOrg" : {
+      "method" : "GET",
+      "path" : "/organizations/{org}/settings/billing/budgets"
+    },
+    "billing.getBudgetOrg" : {
+      "method" : "GET",
+      "path" : "/organizations/{org}/settings/billing/budgets/{budget_id}"
+    },
+    "billing.getGithubBillingPremiumRequestUsageReportOrg" : {
+      "method" : "GET",
+      "path" : "/organizations/{org}/settings/billing/premium_request/usage"
+    },
+    "billing.getGithubBillingPremiumRequestUsageReportUser" : {
+      "method" : "GET",
+      "path" : "/users/{username}/settings/billing/premium_request/usage"
+    },
+    "billing.getGithubBillingUsageReportOrg" : {
+      "method" : "GET",
+      "path" : "/organizations/{org}/settings/billing/usage"
+    },
+    "billing.getGithubBillingUsageReportUser" : {
+      "method" : "GET",
+      "path" : "/users/{username}/settings/billing/usage"
+    },
+    "billing.getGithubBillingUsageSummaryReportOrg" : {
+      "method" : "GET",
+      "path" : "/organizations/{org}/settings/billing/usage/summary"
+    },
+    "billing.getGithubBillingUsageSummaryReportUser" : {
+      "method" : "GET",
+      "path" : "/users/{username}/settings/billing/usage/summary"
+    },
+    "billing.updateBudgetOrg" : {
+      "method" : "PATCH",
+      "path" : "/organizations/{org}/settings/billing/budgets/{budget_id}"
+    },
+    "campaigns.createCampaign" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/campaigns"
+    },
+    "campaigns.deleteCampaign" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/campaigns/{campaign_number}"
+    },
+    "campaigns.getCampaignSummary" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/campaigns/{campaign_number}"
+    },
+    "campaigns.listOrgCampaigns" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/campaigns"
+    },
+    "campaigns.updateCampaign" : {
+      "method" : "PATCH",
+      "path" : "/orgs/{org}/campaigns/{campaign_number}"
+    },
+    "checks.create" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/check-runs"
+    },
+    "checks.createSuite" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/check-suites"
+    },
+    "checks.get" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/check-runs/{check_run_id}"
+    },
+    "checks.getSuite" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/check-suites/{check_suite_id}"
+    },
+    "checks.listAnnotations" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/check-runs/{check_run_id}/annotations"
+    },
+    "checks.listForRef" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/commits/{ref}/check-runs"
+    },
+    "checks.listForSuite" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/check-suites/{check_suite_id}/check-runs"
+    },
+    "checks.listSuitesForRef" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/commits/{ref}/check-suites"
+    },
+    "checks.rerequestRun" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/check-runs/{check_run_id}/rerequest"
+    },
+    "checks.rerequestSuite" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/check-suites/{check_suite_id}/rerequest"
+    },
+    "checks.setSuitesPreferences" : {
+      "method" : "PATCH",
+      "path" : "/repos/{owner}/{repo}/check-suites/preferences"
+    },
+    "checks.update" : {
+      "method" : "PATCH",
+      "path" : "/repos/{owner}/{repo}/check-runs/{check_run_id}"
+    },
+    "codeScanning.commitAutofix" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/autofix/commits"
+    },
+    "codeScanning.createAutofix" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/autofix"
+    },
+    "codeScanning.createVariantAnalysis" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/code-scanning/codeql/variant-analyses"
+    },
+    "codeScanning.deleteAnalysis" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/code-scanning/analyses/{analysis_id}{?confirm_delete}"
+    },
+    "codeScanning.deleteCodeqlDatabase" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/code-scanning/codeql/databases/{language}"
+    },
+    "codeScanning.getAlert" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/code-scanning/alerts/{alert_number}"
+    },
+    "codeScanning.getAnalysis" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/code-scanning/analyses/{analysis_id}"
+    },
+    "codeScanning.getAutofix" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/autofix"
+    },
+    "codeScanning.getCodeqlDatabase" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/code-scanning/codeql/databases/{language}"
+    },
+    "codeScanning.getDefaultSetup" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/code-scanning/default-setup"
+    },
+    "codeScanning.getSarif" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/code-scanning/sarifs/{sarif_id}"
+    },
+    "codeScanning.getVariantAnalysis" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/code-scanning/codeql/variant-analyses/{codeql_variant_analysis_id}"
+    },
+    "codeScanning.getVariantAnalysisRepoTask" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/code-scanning/codeql/variant-analyses/{codeql_variant_analysis_id}/repos/{repo_owner}/{repo_name}"
+    },
+    "codeScanning.listAlertInstances" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/instances"
+    },
+    "codeScanning.listAlertsForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/code-scanning/alerts"
+    },
+    "codeScanning.listAlertsForRepo" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/code-scanning/alerts"
+    },
+    "codeScanning.listAlertsInstances" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/instances"
+    },
+    "codeScanning.listCodeqlDatabases" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/code-scanning/codeql/databases"
+    },
+    "codeScanning.listRecentAnalyses" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/code-scanning/analyses"
+    },
+    "codeScanning.updateAlert" : {
+      "method" : "PATCH",
+      "path" : "/repos/{owner}/{repo}/code-scanning/alerts/{alert_number}"
+    },
+    "codeScanning.updateDefaultSetup" : {
+      "method" : "PATCH",
+      "path" : "/repos/{owner}/{repo}/code-scanning/default-setup"
+    },
+    "codeScanning.uploadSarif" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/code-scanning/sarifs"
+    },
+    "codeSecurity.attachConfiguration" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/code-security/configurations/{configuration_id}/attach"
+    },
+    "codeSecurity.attachEnterpriseConfiguration" : {
+      "method" : "POST",
+      "path" : "/enterprises/{enterprise}/code-security/configurations/{configuration_id}/attach"
+    },
+    "codeSecurity.createConfiguration" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/code-security/configurations"
+    },
+    "codeSecurity.createConfigurationForEnterprise" : {
+      "method" : "POST",
+      "path" : "/enterprises/{enterprise}/code-security/configurations"
+    },
+    "codeSecurity.deleteConfiguration" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/code-security/configurations/{configuration_id}"
+    },
+    "codeSecurity.deleteConfigurationForEnterprise" : {
+      "method" : "DELETE",
+      "path" : "/enterprises/{enterprise}/code-security/configurations/{configuration_id}"
+    },
+    "codeSecurity.detachConfiguration" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/code-security/configurations/detach"
+    },
+    "codeSecurity.getConfiguration" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/code-security/configurations/{configuration_id}"
+    },
+    "codeSecurity.getConfigurationForRepository" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/code-security-configuration"
+    },
+    "codeSecurity.getConfigurationsForEnterprise" : {
+      "method" : "GET",
+      "path" : "/enterprises/{enterprise}/code-security/configurations"
+    },
+    "codeSecurity.getConfigurationsForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/code-security/configurations"
+    },
+    "codeSecurity.getDefaultConfigurations" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/code-security/configurations/defaults"
+    },
+    "codeSecurity.getDefaultConfigurationsForEnterprise" : {
+      "method" : "GET",
+      "path" : "/enterprises/{enterprise}/code-security/configurations/defaults"
+    },
+    "codeSecurity.getRepositoriesForConfiguration" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/code-security/configurations/{configuration_id}/repositories"
+    },
+    "codeSecurity.getRepositoriesForEnterpriseConfiguration" : {
+      "method" : "GET",
+      "path" : "/enterprises/{enterprise}/code-security/configurations/{configuration_id}/repositories"
+    },
+    "codeSecurity.getSingleConfigurationForEnterprise" : {
+      "method" : "GET",
+      "path" : "/enterprises/{enterprise}/code-security/configurations/{configuration_id}"
+    },
+    "codeSecurity.setConfigurationAsDefault" : {
+      "method" : "PUT",
+      "path" : "/orgs/{org}/code-security/configurations/{configuration_id}/defaults"
+    },
+    "codeSecurity.setConfigurationAsDefaultForEnterprise" : {
+      "method" : "PUT",
+      "path" : "/enterprises/{enterprise}/code-security/configurations/{configuration_id}/defaults"
+    },
+    "codeSecurity.updateConfiguration" : {
+      "method" : "PATCH",
+      "path" : "/orgs/{org}/code-security/configurations/{configuration_id}"
+    },
+    "codeSecurity.updateEnterpriseConfiguration" : {
+      "method" : "PATCH",
+      "path" : "/enterprises/{enterprise}/code-security/configurations/{configuration_id}"
+    },
+    "codesOfConduct.getAllCodesOfConduct" : {
+      "method" : "GET",
+      "path" : "/codes_of_conduct"
+    },
+    "codesOfConduct.getConductCode" : {
+      "method" : "GET",
+      "path" : "/codes_of_conduct/{key}"
+    },
+    "codespaces.addRepositoryForSecretForAuthenticatedUser" : {
+      "method" : "PUT",
+      "path" : "/user/codespaces/secrets/{secret_name}/repositories/{repository_id}"
+    },
+    "codespaces.addSelectedRepoToOrgSecret" : {
+      "method" : "PUT",
+      "path" : "/orgs/{org}/codespaces/secrets/{secret_name}/repositories/{repository_id}"
+    },
+    "codespaces.checkPermissionsForDevcontainer" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/codespaces/permissions_check"
+    },
+    "codespaces.codespaceMachinesForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/codespaces/{codespace_name}/machines"
+    },
+    "codespaces.createForAuthenticatedUser" : {
+      "method" : "POST",
+      "path" : "/user/codespaces"
+    },
+    "codespaces.createOrUpdateOrgSecret" : {
+      "method" : "PUT",
+      "path" : "/orgs/{org}/codespaces/secrets/{secret_name}"
+    },
+    "codespaces.createOrUpdateRepoSecret" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/codespaces/secrets/{secret_name}"
+    },
+    "codespaces.createOrUpdateSecretForAuthenticatedUser" : {
+      "method" : "PUT",
+      "path" : "/user/codespaces/secrets/{secret_name}"
+    },
+    "codespaces.createWithPrForAuthenticatedUser" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/pulls/{pull_number}/codespaces"
+    },
+    "codespaces.createWithRepoForAuthenticatedUser" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/codespaces"
+    },
+    "codespaces.deleteForAuthenticatedUser" : {
+      "method" : "DELETE",
+      "path" : "/user/codespaces/{codespace_name}"
+    },
+    "codespaces.deleteFromOrganization" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/members/{username}/codespaces/{codespace_name}"
+    },
+    "codespaces.deleteOrgSecret" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/codespaces/secrets/{secret_name}"
+    },
+    "codespaces.deleteRepoSecret" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/codespaces/secrets/{secret_name}"
+    },
+    "codespaces.deleteSecretForAuthenticatedUser" : {
+      "method" : "DELETE",
+      "path" : "/user/codespaces/secrets/{secret_name}"
+    },
+    "codespaces.exportForAuthenticatedUser" : {
+      "method" : "POST",
+      "path" : "/user/codespaces/{codespace_name}/exports"
+    },
+    "codespaces.getCodespacesForUserInOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/members/{username}/codespaces"
+    },
+    "codespaces.getExportDetailsForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/codespaces/{codespace_name}/exports/{export_id}"
+    },
+    "codespaces.getForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/codespaces/{codespace_name}"
+    },
+    "codespaces.getOrgPublicKey" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/codespaces/secrets/public-key"
+    },
+    "codespaces.getOrgSecret" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/codespaces/secrets/{secret_name}"
+    },
+    "codespaces.getPublicKeyForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/codespaces/secrets/public-key"
+    },
+    "codespaces.getRepoPublicKey" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/codespaces/secrets/public-key"
+    },
+    "codespaces.getRepoSecret" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/codespaces/secrets/{secret_name}"
+    },
+    "codespaces.getSecretForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/codespaces/secrets/{secret_name}"
+    },
+    "codespaces.listDevcontainersInRepositoryForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/codespaces/devcontainers"
+    },
+    "codespaces.listForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/codespaces"
+    },
+    "codespaces.listInOrganization" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/codespaces"
+    },
+    "codespaces.listInRepositoryForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/codespaces"
+    },
+    "codespaces.listOrgSecrets" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/codespaces/secrets"
+    },
+    "codespaces.listRepoSecrets" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/codespaces/secrets"
+    },
+    "codespaces.listRepositoriesForSecretForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/codespaces/secrets/{secret_name}/repositories"
+    },
+    "codespaces.listSecretsForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/codespaces/secrets"
+    },
+    "codespaces.listSelectedReposForOrgSecret" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/codespaces/secrets/{secret_name}/repositories"
+    },
+    "codespaces.preFlightWithRepoForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/codespaces/new"
+    },
+    "codespaces.publishForAuthenticatedUser" : {
+      "method" : "POST",
+      "path" : "/user/codespaces/{codespace_name}/publish"
+    },
+    "codespaces.removeRepositoryForSecretForAuthenticatedUser" : {
+      "method" : "DELETE",
+      "path" : "/user/codespaces/secrets/{secret_name}/repositories/{repository_id}"
+    },
+    "codespaces.removeSelectedRepoFromOrgSecret" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/codespaces/secrets/{secret_name}/repositories/{repository_id}"
+    },
+    "codespaces.repoMachinesForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/codespaces/machines"
+    },
+    "codespaces.setRepositoriesForSecretForAuthenticatedUser" : {
+      "method" : "PUT",
+      "path" : "/user/codespaces/secrets/{secret_name}/repositories"
+    },
+    "codespaces.setSelectedReposForOrgSecret" : {
+      "method" : "PUT",
+      "path" : "/orgs/{org}/codespaces/secrets/{secret_name}/repositories"
+    },
+    "codespaces.startForAuthenticatedUser" : {
+      "method" : "POST",
+      "path" : "/user/codespaces/{codespace_name}/start"
+    },
+    "codespaces.stopForAuthenticatedUser" : {
+      "method" : "POST",
+      "path" : "/user/codespaces/{codespace_name}/stop"
+    },
+    "codespaces.stopInOrganization" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/members/{username}/codespaces/{codespace_name}/stop"
+    },
+    "codespaces.updateForAuthenticatedUser" : {
+      "method" : "PATCH",
+      "path" : "/user/codespaces/{codespace_name}"
+    },
+    "copilot.addCopilotSeatsForTeams" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/copilot/billing/selected_teams"
+    },
+    "copilot.addCopilotSeatsForUsers" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/copilot/billing/selected_users"
+    },
+    "copilot.cancelCopilotSeatAssignmentForTeams" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/copilot/billing/selected_teams"
+    },
+    "copilot.cancelCopilotSeatAssignmentForUsers" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/copilot/billing/selected_users"
+    },
+    "copilot.copilotMetricsForOrganization" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/copilot/metrics"
+    },
+    "copilot.copilotMetricsForTeam" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/team/{team_slug}/copilot/metrics"
+    },
+    "copilot.getCopilotOrganizationDetails" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/copilot/billing"
+    },
+    "copilot.getCopilotSeatDetailsForUser" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/members/{username}/copilot"
+    },
+    "copilot.listCopilotSeats" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/copilot/billing/seats"
+    },
+    "credentials.addSelectedRepoToOrgSecret" : {
+      "method" : "PUT",
+      "path" : "/orgs/{org}/dependabot/secrets/{secret_name}/repositories/{repository_id}"
+    },
+    "credentials.createOrUpdateOrgSecret" : {
+      "method" : "PUT",
+      "path" : "/orgs/{org}/dependabot/secrets/{secret_name}"
+    },
+    "credentials.createOrUpdateRepoSecret" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/dependabot/secrets/{secret_name}"
+    },
+    "credentials.deleteOrgSecret" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/dependabot/secrets/{secret_name}"
+    },
+    "credentials.deleteRepoSecret" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/dependabot/secrets/{secret_name}"
+    },
+    "credentials.getAlert" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/dependabot/alerts/{alert_number}"
+    },
+    "credentials.getOrgPublicKey" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/dependabot/secrets/public-key"
+    },
+    "credentials.getOrgSecret" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/dependabot/secrets/{secret_name}"
+    },
+    "credentials.getRepoPublicKey" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/dependabot/secrets/public-key"
+    },
+    "credentials.getRepoSecret" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/dependabot/secrets/{secret_name}"
+    },
+    "credentials.listAlertsForEnterprise" : {
+      "method" : "GET",
+      "path" : "/enterprises/{enterprise}/dependabot/alerts"
+    },
+    "credentials.listAlertsForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/dependabot/alerts"
+    },
+    "credentials.listAlertsForRepo" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/dependabot/alerts"
+    },
+    "credentials.listOrgSecrets" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/dependabot/secrets"
+    },
+    "credentials.listRepoSecrets" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/dependabot/secrets"
+    },
+    "credentials.listSelectedReposForOrgSecret" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/dependabot/secrets/{secret_name}/repositories"
+    },
+    "credentials.removeSelectedRepoFromOrgSecret" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/dependabot/secrets/{secret_name}/repositories/{repository_id}"
+    },
+    "credentials.repositoryAccessForOrg" : {
+      "method" : "GET",
+      "path" : "/organizations/{org}/dependabot/repository-access"
+    },
+    "credentials.setRepositoryAccessDefaultLevel" : {
+      "method" : "PUT",
+      "path" : "/organizations/{org}/dependabot/repository-access/default-level"
+    },
+    "credentials.setSelectedReposForOrgSecret" : {
+      "method" : "PUT",
+      "path" : "/orgs/{org}/dependabot/secrets/{secret_name}/repositories"
+    },
+    "credentials.updateAlert" : {
+      "method" : "PATCH",
+      "path" : "/repos/{owner}/{repo}/dependabot/alerts/{alert_number}"
+    },
+    "credentials.updateRepositoryAccessForOrg" : {
+      "method" : "PATCH",
+      "path" : "/organizations/{org}/dependabot/repository-access"
+    },
+    "dependencyGraph.createRepositorySnapshot" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/dependency-graph/snapshots"
+    },
+    "dependencyGraph.diffRange" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/dependency-graph/compare/{basehead}"
+    },
+    "dependencyGraph.exportSbom" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/dependency-graph/sbom"
+    },
+    "emojis.add" : {
+      "method" : "PUT",
+      "path" : "/enterprises/{enterprise}/teams/{enterprise-team}/memberships/{username}"
+    },
+    "emojis.bulkAdd" : {
+      "method" : "POST",
+      "path" : "/enterprises/{enterprise}/teams/{enterprise-team}/memberships/add"
+    },
+    "emojis.bulkRemove" : {
+      "method" : "POST",
+      "path" : "/enterprises/{enterprise}/teams/{enterprise-team}/memberships/remove"
+    },
+    "emojis.get" : {
+      "method" : "GET",
+      "path" : "/enterprises/{enterprise}/teams/{enterprise-team}/memberships/{username}"
+    },
+    "emojis.list" : {
+      "method" : "GET",
+      "path" : "/enterprises/{enterprise}/teams/{enterprise-team}/memberships"
+    },
+    "emojis.remove" : {
+      "method" : "DELETE",
+      "path" : "/enterprises/{enterprise}/teams/{enterprise-team}/memberships/{username}"
+    },
+    "enterpriseTeamOrganizations.add" : {
+      "method" : "PUT",
+      "path" : "/enterprises/{enterprise}/teams/{enterprise-team}/organizations/{org}"
+    },
+    "enterpriseTeamOrganizations.bulkAdd" : {
+      "method" : "POST",
+      "path" : "/enterprises/{enterprise}/teams/{enterprise-team}/organizations/add"
+    },
+    "enterpriseTeamOrganizations.bulkRemove" : {
+      "method" : "POST",
+      "path" : "/enterprises/{enterprise}/teams/{enterprise-team}/organizations/remove"
+    },
+    "enterpriseTeamOrganizations.delete" : {
+      "method" : "DELETE",
+      "path" : "/enterprises/{enterprise}/teams/{enterprise-team}/organizations/{org}"
+    },
+    "enterpriseTeamOrganizations.getAssignment" : {
+      "method" : "GET",
+      "path" : "/enterprises/{enterprise}/teams/{enterprise-team}/organizations/{org}"
+    },
+    "enterpriseTeamOrganizations.getAssignments" : {
+      "method" : "GET",
+      "path" : "/enterprises/{enterprise}/teams/{enterprise-team}/organizations"
+    },
+    "enterpriseTeams.create" : {
+      "method" : "POST",
+      "path" : "/enterprises/{enterprise}/teams"
+    },
+    "enterpriseTeams.delete" : {
+      "method" : "DELETE",
+      "path" : "/enterprises/{enterprise}/teams/{team_slug}"
+    },
+    "enterpriseTeams.get" : {
+      "method" : "GET",
+      "path" : "/enterprises/{enterprise}/teams/{team_slug}"
+    },
+    "enterpriseTeams.list" : {
+      "method" : "GET",
+      "path" : "/enterprises/{enterprise}/teams"
+    },
+    "enterpriseTeams.update" : {
+      "method" : "PATCH",
+      "path" : "/enterprises/{enterprise}/teams/{team_slug}"
+    },
+    "gists.checkIsStarred" : {
+      "method" : "GET",
+      "path" : "/gists/{gist_id}/star"
+    },
+    "gists.create" : {
+      "method" : "POST",
+      "path" : "/gists"
+    },
+    "gists.createComment" : {
+      "method" : "POST",
+      "path" : "/gists/{gist_id}/comments"
+    },
+    "gists.delete" : {
+      "method" : "DELETE",
+      "path" : "/gists/{gist_id}"
+    },
+    "gists.deleteComment" : {
+      "method" : "DELETE",
+      "path" : "/gists/{gist_id}/comments/{comment_id}"
+    },
+    "gists.fork" : {
+      "method" : "POST",
+      "path" : "/gists/{gist_id}/forks"
+    },
+    "gists.get" : {
+      "method" : "GET",
+      "path" : "/gists/{gist_id}"
+    },
+    "gists.getComment" : {
+      "method" : "GET",
+      "path" : "/gists/{gist_id}/comments/{comment_id}"
+    },
+    "gists.getRevision" : {
+      "method" : "GET",
+      "path" : "/gists/{gist_id}/{sha}"
+    },
+    "gists.list" : {
+      "method" : "GET",
+      "path" : "/gists"
+    },
+    "gists.listComments" : {
+      "method" : "GET",
+      "path" : "/gists/{gist_id}/comments"
+    },
+    "gists.listCommits" : {
+      "method" : "GET",
+      "path" : "/gists/{gist_id}/commits"
+    },
+    "gists.listForUser" : {
+      "method" : "GET",
+      "path" : "/users/{username}/gists"
+    },
+    "gists.listForks" : {
+      "method" : "GET",
+      "path" : "/gists/{gist_id}/forks"
+    },
+    "gists.listPublic" : {
+      "method" : "GET",
+      "path" : "/gists/public"
+    },
+    "gists.listStarred" : {
+      "method" : "GET",
+      "path" : "/gists/starred"
+    },
+    "gists.star" : {
+      "method" : "PUT",
+      "path" : "/gists/{gist_id}/star"
+    },
+    "gists.unstar" : {
+      "method" : "DELETE",
+      "path" : "/gists/{gist_id}/star"
+    },
+    "gists.update" : {
+      "method" : "PATCH",
+      "path" : "/gists/{gist_id}"
+    },
+    "gists.updateComment" : {
+      "method" : "PATCH",
+      "path" : "/gists/{gist_id}/comments/{comment_id}"
+    },
+    "git.createBlob" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/git/blobs"
+    },
+    "git.createCommit" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/git/commits"
+    },
+    "git.createRef" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/git/refs"
+    },
+    "git.createTag" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/git/tags"
+    },
+    "git.createTree" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/git/trees"
+    },
+    "git.deleteRef" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/git/refs/{ref}"
+    },
+    "git.getBlob" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/git/blobs/{file_sha}"
+    },
+    "git.getCommit" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/git/commits/{commit_sha}"
+    },
+    "git.getRef" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/git/ref/{ref}"
+    },
+    "git.getTag" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/git/tags/{tag_sha}"
+    },
+    "git.getTree" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/git/trees/{tree_sha}"
+    },
+    "git.listMatchingRefs" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/git/matching-refs/{ref}"
+    },
+    "git.updateRef" : {
+      "method" : "PATCH",
+      "path" : "/repos/{owner}/{repo}/git/refs/{ref}"
+    },
+    "gitignore.getAllTemplates" : {
+      "method" : "GET",
+      "path" : "/gitignore/templates"
+    },
+    "gitignore.getTemplate" : {
+      "method" : "GET",
+      "path" : "/gitignore/templates/{name}"
+    },
+    "hostedCompute.createNetworkConfigurationForOrg" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/settings/network-configurations"
+    },
+    "hostedCompute.deleteNetworkConfigurationFromOrg" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/settings/network-configurations/{network_configuration_id}"
+    },
+    "hostedCompute.getNetworkConfigurationForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/settings/network-configurations/{network_configuration_id}"
+    },
+    "hostedCompute.getNetworkSettingsForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/settings/network-settings/{network_settings_id}"
+    },
+    "hostedCompute.listNetworkConfigurationsForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/settings/network-configurations"
+    },
+    "hostedCompute.updateNetworkConfigurationForOrg" : {
+      "method" : "PATCH",
+      "path" : "/orgs/{org}/settings/network-configurations/{network_configuration_id}"
+    },
+    "interactions.getRestrictionsForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/interaction-limits"
+    },
+    "interactions.getRestrictionsForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/interaction-limits"
+    },
+    "interactions.getRestrictionsForRepo" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/interaction-limits"
+    },
+    "interactions.getRestrictionsForYourPublicRepos" : {
+      "method" : "GET",
+      "path" : "/user/interaction-limits"
+    },
+    "interactions.removeRestrictionsForAuthenticatedUser" : {
+      "method" : "DELETE",
+      "path" : "/user/interaction-limits"
+    },
+    "interactions.removeRestrictionsForOrg" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/interaction-limits"
+    },
+    "interactions.removeRestrictionsForRepo" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/interaction-limits"
+    },
+    "interactions.removeRestrictionsForYourPublicRepos" : {
+      "method" : "DELETE",
+      "path" : "/user/interaction-limits"
+    },
+    "interactions.setRestrictionsForAuthenticatedUser" : {
+      "method" : "PUT",
+      "path" : "/user/interaction-limits"
+    },
+    "interactions.setRestrictionsForOrg" : {
+      "method" : "PUT",
+      "path" : "/orgs/{org}/interaction-limits"
+    },
+    "interactions.setRestrictionsForRepo" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/interaction-limits"
+    },
+    "interactions.setRestrictionsForYourPublicRepos" : {
+      "method" : "PUT",
+      "path" : "/user/interaction-limits"
+    },
+    "issues.addAssignees" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/issues/{issue_number}/assignees"
+    },
+    "issues.addBlockedByDependency" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/issues/{issue_number}/dependencies/blocked_by"
+    },
+    "issues.addLabels" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/issues/{issue_number}/labels"
+    },
+    "issues.addSubIssue" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/issues/{issue_number}/sub_issues"
+    },
+    "issues.checkUserCanBeAssigned" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/assignees/{assignee}"
+    },
+    "issues.checkUserCanBeAssignedToIssue" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/issues/{issue_number}/assignees/{assignee}"
+    },
+    "issues.create" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/issues"
+    },
+    "issues.createComment" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/issues/{issue_number}/comments"
+    },
+    "issues.createLabel" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/labels"
+    },
+    "issues.createMilestone" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/milestones"
+    },
+    "issues.deleteComment" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/issues/comments/{comment_id}"
+    },
+    "issues.deleteLabel" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/labels/{name}"
+    },
+    "issues.deleteMilestone" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/milestones/{milestone_number}"
+    },
+    "issues.get" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/issues/{issue_number}"
+    },
+    "issues.getComment" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/issues/comments/{comment_id}"
+    },
+    "issues.getEvent" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/issues/events/{event_id}"
+    },
+    "issues.getLabel" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/labels/{name}"
+    },
+    "issues.getMilestone" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/milestones/{milestone_number}"
+    },
+    "issues.getParent" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/issues/{issue_number}/parent"
+    },
+    "issues.list" : {
+      "method" : "GET",
+      "path" : "/issues"
+    },
+    "issues.listAssignees" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/assignees"
+    },
+    "issues.listComments" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/issues/{issue_number}/comments"
+    },
+    "issues.listCommentsForRepo" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/issues/comments"
+    },
+    "issues.listDependenciesBlockedBy" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/issues/{issue_number}/dependencies/blocked_by"
+    },
+    "issues.listDependenciesBlocking" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/issues/{issue_number}/dependencies/blocking"
+    },
+    "issues.listEvents" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/issues/{issue_number}/events"
+    },
+    "issues.listEventsForRepo" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/issues/events"
+    },
+    "issues.listEventsForTimeline" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/issues/{issue_number}/timeline"
+    },
+    "issues.listForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/issues"
+    },
+    "issues.listForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/issues"
+    },
+    "issues.listForRepo" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/issues"
+    },
+    "issues.listLabelsForMilestone" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/milestones/{milestone_number}/labels"
+    },
+    "issues.listLabelsForRepo" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/labels"
+    },
+    "issues.listLabelsOnIssue" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/issues/{issue_number}/labels"
+    },
+    "issues.listMilestones" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/milestones"
+    },
+    "issues.listSubIssues" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/issues/{issue_number}/sub_issues"
+    },
+    "issues.lock" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/issues/{issue_number}/lock"
+    },
+    "issues.removeAllLabels" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/issues/{issue_number}/labels"
+    },
+    "issues.removeAssignees" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/issues/{issue_number}/assignees"
+    },
+    "issues.removeDependencyBlockedBy" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/issues/{issue_number}/dependencies/blocked_by/{issue_id}"
+    },
+    "issues.removeLabel" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/issues/{issue_number}/labels/{name}"
+    },
+    "issues.removeSubIssue" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/issues/{issue_number}/sub_issue"
+    },
+    "issues.reprioritizeSubIssue" : {
+      "method" : "PATCH",
+      "path" : "/repos/{owner}/{repo}/issues/{issue_number}/sub_issues/priority"
+    },
+    "issues.setLabels" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/issues/{issue_number}/labels"
+    },
+    "issues.unlock" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/issues/{issue_number}/lock"
+    },
+    "issues.update" : {
+      "method" : "PATCH",
+      "path" : "/repos/{owner}/{repo}/issues/{issue_number}"
+    },
+    "issues.updateComment" : {
+      "method" : "PATCH",
+      "path" : "/repos/{owner}/{repo}/issues/comments/{comment_id}"
+    },
+    "issues.updateLabel" : {
+      "method" : "PATCH",
+      "path" : "/repos/{owner}/{repo}/labels/{name}"
+    },
+    "issues.updateMilestone" : {
+      "method" : "PATCH",
+      "path" : "/repos/{owner}/{repo}/milestones/{milestone_number}"
+    },
+    "licenses.get" : {
+      "method" : "GET",
+      "path" : "/licenses/{license}"
+    },
+    "licenses.getAllCommonlyUsed" : {
+      "method" : "GET",
+      "path" : "/licenses"
+    },
+    "licenses.getForRepo" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/license"
+    },
+    "markdown.render" : {
+      "method" : "POST",
+      "path" : "/markdown"
+    },
+    "markdown.renderRaw" : {
+      "method" : "POST",
+      "path" : "/markdown/raw"
+    },
+    "meta.get" : {
+      "method" : "GET",
+      "path" : "/meta"
+    },
+    "meta.getAllVersions" : {
+      "method" : "GET",
+      "path" : "/versions"
+    },
+    "meta.getOctocat" : {
+      "method" : "GET",
+      "path" : "/octocat"
+    },
+    "meta.getZen" : {
+      "method" : "GET",
+      "path" : "/zen"
+    },
+    "meta.root" : {
+      "method" : "GET",
+      "path" : "/"
+    },
+    "migrations.deleteArchiveForAuthenticatedUser" : {
+      "method" : "DELETE",
+      "path" : "/user/migrations/{migration_id}/archive"
+    },
+    "migrations.deleteArchiveForOrg" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/migrations/{migration_id}/archive"
+    },
+    "migrations.downloadArchiveForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/migrations/{migration_id}/archive"
+    },
+    "migrations.getArchiveForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/migrations/{migration_id}/archive"
+    },
+    "migrations.getStatusForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/migrations/{migration_id}"
+    },
+    "migrations.getStatusForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/migrations/{migration_id}"
+    },
+    "migrations.listForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/migrations"
+    },
+    "migrations.listForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/migrations"
+    },
+    "migrations.listReposForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/migrations/{migration_id}/repositories"
+    },
+    "migrations.listReposForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/migrations/{migration_id}/repositories"
+    },
+    "migrations.listReposForUser" : {
+      "method" : "GET",
+      "path" : "/user/migrations/{migration_id}/repositories"
+    },
+    "migrations.startForAuthenticatedUser" : {
+      "method" : "POST",
+      "path" : "/user/migrations"
+    },
+    "migrations.startForOrg" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/migrations"
+    },
+    "migrations.unlockRepoForAuthenticatedUser" : {
+      "method" : "DELETE",
+      "path" : "/user/migrations/{migration_id}/repos/{repo_name}/lock"
+    },
+    "migrations.unlockRepoForOrg" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/migrations/{migration_id}/repos/{repo_name}/lock"
+    },
+    "oidc.getOidcCustomSubTemplateForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/actions/oidc/customization/sub"
+    },
+    "oidc.updateOidcCustomSubTemplateForOrg" : {
+      "method" : "PUT",
+      "path" : "/orgs/{org}/actions/oidc/customization/sub"
+    },
+    "orgs.assignTeamToOrgRole" : {
+      "method" : "PUT",
+      "path" : "/orgs/{org}/organization-roles/teams/{team_slug}/{role_id}"
+    },
+    "orgs.assignUserToOrgRole" : {
+      "method" : "PUT",
+      "path" : "/orgs/{org}/organization-roles/users/{username}/{role_id}"
+    },
+    "orgs.blockUser" : {
+      "method" : "PUT",
+      "path" : "/orgs/{org}/blocks/{username}"
+    },
+    "orgs.cancelInvitation" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/invitations/{invitation_id}"
+    },
+    "orgs.checkBlockedUser" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/blocks/{username}"
+    },
+    "orgs.checkMembershipForUser" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/members/{username}"
+    },
+    "orgs.checkPublicMembershipForUser" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/public_members/{username}"
+    },
+    "orgs.convertMemberToOutsideCollaborator" : {
+      "method" : "PUT",
+      "path" : "/orgs/{org}/outside_collaborators/{username}"
+    },
+    "orgs.createArtifactDeploymentRecord" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/artifacts/metadata/deployment-record"
+    },
+    "orgs.createArtifactStorageRecord" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/artifacts/metadata/storage-record"
+    },
+    "orgs.createInvitation" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/invitations"
+    },
+    "orgs.createIssueType" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/issue-types"
+    },
+    "orgs.createWebhook" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/hooks"
+    },
+    "orgs.customPropertiesForOrgsCreateOrUpdateOrganizationValues" : {
+      "method" : "PATCH",
+      "path" : "/organizations/{org}/org-properties/values"
+    },
+    "orgs.customPropertiesForOrgsGetOrganizationValues" : {
+      "method" : "GET",
+      "path" : "/organizations/{org}/org-properties/values"
+    },
+    "orgs.customPropertiesForReposCreateOrUpdateOrganizationDefinition" : {
+      "method" : "PUT",
+      "path" : "/orgs/{org}/properties/schema/{custom_property_name}"
+    },
+    "orgs.customPropertiesForReposCreateOrUpdateOrganizationDefinitions" : {
+      "method" : "PATCH",
+      "path" : "/orgs/{org}/properties/schema"
+    },
+    "orgs.customPropertiesForReposCreateOrUpdateOrganizationValues" : {
+      "method" : "PATCH",
+      "path" : "/orgs/{org}/properties/values"
+    },
+    "orgs.customPropertiesForReposDeleteOrganizationDefinition" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/properties/schema/{custom_property_name}"
+    },
+    "orgs.customPropertiesForReposGetOrganizationDefinition" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/properties/schema/{custom_property_name}"
+    },
+    "orgs.customPropertiesForReposGetOrganizationDefinitions" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/properties/schema"
+    },
+    "orgs.customPropertiesForReposGetOrganizationValues" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/properties/values"
+    },
+    "orgs.delete" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}"
+    },
+    "orgs.deleteAttestationsBulk" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/attestations/delete-request"
+    },
+    "orgs.deleteAttestationsById" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/attestations/{attestation_id}"
+    },
+    "orgs.deleteAttestationsBySubjectDigest" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/attestations/digest/{subject_digest}"
+    },
+    "orgs.deleteIssueType" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/issue-types/{issue_type_id}"
+    },
+    "orgs.deleteWebhook" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/hooks/{hook_id}"
+    },
+    "orgs.disableSelectedRepositoryImmutableReleasesOrganization" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/settings/immutable-releases/repositories/{repository_id}"
+    },
+    "orgs.enableSelectedRepositoryImmutableReleasesOrganization" : {
+      "method" : "PUT",
+      "path" : "/orgs/{org}/settings/immutable-releases/repositories/{repository_id}"
+    },
+    "orgs.get" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}"
+    },
+    "orgs.getImmutableReleasesSettings" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/settings/immutable-releases"
+    },
+    "orgs.getImmutableReleasesSettingsRepositories" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/settings/immutable-releases/repositories"
+    },
+    "orgs.getMembershipForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/memberships/orgs/{org}"
+    },
+    "orgs.getMembershipForUser" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/memberships/{username}"
+    },
+    "orgs.getOrgRole" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/organization-roles/{role_id}"
+    },
+    "orgs.getOrgRulesetHistory" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/rulesets/{ruleset_id}/history"
+    },
+    "orgs.getOrgRulesetVersion" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/rulesets/{ruleset_id}/history/{version_id}"
+    },
+    "orgs.getWebhook" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/hooks/{hook_id}"
+    },
+    "orgs.getWebhookConfigForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/hooks/{hook_id}/config"
+    },
+    "orgs.getWebhookDelivery" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/hooks/{hook_id}/deliveries/{delivery_id}"
+    },
+    "orgs.list" : {
+      "method" : "GET",
+      "path" : "/organizations"
+    },
+    "orgs.listAppInstallations" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/installations"
+    },
+    "orgs.listArtifactDeploymentRecords" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/artifacts/{subject_digest}/metadata/deployment-records"
+    },
+    "orgs.listArtifactStorageRecords" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/artifacts/{subject_digest}/metadata/storage-records"
+    },
+    "orgs.listAttestationRepositories" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/attestations/repositories"
+    },
+    "orgs.listAttestations" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/attestations/{subject_digest}"
+    },
+    "orgs.listAttestationsBulk" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/attestations/bulk-list{?per_page,before,after}"
+    },
+    "orgs.listBlockedUsers" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/blocks"
+    },
+    "orgs.listFailedInvitations" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/failed_invitations"
+    },
+    "orgs.listForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/orgs"
+    },
+    "orgs.listForUser" : {
+      "method" : "GET",
+      "path" : "/users/{username}/orgs"
+    },
+    "orgs.listInvitationTeams" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/invitations/{invitation_id}/teams"
+    },
+    "orgs.listIssueTypes" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/issue-types"
+    },
+    "orgs.listMembers" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/members"
+    },
+    "orgs.listMembershipsForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/memberships/orgs"
+    },
+    "orgs.listOrgRoleTeams" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/organization-roles/{role_id}/teams"
+    },
+    "orgs.listOrgRoleUsers" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/organization-roles/{role_id}/users"
+    },
+    "orgs.listOrgRoles" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/organization-roles"
+    },
+    "orgs.listOrganizationFineGrainedPermissions" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/organization-fine-grained-permissions"
+    },
+    "orgs.listOutsideCollaborators" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/outside_collaborators"
+    },
+    "orgs.listPatGrantRepositories" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/personal-access-tokens/{pat_id}/repositories"
+    },
+    "orgs.listPatGrantRequestRepositories" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/personal-access-token-requests/{pat_request_id}/repositories"
+    },
+    "orgs.listPatGrantRequests" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/personal-access-token-requests"
+    },
+    "orgs.listPatGrants" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/personal-access-tokens"
+    },
+    "orgs.listPendingInvitations" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/invitations"
+    },
+    "orgs.listPublicMembers" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/public_members"
+    },
+    "orgs.listWebhookDeliveries" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/hooks/{hook_id}/deliveries"
+    },
+    "orgs.listWebhooks" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/hooks"
+    },
+    "orgs.pingWebhook" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/hooks/{hook_id}/pings"
+    },
+    "orgs.redeliverWebhookDelivery" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/hooks/{hook_id}/deliveries/{delivery_id}/attempts"
+    },
+    "orgs.removeMember" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/members/{username}"
+    },
+    "orgs.removeMembershipForUser" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/memberships/{username}"
+    },
+    "orgs.removeOutsideCollaborator" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/outside_collaborators/{username}"
+    },
+    "orgs.removePublicMembershipForAuthenticatedUser" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/public_members/{username}"
+    },
+    "orgs.reviewPatGrantRequest" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/personal-access-token-requests/{pat_request_id}"
+    },
+    "orgs.reviewPatGrantRequestsInBulk" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/personal-access-token-requests"
+    },
+    "orgs.revokeAllOrgRolesTeam" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/organization-roles/teams/{team_slug}"
+    },
+    "orgs.revokeAllOrgRolesUser" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/organization-roles/users/{username}"
+    },
+    "orgs.revokeOrgRoleTeam" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/organization-roles/teams/{team_slug}/{role_id}"
+    },
+    "orgs.revokeOrgRoleUser" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/organization-roles/users/{username}/{role_id}"
+    },
+    "orgs.setClusterDeploymentRecords" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/artifacts/metadata/deployment-record/cluster/{cluster}"
+    },
+    "orgs.setImmutableReleasesSettings" : {
+      "method" : "PUT",
+      "path" : "/orgs/{org}/settings/immutable-releases"
+    },
+    "orgs.setImmutableReleasesSettingsRepositories" : {
+      "method" : "PUT",
+      "path" : "/orgs/{org}/settings/immutable-releases/repositories"
+    },
+    "orgs.setMembershipForUser" : {
+      "method" : "PUT",
+      "path" : "/orgs/{org}/memberships/{username}"
+    },
+    "orgs.setPublicMembershipForAuthenticatedUser" : {
+      "method" : "PUT",
+      "path" : "/orgs/{org}/public_members/{username}"
+    },
+    "orgs.unblockUser" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/blocks/{username}"
+    },
+    "orgs.update" : {
+      "method" : "PATCH",
+      "path" : "/orgs/{org}"
+    },
+    "orgs.updateIssueType" : {
+      "method" : "PUT",
+      "path" : "/orgs/{org}/issue-types/{issue_type_id}"
+    },
+    "orgs.updateMembershipForAuthenticatedUser" : {
+      "method" : "PATCH",
+      "path" : "/user/memberships/orgs/{org}"
+    },
+    "orgs.updatePatAccess" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/personal-access-tokens/{pat_id}"
+    },
+    "orgs.updatePatAccesses" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/personal-access-tokens"
+    },
+    "orgs.updateWebhook" : {
+      "method" : "PATCH",
+      "path" : "/orgs/{org}/hooks/{hook_id}"
+    },
+    "orgs.updateWebhookConfigForOrg" : {
+      "method" : "PATCH",
+      "path" : "/orgs/{org}/hooks/{hook_id}/config"
+    },
+    "packages.deletePackageForAuthenticatedUser" : {
+      "method" : "DELETE",
+      "path" : "/user/packages/{package_type}/{package_name}"
+    },
+    "packages.deletePackageForOrg" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/packages/{package_type}/{package_name}"
+    },
+    "packages.deletePackageForUser" : {
+      "method" : "DELETE",
+      "path" : "/users/{username}/packages/{package_type}/{package_name}"
+    },
+    "packages.deletePackageVersionForAuthenticatedUser" : {
+      "method" : "DELETE",
+      "path" : "/user/packages/{package_type}/{package_name}/versions/{package_version_id}"
+    },
+    "packages.deletePackageVersionForOrg" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/packages/{package_type}/{package_name}/versions/{package_version_id}"
+    },
+    "packages.deletePackageVersionForUser" : {
+      "method" : "DELETE",
+      "path" : "/users/{username}/packages/{package_type}/{package_name}/versions/{package_version_id}"
+    },
+    "packages.getAllPackageVersionsForAPackageOwnedByAnOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/packages/{package_type}/{package_name}/versions"
+    },
+    "packages.getAllPackageVersionsForAPackageOwnedByTheAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/packages/{package_type}/{package_name}/versions"
+    },
+    "packages.getAllPackageVersionsForPackageOwnedByAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/packages/{package_type}/{package_name}/versions"
+    },
+    "packages.getAllPackageVersionsForPackageOwnedByOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/packages/{package_type}/{package_name}/versions"
+    },
+    "packages.getAllPackageVersionsForPackageOwnedByUser" : {
+      "method" : "GET",
+      "path" : "/users/{username}/packages/{package_type}/{package_name}/versions"
+    },
+    "packages.getPackageForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/packages/{package_type}/{package_name}"
+    },
+    "packages.getPackageForOrganization" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/packages/{package_type}/{package_name}"
+    },
+    "packages.getPackageForUser" : {
+      "method" : "GET",
+      "path" : "/users/{username}/packages/{package_type}/{package_name}"
+    },
+    "packages.getPackageVersionForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/packages/{package_type}/{package_name}/versions/{package_version_id}"
+    },
+    "packages.getPackageVersionForOrganization" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/packages/{package_type}/{package_name}/versions/{package_version_id}"
+    },
+    "packages.getPackageVersionForUser" : {
+      "method" : "GET",
+      "path" : "/users/{username}/packages/{package_type}/{package_name}/versions/{package_version_id}"
+    },
+    "packages.listDockerMigrationConflictingPackagesForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/docker/conflicts"
+    },
+    "packages.listDockerMigrationConflictingPackagesForOrganization" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/docker/conflicts"
+    },
+    "packages.listDockerMigrationConflictingPackagesForUser" : {
+      "method" : "GET",
+      "path" : "/users/{username}/docker/conflicts"
+    },
+    "packages.listPackagesForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/packages"
+    },
+    "packages.listPackagesForOrganization" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/packages"
+    },
+    "packages.listPackagesForUser" : {
+      "method" : "GET",
+      "path" : "/users/{username}/packages"
+    },
+    "packages.restorePackageForAuthenticatedUser" : {
+      "method" : "POST",
+      "path" : "/user/packages/{package_type}/{package_name}/restore{?token}"
+    },
+    "packages.restorePackageForOrg" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/packages/{package_type}/{package_name}/restore{?token}"
+    },
+    "packages.restorePackageForUser" : {
+      "method" : "POST",
+      "path" : "/users/{username}/packages/{package_type}/{package_name}/restore{?token}"
+    },
+    "packages.restorePackageVersionForAuthenticatedUser" : {
+      "method" : "POST",
+      "path" : "/user/packages/{package_type}/{package_name}/versions/{package_version_id}/restore"
+    },
+    "packages.restorePackageVersionForOrg" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/packages/{package_type}/{package_name}/versions/{package_version_id}/restore"
+    },
+    "packages.restorePackageVersionForUser" : {
+      "method" : "POST",
+      "path" : "/users/{username}/packages/{package_type}/{package_name}/versions/{package_version_id}/restore"
+    },
+    "privateRegistries.createOrgPrivateRegistry" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/private-registries"
+    },
+    "privateRegistries.deleteOrgPrivateRegistry" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/private-registries/{secret_name}"
+    },
+    "privateRegistries.getOrgPrivateRegistry" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/private-registries/{secret_name}"
+    },
+    "privateRegistries.getOrgPublicKey" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/private-registries/public-key"
+    },
+    "privateRegistries.listOrgPrivateRegistries" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/private-registries"
+    },
+    "privateRegistries.updateOrgPrivateRegistry" : {
+      "method" : "PATCH",
+      "path" : "/orgs/{org}/private-registries/{secret_name}"
+    },
+    "projects.addFieldForOrg" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/projectsV2/{project_number}/fields"
+    },
+    "projects.addFieldForUser" : {
+      "method" : "POST",
+      "path" : "/users/{username}/projectsV2/{project_number}/fields"
+    },
+    "projects.addItemForOrg" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/projectsV2/{project_number}/items"
+    },
+    "projects.addItemForUser" : {
+      "method" : "POST",
+      "path" : "/users/{username}/projectsV2/{project_number}/items"
+    },
+    "projects.createDraftItemForAuthenticatedUser" : {
+      "method" : "POST",
+      "path" : "/user/{user_id}/projectsV2/{project_number}/drafts"
+    },
+    "projects.createDraftItemForOrg" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/projectsV2/{project_number}/drafts"
+    },
+    "projects.deleteItemForOrg" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/projectsV2/{project_number}/items/{item_id}"
+    },
+    "projects.deleteItemForUser" : {
+      "method" : "DELETE",
+      "path" : "/users/{username}/projectsV2/{project_number}/items/{item_id}"
+    },
+    "projects.getFieldForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/projectsV2/{project_number}/fields/{field_id}"
+    },
+    "projects.getFieldForUser" : {
+      "method" : "GET",
+      "path" : "/users/{username}/projectsV2/{project_number}/fields/{field_id}"
+    },
+    "projects.getForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/projectsV2/{project_number}"
+    },
+    "projects.getForUser" : {
+      "method" : "GET",
+      "path" : "/users/{username}/projectsV2/{project_number}"
+    },
+    "projects.getOrgItem" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/projectsV2/{project_number}/items/{item_id}"
+    },
+    "projects.getUserItem" : {
+      "method" : "GET",
+      "path" : "/users/{username}/projectsV2/{project_number}/items/{item_id}"
+    },
+    "projects.listFieldsForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/projectsV2/{project_number}/fields"
+    },
+    "projects.listFieldsForUser" : {
+      "method" : "GET",
+      "path" : "/users/{username}/projectsV2/{project_number}/fields"
+    },
+    "projects.listForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/projectsV2"
+    },
+    "projects.listForUser" : {
+      "method" : "GET",
+      "path" : "/users/{username}/projectsV2"
+    },
+    "projects.listItemsForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/projectsV2/{project_number}/items"
+    },
+    "projects.listItemsForUser" : {
+      "method" : "GET",
+      "path" : "/users/{username}/projectsV2/{project_number}/items"
+    },
+    "projects.updateItemForOrg" : {
+      "method" : "PATCH",
+      "path" : "/orgs/{org}/projectsV2/{project_number}/items/{item_id}"
+    },
+    "projects.updateItemForUser" : {
+      "method" : "PATCH",
+      "path" : "/users/{username}/projectsV2/{project_number}/items/{item_id}"
+    },
+    "pulls.checkIfMerged" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/pulls/{pull_number}/merge"
+    },
+    "pulls.create" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/pulls"
+    },
+    "pulls.createReplyForReviewComment" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/pulls/{pull_number}/comments/{comment_id}/replies"
+    },
+    "pulls.createReview" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/pulls/{pull_number}/reviews"
+    },
+    "pulls.createReviewComment" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/pulls/{pull_number}/comments"
+    },
+    "pulls.deletePendingReview" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}"
+    },
+    "pulls.deleteReviewComment" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/pulls/comments/{comment_id}"
+    },
+    "pulls.dismissReview" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/dismissals"
+    },
+    "pulls.get" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/pulls/{pull_number}"
+    },
+    "pulls.getReview" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}"
+    },
+    "pulls.getReviewComment" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/pulls/comments/{comment_id}"
+    },
+    "pulls.list" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/pulls"
+    },
+    "pulls.listCommentsForReview" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/comments"
+    },
+    "pulls.listCommits" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/pulls/{pull_number}/commits"
+    },
+    "pulls.listFiles" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/pulls/{pull_number}/files"
+    },
+    "pulls.listRequestedReviewers" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers"
+    },
+    "pulls.listReviewComments" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/pulls/{pull_number}/comments"
+    },
+    "pulls.listReviewCommentsForRepo" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/pulls/comments"
+    },
+    "pulls.listReviews" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/pulls/{pull_number}/reviews"
+    },
+    "pulls.merge" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/pulls/{pull_number}/merge"
+    },
+    "pulls.removeRequestedReviewers" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers"
+    },
+    "pulls.requestReviewers" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers"
+    },
+    "pulls.submitReview" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/events"
+    },
+    "pulls.update" : {
+      "method" : "PATCH",
+      "path" : "/repos/{owner}/{repo}/pulls/{pull_number}"
+    },
+    "pulls.updateBranch" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/pulls/{pull_number}/update-branch"
+    },
+    "pulls.updateReview" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}"
+    },
+    "pulls.updateReviewComment" : {
+      "method" : "PATCH",
+      "path" : "/repos/{owner}/{repo}/pulls/comments/{comment_id}"
+    },
+    "rateLimit.createForCommitComment" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/comments/{comment_id}/reactions"
+    },
+    "rateLimit.createForIssue" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/issues/{issue_number}/reactions"
+    },
+    "rateLimit.createForIssueComment" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/issues/comments/{comment_id}/reactions"
+    },
+    "rateLimit.createForPullRequestReviewComment" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/pulls/comments/{comment_id}/reactions"
+    },
+    "rateLimit.createForRelease" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/releases/{release_id}/reactions"
+    },
+    "rateLimit.createForTeamDiscussionCommentInOrg" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/comments/{comment_number}/reactions"
+    },
+    "rateLimit.createForTeamDiscussionInOrg" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/reactions"
+    },
+    "rateLimit.deleteForCommitComment" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/comments/{comment_id}/reactions/{reaction_id}"
+    },
+    "rateLimit.deleteForIssue" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/issues/{issue_number}/reactions/{reaction_id}"
+    },
+    "rateLimit.deleteForIssueComment" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/issues/comments/{comment_id}/reactions/{reaction_id}"
+    },
+    "rateLimit.deleteForPullRequestComment" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/pulls/comments/{comment_id}/reactions/{reaction_id}"
+    },
+    "rateLimit.deleteForRelease" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/releases/{release_id}/reactions/{reaction_id}"
+    },
+    "rateLimit.deleteForTeamDiscussion" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/reactions/{reaction_id}"
+    },
+    "rateLimit.deleteForTeamDiscussionComment" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/comments/{comment_number}/reactions/{reaction_id}"
+    },
+    "rateLimit.listForCommitComment" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/comments/{comment_id}/reactions"
+    },
+    "rateLimit.listForIssue" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/issues/{issue_number}/reactions"
+    },
+    "rateLimit.listForIssueComment" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/issues/comments/{comment_id}/reactions"
+    },
+    "rateLimit.listForPullRequestReviewComment" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/pulls/comments/{comment_id}/reactions"
+    },
+    "rateLimit.listForRelease" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/releases/{release_id}/reactions"
+    },
+    "rateLimit.listForTeamDiscussionCommentInOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/comments/{comment_number}/reactions"
+    },
+    "rateLimit.listForTeamDiscussionInOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/reactions"
+    },
+    "repos.acceptInvitation" : {
+      "method" : "PATCH",
+      "path" : "/user/repository_invitations/{invitation_id}"
+    },
+    "repos.acceptInvitationForAuthenticatedUser" : {
+      "method" : "PATCH",
+      "path" : "/user/repository_invitations/{invitation_id}"
+    },
+    "repos.addAppAccessRestrictions" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/branches/{branch}/protection/restrictions/apps"
+    },
+    "repos.addCollaborator" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/collaborators/{username}"
+    },
+    "repos.addStatusCheckContexts" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks/contexts"
+    },
+    "repos.addTeamAccessRestrictions" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/branches/{branch}/protection/restrictions/teams"
+    },
+    "repos.addUserAccessRestrictions" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/branches/{branch}/protection/restrictions/users"
+    },
+    "repos.cancelPagesDeployment" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/pages/deployments/{pages_deployment_id}/cancel"
+    },
+    "repos.checkAutomatedSecurityFixes" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/automated-security-fixes"
+    },
+    "repos.checkCollaborator" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/collaborators/{username}"
+    },
+    "repos.checkImmutableReleases" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/immutable-releases"
+    },
+    "repos.checkPrivateVulnerabilityReporting" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/private-vulnerability-reporting"
+    },
+    "repos.checkVulnerabilityAlerts" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/vulnerability-alerts"
+    },
+    "repos.codeownersErrors" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/codeowners/errors"
+    },
+    "repos.compareCommits" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/compare/{base}...{head}"
+    },
+    "repos.compareCommitsWithBasehead" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/compare/{basehead}"
+    },
+    "repos.createAttestation" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/attestations"
+    },
+    "repos.createAutolink" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/autolinks"
+    },
+    "repos.createCommitComment" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/commits/{commit_sha}/comments"
+    },
+    "repos.createCommitSignatureProtection" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/branches/{branch}/protection/required_signatures"
+    },
+    "repos.createCommitStatus" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/statuses/{sha}"
+    },
+    "repos.createDeployKey" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/keys"
+    },
+    "repos.createDeployment" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/deployments"
+    },
+    "repos.createDeploymentBranchPolicy" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/environments/{environment_name}/deployment-branch-policies"
+    },
+    "repos.createDeploymentProtectionRule" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/environments/{environment_name}/deployment_protection_rules"
+    },
+    "repos.createDeploymentStatus" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/deployments/{deployment_id}/statuses"
+    },
+    "repos.createDispatchEvent" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/dispatches"
+    },
+    "repos.createForAuthenticatedUser" : {
+      "method" : "POST",
+      "path" : "/user/repos"
+    },
+    "repos.createFork" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/forks"
+    },
+    "repos.createInOrg" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/repos"
+    },
+    "repos.createOrUpdateEnvironment" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/environments/{environment_name}"
+    },
+    "repos.createOrUpdateFileContents" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/contents/{path}"
+    },
+    "repos.createOrgRuleset" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/rulesets"
+    },
+    "repos.createPagesDeployment" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/pages/deployments"
+    },
+    "repos.createPagesSite" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/pages"
+    },
+    "repos.createRelease" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/releases"
+    },
+    "repos.createRepoRuleset" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/rulesets"
+    },
+    "repos.createUsingTemplate" : {
+      "method" : "POST",
+      "path" : "/repos/{template_owner}/{template_repo}/generate"
+    },
+    "repos.createWebhook" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/hooks"
+    },
+    "repos.customPropertiesForReposCreateOrUpdateRepositoryValues" : {
+      "method" : "PATCH",
+      "path" : "/repos/{owner}/{repo}/properties/values"
+    },
+    "repos.customPropertiesForReposGetRepositoryValues" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/properties/values"
+    },
+    "repos.declineInvitation" : {
+      "method" : "DELETE",
+      "path" : "/user/repository_invitations/{invitation_id}"
+    },
+    "repos.declineInvitationForAuthenticatedUser" : {
+      "method" : "DELETE",
+      "path" : "/user/repository_invitations/{invitation_id}"
+    },
+    "repos.delete" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}"
+    },
+    "repos.deleteAccessRestrictions" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/branches/{branch}/protection/restrictions"
+    },
+    "repos.deleteAdminBranchProtection" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/branches/{branch}/protection/enforce_admins"
+    },
+    "repos.deleteAnEnvironment" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/environments/{environment_name}"
+    },
+    "repos.deleteAutolink" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/autolinks/{autolink_id}"
+    },
+    "repos.deleteBranchProtection" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/branches/{branch}/protection"
+    },
+    "repos.deleteCommitComment" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/comments/{comment_id}"
+    },
+    "repos.deleteCommitSignatureProtection" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/branches/{branch}/protection/required_signatures"
+    },
+    "repos.deleteDeployKey" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/keys/{key_id}"
+    },
+    "repos.deleteDeployment" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/deployments/{deployment_id}"
+    },
+    "repos.deleteDeploymentBranchPolicy" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/environments/{environment_name}/deployment-branch-policies/{branch_policy_id}"
+    },
+    "repos.deleteFile" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/contents/{path}"
+    },
+    "repos.deleteInvitation" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/invitations/{invitation_id}"
+    },
+    "repos.deleteOrgRuleset" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/rulesets/{ruleset_id}"
+    },
+    "repos.deletePagesSite" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/pages"
+    },
+    "repos.deletePullRequestReviewProtection" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/branches/{branch}/protection/required_pull_request_reviews"
+    },
+    "repos.deleteRelease" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/releases/{release_id}"
+    },
+    "repos.deleteReleaseAsset" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/releases/assets/{asset_id}"
+    },
+    "repos.deleteRepoRuleset" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/rulesets/{ruleset_id}"
+    },
+    "repos.deleteWebhook" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/hooks/{hook_id}"
+    },
+    "repos.disableAutomatedSecurityFixes" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/automated-security-fixes"
+    },
+    "repos.disableDeploymentProtectionRule" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/environments/{environment_name}/deployment_protection_rules/{protection_rule_id}"
+    },
+    "repos.disableImmutableReleases" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/immutable-releases"
+    },
+    "repos.disablePrivateVulnerabilityReporting" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/private-vulnerability-reporting"
+    },
+    "repos.disableVulnerabilityAlerts" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/vulnerability-alerts"
+    },
+    "repos.downloadArchive" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/zipball/{ref}"
+    },
+    "repos.downloadTarballArchive" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/tarball/{ref}"
+    },
+    "repos.downloadZipballArchive" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/zipball/{ref}"
+    },
+    "repos.enableAutomatedSecurityFixes" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/automated-security-fixes"
+    },
+    "repos.enableImmutableReleases" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/immutable-releases"
+    },
+    "repos.enablePrivateVulnerabilityReporting" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/private-vulnerability-reporting"
+    },
+    "repos.enableVulnerabilityAlerts" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/vulnerability-alerts"
+    },
+    "repos.generateReleaseNotes" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/releases/generate-notes"
+    },
+    "repos.get" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}"
+    },
+    "repos.getAccessRestrictions" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/branches/{branch}/protection/restrictions"
+    },
+    "repos.getAdminBranchProtection" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/branches/{branch}/protection/enforce_admins"
+    },
+    "repos.getAllDeploymentProtectionRules" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/environments/{environment_name}/deployment_protection_rules"
+    },
+    "repos.getAllEnvironments" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/environments"
+    },
+    "repos.getAllStatusCheckContexts" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks/contexts"
+    },
+    "repos.getAllTopics" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/topics"
+    },
+    "repos.getAppsWithAccessToProtectedBranch" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/branches/{branch}/protection/restrictions/apps"
+    },
+    "repos.getAutolink" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/autolinks/{autolink_id}"
+    },
+    "repos.getBranch" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/branches/{branch}"
+    },
+    "repos.getBranchProtection" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/branches/{branch}/protection"
+    },
+    "repos.getBranchRules" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/rules/branches/{branch}"
+    },
+    "repos.getClones" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/traffic/clones"
+    },
+    "repos.getCodeFrequencyStats" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/stats/code_frequency"
+    },
+    "repos.getCollaboratorPermissionLevel" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/collaborators/{username}/permission"
+    },
+    "repos.getCombinedStatusForRef" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/commits/{ref}/status"
+    },
+    "repos.getCommit" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/commits/{ref}"
+    },
+    "repos.getCommitActivityStats" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/stats/commit_activity"
+    },
+    "repos.getCommitComment" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/comments/{comment_id}"
+    },
+    "repos.getCommitSignatureProtection" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/branches/{branch}/protection/required_signatures"
+    },
+    "repos.getCommunityProfileMetrics" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/community/profile"
+    },
+    "repos.getContent" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/contents/{path}"
+    },
+    "repos.getContributorsStats" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/stats/contributors"
+    },
+    "repos.getCustomDeploymentProtectionRule" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/environments/{environment_name}/deployment_protection_rules/{protection_rule_id}"
+    },
+    "repos.getDeployKey" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/keys/{key_id}"
+    },
+    "repos.getDeployment" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/deployments/{deployment_id}"
+    },
+    "repos.getDeploymentBranchPolicy" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/environments/{environment_name}/deployment-branch-policies/{branch_policy_id}"
+    },
+    "repos.getDeploymentStatus" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/deployments/{deployment_id}/statuses/{status_id}"
+    },
+    "repos.getEnvironment" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/environments/{environment_name}"
+    },
+    "repos.getLatestPagesBuild" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/pages/builds/latest"
+    },
+    "repos.getLatestRelease" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/releases/latest"
+    },
+    "repos.getOrgRuleSuite" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/rulesets/rule-suites/{rule_suite_id}"
+    },
+    "repos.getOrgRuleSuites" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/rulesets/rule-suites"
+    },
+    "repos.getOrgRuleset" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/rulesets/{ruleset_id}"
+    },
+    "repos.getOrgRulesets" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/rulesets"
+    },
+    "repos.getPages" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/pages"
+    },
+    "repos.getPagesBuild" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/pages/builds/{build_id}"
+    },
+    "repos.getPagesDeployment" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/pages/deployments/{pages_deployment_id}"
+    },
+    "repos.getPagesHealthCheck" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/pages/health"
+    },
+    "repos.getParticipationStats" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/stats/participation"
+    },
+    "repos.getPullRequestReviewProtection" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/branches/{branch}/protection/required_pull_request_reviews"
+    },
+    "repos.getPunchCardStats" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/stats/punch_card"
+    },
+    "repos.getReadme" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/readme"
+    },
+    "repos.getReadmeInDirectory" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/readme/{dir}"
+    },
+    "repos.getRelease" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/releases/{release_id}"
+    },
+    "repos.getReleaseAsset" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/releases/assets/{asset_id}"
+    },
+    "repos.getReleaseByTag" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/releases/tags/{tag}"
+    },
+    "repos.getRepoRuleSuite" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/rulesets/rule-suites/{rule_suite_id}"
+    },
+    "repos.getRepoRuleSuites" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/rulesets/rule-suites"
+    },
+    "repos.getRepoRuleset" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/rulesets/{ruleset_id}"
+    },
+    "repos.getRepoRulesetHistory" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/rulesets/{ruleset_id}/history"
+    },
+    "repos.getRepoRulesetVersion" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/rulesets/{ruleset_id}/history/{version_id}"
+    },
+    "repos.getRepoRulesets" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/rulesets"
+    },
+    "repos.getStatusChecksProtection" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks"
+    },
+    "repos.getTeamsWithAccessToProtectedBranch" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/branches/{branch}/protection/restrictions/teams"
+    },
+    "repos.getTopPaths" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/traffic/popular/paths"
+    },
+    "repos.getTopReferrers" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/traffic/popular/referrers"
+    },
+    "repos.getUsersWithAccessToProtectedBranch" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/branches/{branch}/protection/restrictions/users"
+    },
+    "repos.getViews" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/traffic/views"
+    },
+    "repos.getWebhook" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/hooks/{hook_id}"
+    },
+    "repos.getWebhookConfigForRepo" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/hooks/{hook_id}/config"
+    },
+    "repos.getWebhookDelivery" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/hooks/{hook_id}/deliveries/{delivery_id}"
+    },
+    "repos.listActivities" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/activity"
+    },
+    "repos.listAttestations" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/attestations/{subject_digest}"
+    },
+    "repos.listAutolinks" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/autolinks"
+    },
+    "repos.listBranches" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/branches"
+    },
+    "repos.listBranchesForHeadCommit" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/commits/{commit_sha}/branches-where-head"
+    },
+    "repos.listCollaborators" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/collaborators"
+    },
+    "repos.listCommentsForCommit" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/commits/{commit_sha}/comments"
+    },
+    "repos.listCommitCommentsForRepo" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/comments"
+    },
+    "repos.listCommitStatusesForRef" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/commits/{ref}/statuses"
+    },
+    "repos.listCommits" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/commits"
+    },
+    "repos.listContributors" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/contributors"
+    },
+    "repos.listCustomDeploymentRuleIntegrations" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/environments/{environment_name}/deployment_protection_rules/apps"
+    },
+    "repos.listDeployKeys" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/keys"
+    },
+    "repos.listDeploymentBranchPolicies" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/environments/{environment_name}/deployment-branch-policies"
+    },
+    "repos.listDeploymentStatuses" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/deployments/{deployment_id}/statuses"
+    },
+    "repos.listDeployments" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/deployments"
+    },
+    "repos.listForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/repos"
+    },
+    "repos.listForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/repos"
+    },
+    "repos.listForUser" : {
+      "method" : "GET",
+      "path" : "/users/{username}/repos"
+    },
+    "repos.listForks" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/forks"
+    },
+    "repos.listInvitations" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/invitations"
+    },
+    "repos.listInvitationsForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/repository_invitations"
+    },
+    "repos.listLanguages" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/languages"
+    },
+    "repos.listPagesBuilds" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/pages/builds"
+    },
+    "repos.listPublic" : {
+      "method" : "GET",
+      "path" : "/repositories"
+    },
+    "repos.listPullRequestsAssociatedWithCommit" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/commits/{commit_sha}/pulls"
+    },
+    "repos.listReleaseAssets" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/releases/{release_id}/assets"
+    },
+    "repos.listReleases" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/releases"
+    },
+    "repos.listTags" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/tags"
+    },
+    "repos.listTeams" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/teams"
+    },
+    "repos.listWebhookDeliveries" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/hooks/{hook_id}/deliveries"
+    },
+    "repos.listWebhooks" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/hooks"
+    },
+    "repos.merge" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/merges"
+    },
+    "repos.mergeUpstream" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/merge-upstream"
+    },
+    "repos.pingWebhook" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/hooks/{hook_id}/pings"
+    },
+    "repos.redeliverWebhookDelivery" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/hooks/{hook_id}/deliveries/{delivery_id}/attempts"
+    },
+    "repos.removeAppAccessRestrictions" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/branches/{branch}/protection/restrictions/apps"
+    },
+    "repos.removeCollaborator" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/collaborators/{username}"
+    },
+    "repos.removeStatusCheckContexts" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks/contexts"
+    },
+    "repos.removeStatusCheckProtection" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks"
+    },
+    "repos.removeTeamAccessRestrictions" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/branches/{branch}/protection/restrictions/teams"
+    },
+    "repos.removeUserAccessRestrictions" : {
+      "method" : "DELETE",
+      "path" : "/repos/{owner}/{repo}/branches/{branch}/protection/restrictions/users"
+    },
+    "repos.renameBranch" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/branches/{branch}/rename"
+    },
+    "repos.replaceAllTopics" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/topics"
+    },
+    "repos.requestPagesBuild" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/pages/builds"
+    },
+    "repos.setAdminBranchProtection" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/branches/{branch}/protection/enforce_admins"
+    },
+    "repos.setAppAccessRestrictions" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/branches/{branch}/protection/restrictions/apps"
+    },
+    "repos.setStatusCheckContexts" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks/contexts"
+    },
+    "repos.setTeamAccessRestrictions" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/branches/{branch}/protection/restrictions/teams"
+    },
+    "repos.setUserAccessRestrictions" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/branches/{branch}/protection/restrictions/users"
+    },
+    "repos.testPushWebhook" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/hooks/{hook_id}/tests"
+    },
+    "repos.transfer" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/transfer"
+    },
+    "repos.update" : {
+      "method" : "PATCH",
+      "path" : "/repos/{owner}/{repo}"
+    },
+    "repos.updateBranchProtection" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/branches/{branch}/protection"
+    },
+    "repos.updateCommitComment" : {
+      "method" : "PATCH",
+      "path" : "/repos/{owner}/{repo}/comments/{comment_id}"
+    },
+    "repos.updateDeploymentBranchPolicy" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/environments/{environment_name}/deployment-branch-policies/{branch_policy_id}"
+    },
+    "repos.updateInformationAboutPagesSite" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/pages"
+    },
+    "repos.updateInvitation" : {
+      "method" : "PATCH",
+      "path" : "/repos/{owner}/{repo}/invitations/{invitation_id}"
+    },
+    "repos.updateOrgRuleset" : {
+      "method" : "PUT",
+      "path" : "/orgs/{org}/rulesets/{ruleset_id}"
+    },
+    "repos.updatePullRequestReviewProtection" : {
+      "method" : "PATCH",
+      "path" : "/repos/{owner}/{repo}/branches/{branch}/protection/required_pull_request_reviews"
+    },
+    "repos.updateRelease" : {
+      "method" : "PATCH",
+      "path" : "/repos/{owner}/{repo}/releases/{release_id}"
+    },
+    "repos.updateReleaseAsset" : {
+      "method" : "PATCH",
+      "path" : "/repos/{owner}/{repo}/releases/assets/{asset_id}"
+    },
+    "repos.updateRepoRuleset" : {
+      "method" : "PUT",
+      "path" : "/repos/{owner}/{repo}/rulesets/{ruleset_id}"
+    },
+    "repos.updateStatusCheckPotection" : {
+      "method" : "PATCH",
+      "path" : "/repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks"
+    },
+    "repos.updateStatusCheckProtection" : {
+      "method" : "PATCH",
+      "path" : "/repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks"
+    },
+    "repos.updateWebhook" : {
+      "method" : "PATCH",
+      "path" : "/repos/{owner}/{repo}/hooks/{hook_id}"
+    },
+    "repos.updateWebhookConfigForRepo" : {
+      "method" : "PATCH",
+      "path" : "/repos/{owner}/{repo}/hooks/{hook_id}/config"
+    },
+    "repos.uploadReleaseAsset" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/releases/{release_id}/assets{?name,label}"
+    },
+    "search.code" : {
+      "method" : "GET",
+      "path" : "/search/code"
+    },
+    "search.commits" : {
+      "method" : "GET",
+      "path" : "/search/commits"
+    },
+    "search.issuesAndPullRequests" : {
+      "method" : "GET",
+      "path" : "/search/issues"
+    },
+    "search.labels" : {
+      "method" : "GET",
+      "path" : "/search/labels"
+    },
+    "search.repos" : {
+      "method" : "GET",
+      "path" : "/search/repositories"
+    },
+    "search.topics" : {
+      "method" : "GET",
+      "path" : "/search/topics"
+    },
+    "search.users" : {
+      "method" : "GET",
+      "path" : "/search/users"
+    },
+    "secretScanning.createPushProtectionBypass" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/secret-scanning/push-protection-bypasses"
+    },
+    "secretScanning.getAlert" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}"
+    },
+    "secretScanning.getScanHistory" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/secret-scanning/scan-history"
+    },
+    "secretScanning.listAlertsForOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/secret-scanning/alerts"
+    },
+    "secretScanning.listAlertsForRepo" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/secret-scanning/alerts"
+    },
+    "secretScanning.listLocationsForAlert" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}/locations"
+    },
+    "secretScanning.listOrgPatternConfigs" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/secret-scanning/pattern-configurations"
+    },
+    "secretScanning.updateAlert" : {
+      "method" : "PATCH",
+      "path" : "/repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}"
+    },
+    "secretScanning.updateOrgPatternConfigs" : {
+      "method" : "PATCH",
+      "path" : "/orgs/{org}/secret-scanning/pattern-configurations"
+    },
+    "securityAdvisories.createFork" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/security-advisories/{ghsa_id}/forks"
+    },
+    "securityAdvisories.createPrivateVulnerabilityReport" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/security-advisories/reports"
+    },
+    "securityAdvisories.createRepositoryAdvisory" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/security-advisories"
+    },
+    "securityAdvisories.createRepositoryAdvisoryCveRequest" : {
+      "method" : "POST",
+      "path" : "/repos/{owner}/{repo}/security-advisories/{ghsa_id}/cve"
+    },
+    "securityAdvisories.getGlobalAdvisory" : {
+      "method" : "GET",
+      "path" : "/advisories/{ghsa_id}"
+    },
+    "securityAdvisories.getRepositoryAdvisory" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/security-advisories/{ghsa_id}"
+    },
+    "securityAdvisories.listGlobalAdvisories" : {
+      "method" : "GET",
+      "path" : "/advisories"
+    },
+    "securityAdvisories.listOrgRepositoryAdvisories" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/security-advisories"
+    },
+    "securityAdvisories.listRepositoryAdvisories" : {
+      "method" : "GET",
+      "path" : "/repos/{owner}/{repo}/security-advisories"
+    },
+    "securityAdvisories.updateRepositoryAdvisory" : {
+      "method" : "PATCH",
+      "path" : "/repos/{owner}/{repo}/security-advisories/{ghsa_id}"
+    },
+    "teams.addOrUpdateMembershipForUserInOrg" : {
+      "method" : "PUT",
+      "path" : "/orgs/{org}/teams/{team_slug}/memberships/{username}"
+    },
+    "teams.addOrUpdateRepoPermissionsInOrg" : {
+      "method" : "PUT",
+      "path" : "/orgs/{org}/teams/{team_slug}/repos/{owner}/{repo}"
+    },
+    "teams.checkPermissionsForRepoInOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/teams/{team_slug}/repos/{owner}/{repo}"
+    },
+    "teams.create" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/teams"
+    },
+    "teams.createDiscussionCommentInOrg" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/comments"
+    },
+    "teams.createDiscussionInOrg" : {
+      "method" : "POST",
+      "path" : "/orgs/{org}/teams/{team_slug}/discussions"
+    },
+    "teams.deleteDiscussionCommentInOrg" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/comments/{comment_number}"
+    },
+    "teams.deleteDiscussionInOrg" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}"
+    },
+    "teams.deleteInOrg" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/teams/{team_slug}"
+    },
+    "teams.getByName" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/teams/{team_slug}"
+    },
+    "teams.getDiscussionCommentInOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/comments/{comment_number}"
+    },
+    "teams.getDiscussionInOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}"
+    },
+    "teams.getMembershipForUserInOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/teams/{team_slug}/memberships/{username}"
+    },
+    "teams.list" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/teams"
+    },
+    "teams.listChildInOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/teams/{team_slug}/teams"
+    },
+    "teams.listDiscussionCommentsInOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/comments"
+    },
+    "teams.listDiscussionsInOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/teams/{team_slug}/discussions"
+    },
+    "teams.listForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/teams"
+    },
+    "teams.listMembersInOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/teams/{team_slug}/members"
+    },
+    "teams.listPendingInvitationsInOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/teams/{team_slug}/invitations"
+    },
+    "teams.listReposInOrg" : {
+      "method" : "GET",
+      "path" : "/orgs/{org}/teams/{team_slug}/repos"
+    },
+    "teams.removeMembershipForUserInOrg" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/teams/{team_slug}/memberships/{username}"
+    },
+    "teams.removeRepoInOrg" : {
+      "method" : "DELETE",
+      "path" : "/orgs/{org}/teams/{team_slug}/repos/{owner}/{repo}"
+    },
+    "teams.updateDiscussionCommentInOrg" : {
+      "method" : "PATCH",
+      "path" : "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/comments/{comment_number}"
+    },
+    "teams.updateDiscussionInOrg" : {
+      "method" : "PATCH",
+      "path" : "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}"
+    },
+    "teams.updateInOrg" : {
+      "method" : "PATCH",
+      "path" : "/orgs/{org}/teams/{team_slug}"
+    },
+    "users.addEmailForAuthenticated" : {
+      "method" : "POST",
+      "path" : "/user/emails"
+    },
+    "users.addEmailForAuthenticatedUser" : {
+      "method" : "POST",
+      "path" : "/user/emails"
+    },
+    "users.addSocialAccountForAuthenticatedUser" : {
+      "method" : "POST",
+      "path" : "/user/social_accounts"
+    },
+    "users.block" : {
+      "method" : "PUT",
+      "path" : "/user/blocks/{username}"
+    },
+    "users.checkBlocked" : {
+      "method" : "GET",
+      "path" : "/user/blocks/{username}"
+    },
+    "users.checkFollowingForUser" : {
+      "method" : "GET",
+      "path" : "/users/{username}/following/{target_user}"
+    },
+    "users.checkPersonIsFollowedByAuthenticated" : {
+      "method" : "GET",
+      "path" : "/user/following/{username}"
+    },
+    "users.createGpgKeyForAuthenticated" : {
+      "method" : "POST",
+      "path" : "/user/gpg_keys"
+    },
+    "users.createGpgKeyForAuthenticatedUser" : {
+      "method" : "POST",
+      "path" : "/user/gpg_keys"
+    },
+    "users.createPublicSshKeyForAuthenticated" : {
+      "method" : "POST",
+      "path" : "/user/keys"
+    },
+    "users.createPublicSshKeyForAuthenticatedUser" : {
+      "method" : "POST",
+      "path" : "/user/keys"
+    },
+    "users.createSshSigningKeyForAuthenticatedUser" : {
+      "method" : "POST",
+      "path" : "/user/ssh_signing_keys"
+    },
+    "users.deleteAttestationsBulk" : {
+      "method" : "POST",
+      "path" : "/users/{username}/attestations/delete-request"
+    },
+    "users.deleteAttestationsById" : {
+      "method" : "DELETE",
+      "path" : "/users/{username}/attestations/{attestation_id}"
+    },
+    "users.deleteAttestationsBySubjectDigest" : {
+      "method" : "DELETE",
+      "path" : "/users/{username}/attestations/digest/{subject_digest}"
+    },
+    "users.deleteEmailForAuthenticated" : {
+      "method" : "DELETE",
+      "path" : "/user/emails"
+    },
+    "users.deleteEmailForAuthenticatedUser" : {
+      "method" : "DELETE",
+      "path" : "/user/emails"
+    },
+    "users.deleteGpgKeyForAuthenticated" : {
+      "method" : "DELETE",
+      "path" : "/user/gpg_keys/{gpg_key_id}"
+    },
+    "users.deleteGpgKeyForAuthenticatedUser" : {
+      "method" : "DELETE",
+      "path" : "/user/gpg_keys/{gpg_key_id}"
+    },
+    "users.deletePublicSshKeyForAuthenticated" : {
+      "method" : "DELETE",
+      "path" : "/user/keys/{key_id}"
+    },
+    "users.deletePublicSshKeyForAuthenticatedUser" : {
+      "method" : "DELETE",
+      "path" : "/user/keys/{key_id}"
+    },
+    "users.deleteSocialAccountForAuthenticatedUser" : {
+      "method" : "DELETE",
+      "path" : "/user/social_accounts"
+    },
+    "users.deleteSshSigningKeyForAuthenticatedUser" : {
+      "method" : "DELETE",
+      "path" : "/user/ssh_signing_keys/{ssh_signing_key_id}"
+    },
+    "users.follow" : {
+      "method" : "PUT",
+      "path" : "/user/following/{username}"
+    },
+    "users.getAuthenticated" : {
+      "method" : "GET",
+      "path" : "/user"
+    },
+    "users.getById" : {
+      "method" : "GET",
+      "path" : "/user/{account_id}"
+    },
+    "users.getByUsername" : {
+      "method" : "GET",
+      "path" : "/users/{username}"
+    },
+    "users.getContextForUser" : {
+      "method" : "GET",
+      "path" : "/users/{username}/hovercard"
+    },
+    "users.getGpgKeyForAuthenticated" : {
+      "method" : "GET",
+      "path" : "/user/gpg_keys/{gpg_key_id}"
+    },
+    "users.getGpgKeyForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/gpg_keys/{gpg_key_id}"
+    },
+    "users.getPublicSshKeyForAuthenticated" : {
+      "method" : "GET",
+      "path" : "/user/keys/{key_id}"
+    },
+    "users.getPublicSshKeyForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/keys/{key_id}"
+    },
+    "users.getSshSigningKeyForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/ssh_signing_keys/{ssh_signing_key_id}"
+    },
+    "users.list" : {
+      "method" : "GET",
+      "path" : "/users"
+    },
+    "users.listAttestations" : {
+      "method" : "GET",
+      "path" : "/users/{username}/attestations/{subject_digest}"
+    },
+    "users.listAttestationsBulk" : {
+      "method" : "POST",
+      "path" : "/users/{username}/attestations/bulk-list{?per_page,before,after}"
+    },
+    "users.listBlockedByAuthenticated" : {
+      "method" : "GET",
+      "path" : "/user/blocks"
+    },
+    "users.listBlockedByAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/blocks"
+    },
+    "users.listEmailsForAuthenticated" : {
+      "method" : "GET",
+      "path" : "/user/emails"
+    },
+    "users.listEmailsForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/emails"
+    },
+    "users.listFollowedByAuthenticated" : {
+      "method" : "GET",
+      "path" : "/user/following"
+    },
+    "users.listFollowedByAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/following"
+    },
+    "users.listFollowersForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/followers"
+    },
+    "users.listFollowersForUser" : {
+      "method" : "GET",
+      "path" : "/users/{username}/followers"
+    },
+    "users.listFollowingForUser" : {
+      "method" : "GET",
+      "path" : "/users/{username}/following"
+    },
+    "users.listGpgKeysForAuthenticated" : {
+      "method" : "GET",
+      "path" : "/user/gpg_keys"
+    },
+    "users.listGpgKeysForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/gpg_keys"
+    },
+    "users.listGpgKeysForUser" : {
+      "method" : "GET",
+      "path" : "/users/{username}/gpg_keys"
+    },
+    "users.listPublicEmailsForAuthenticated" : {
+      "method" : "GET",
+      "path" : "/user/public_emails"
+    },
+    "users.listPublicEmailsForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/public_emails"
+    },
+    "users.listPublicKeysForUser" : {
+      "method" : "GET",
+      "path" : "/users/{username}/keys"
+    },
+    "users.listPublicSshKeysForAuthenticated" : {
+      "method" : "GET",
+      "path" : "/user/keys"
+    },
+    "users.listPublicSshKeysForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/keys"
+    },
+    "users.listSocialAccountsForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/social_accounts"
+    },
+    "users.listSocialAccountsForUser" : {
+      "method" : "GET",
+      "path" : "/users/{username}/social_accounts"
+    },
+    "users.listSshSigningKeysForAuthenticatedUser" : {
+      "method" : "GET",
+      "path" : "/user/ssh_signing_keys"
+    },
+    "users.listSshSigningKeysForUser" : {
+      "method" : "GET",
+      "path" : "/users/{username}/ssh_signing_keys"
+    },
+    "users.setPrimaryEmailVisibilityForAuthenticated" : {
+      "method" : "PATCH",
+      "path" : "/user/email/visibility"
+    },
+    "users.setPrimaryEmailVisibilityForAuthenticatedUser" : {
+      "method" : "PATCH",
+      "path" : "/user/email/visibility"
+    },
+    "users.unblock" : {
+      "method" : "DELETE",
+      "path" : "/user/blocks/{username}"
+    },
+    "users.unfollow" : {
+      "method" : "DELETE",
+      "path" : "/user/following/{username}"
+    },
+    "users.updateAuthenticated" : {
+      "method" : "PATCH",
+      "path" : "/user"
+    }
+  }
+}

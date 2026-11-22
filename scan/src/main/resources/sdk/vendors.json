@@ -1,0 +1,26 @@
+[
+  {
+    "vendor": "stripe",
+    "modules": ["stripe"],
+    "constructors": ["default", "Stripe"],
+    "stripPrefix": null,
+    "host": "api.stripe.com",
+    "basePath": ""
+  },
+  {
+    "vendor": "openai",
+    "modules": ["openai"],
+    "constructors": ["default", "OpenAI"],
+    "stripPrefix": null,
+    "host": "api.openai.com",
+    "basePath": "/v1"
+  },
+  {
+    "vendor": "github",
+    "modules": ["octokit", "@octokit/rest", "@octokit/core"],
+    "constructors": ["Octokit"],
+    "stripPrefix": "rest",
+    "host": "api.github.com",
+    "basePath": ""
+  }
+]

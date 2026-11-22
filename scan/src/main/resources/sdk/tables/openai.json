@@ -1,0 +1,1559 @@
+{
+  "vendor" : "openai",
+  "sdk" : "openai",
+  "sdkVersion" : "7.62.0",
+  "methods" : {
+    "admin.organization.adminAPIKeys.create" : {
+      "method" : "POST",
+      "path" : "/organization/admin_api_keys"
+    },
+    "admin.organization.adminAPIKeys.delete" : {
+      "method" : "DELETE",
+      "path" : "/organization/admin_api_keys/{keyID}"
+    },
+    "admin.organization.adminAPIKeys.list" : {
+      "method" : "GET",
+      "path" : "/organization/admin_api_keys"
+    },
+    "admin.organization.adminAPIKeys.retrieve" : {
+      "method" : "GET",
+      "path" : "/organization/admin_api_keys/{keyID}"
+    },
+    "admin.organization.auditLogs.list" : {
+      "method" : "GET",
+      "path" : "/organization/audit_logs"
+    },
+    "admin.organization.certificates.activate" : {
+      "method" : "POST",
+      "path" : "/organization/certificates/activate"
+    },
+    "admin.organization.certificates.create" : {
+      "method" : "POST",
+      "path" : "/organization/certificates"
+    },
+    "admin.organization.certificates.deactivate" : {
+      "method" : "POST",
+      "path" : "/organization/certificates/deactivate"
+    },
+    "admin.organization.certificates.delete" : {
+      "method" : "DELETE",
+      "path" : "/organization/certificates/{certificateID}"
+    },
+    "admin.organization.certificates.list" : {
+      "method" : "GET",
+      "path" : "/organization/certificates"
+    },
+    "admin.organization.certificates.retrieve" : {
+      "method" : "GET",
+      "path" : "/organization/certificates/{certificateID}"
+    },
+    "admin.organization.certificates.update" : {
+      "method" : "POST",
+      "path" : "/organization/certificates/{certificateID}"
+    },
+    "admin.organization.dataRetention.retrieve" : {
+      "method" : "GET",
+      "path" : "/organization/data_retention"
+    },
+    "admin.organization.dataRetention.update" : {
+      "method" : "POST",
+      "path" : "/organization/data_retention"
+    },
+    "admin.organization.externalKeys.create" : {
+      "method" : "POST",
+      "path" : "/organization/external_keys"
+    },
+    "admin.organization.externalKeys.delete" : {
+      "method" : "DELETE",
+      "path" : "/organization/external_keys/{externalKeyID}"
+    },
+    "admin.organization.externalKeys.list" : {
+      "method" : "GET",
+      "path" : "/organization/external_keys"
+    },
+    "admin.organization.externalKeys.retrieve" : {
+      "method" : "GET",
+      "path" : "/organization/external_keys/{externalKeyID}"
+    },
+    "admin.organization.externalKeys.validate" : {
+      "method" : "POST",
+      "path" : "/organization/external_keys/{externalKeyID}/validate"
+    },
+    "admin.organization.externalStorage.create" : {
+      "method" : "POST",
+      "path" : "/organization/external_storage"
+    },
+    "admin.organization.externalStorage.delete" : {
+      "method" : "DELETE",
+      "path" : "/organization/external_storage/{externalStorageID}"
+    },
+    "admin.organization.externalStorage.list" : {
+      "method" : "GET",
+      "path" : "/organization/external_storage"
+    },
+    "admin.organization.externalStorage.retrieve" : {
+      "method" : "GET",
+      "path" : "/organization/external_storage/{externalStorageID}"
+    },
+    "admin.organization.externalStorage.validate" : {
+      "method" : "POST",
+      "path" : "/organization/external_storage/{externalStorageID}/validate"
+    },
+    "admin.organization.groups.create" : {
+      "method" : "POST",
+      "path" : "/organization/groups"
+    },
+    "admin.organization.groups.delete" : {
+      "method" : "DELETE",
+      "path" : "/organization/groups/{groupID}"
+    },
+    "admin.organization.groups.list" : {
+      "method" : "GET",
+      "path" : "/organization/groups"
+    },
+    "admin.organization.groups.retrieve" : {
+      "method" : "GET",
+      "path" : "/organization/groups/{groupID}"
+    },
+    "admin.organization.groups.roles.create" : {
+      "method" : "POST",
+      "path" : "/organization/groups/{groupID}/roles"
+    },
+    "admin.organization.groups.roles.delete" : {
+      "method" : "DELETE",
+      "path" : "/organization/groups/{group_id}/roles/{roleID}"
+    },
+    "admin.organization.groups.roles.list" : {
+      "method" : "GET",
+      "path" : "/organization/groups/{groupID}/roles"
+    },
+    "admin.organization.groups.roles.retrieve" : {
+      "method" : "GET",
+      "path" : "/organization/groups/{group_id}/roles/{roleID}"
+    },
+    "admin.organization.groups.update" : {
+      "method" : "POST",
+      "path" : "/organization/groups/{groupID}"
+    },
+    "admin.organization.groups.users.create" : {
+      "method" : "POST",
+      "path" : "/organization/groups/{groupID}/users"
+    },
+    "admin.organization.groups.users.delete" : {
+      "method" : "DELETE",
+      "path" : "/organization/groups/{group_id}/users/{userID}"
+    },
+    "admin.organization.groups.users.list" : {
+      "method" : "GET",
+      "path" : "/organization/groups/{groupID}/users"
+    },
+    "admin.organization.groups.users.retrieve" : {
+      "method" : "GET",
+      "path" : "/organization/groups/{group_id}/users/{userID}"
+    },
+    "admin.organization.invites.create" : {
+      "method" : "POST",
+      "path" : "/organization/invites"
+    },
+    "admin.organization.invites.delete" : {
+      "method" : "DELETE",
+      "path" : "/organization/invites/{inviteID}"
+    },
+    "admin.organization.invites.list" : {
+      "method" : "GET",
+      "path" : "/organization/invites"
+    },
+    "admin.organization.invites.retrieve" : {
+      "method" : "GET",
+      "path" : "/organization/invites/{inviteID}"
+    },
+    "admin.organization.projects.apiKeys.delete" : {
+      "method" : "DELETE",
+      "path" : "/organization/projects/{project_id}/api_keys/{apiKeyID}"
+    },
+    "admin.organization.projects.apiKeys.list" : {
+      "method" : "GET",
+      "path" : "/organization/projects/{projectID}/api_keys"
+    },
+    "admin.organization.projects.apiKeys.retrieve" : {
+      "method" : "GET",
+      "path" : "/organization/projects/{project_id}/api_keys/{apiKeyID}"
+    },
+    "admin.organization.projects.apiKeys.update" : {
+      "method" : "POST",
+      "path" : "/organization/projects/{project_id}/api_keys/{apiKeyID}"
+    },
+    "admin.organization.projects.archive" : {
+      "method" : "POST",
+      "path" : "/organization/projects/{projectID}/archive"
+    },
+    "admin.organization.projects.certificates.activate" : {
+      "method" : "POST",
+      "path" : "/organization/projects/{projectID}/certificates/activate"
+    },
+    "admin.organization.projects.certificates.deactivate" : {
+      "method" : "POST",
+      "path" : "/organization/projects/{projectID}/certificates/deactivate"
+    },
+    "admin.organization.projects.certificates.list" : {
+      "method" : "GET",
+      "path" : "/organization/projects/{projectID}/certificates"
+    },
+    "admin.organization.projects.create" : {
+      "method" : "POST",
+      "path" : "/organization/projects"
+    },
+    "admin.organization.projects.dataRetention.retrieve" : {
+      "method" : "GET",
+      "path" : "/organization/projects/{projectID}/data_retention"
+    },
+    "admin.organization.projects.dataRetention.update" : {
+      "method" : "POST",
+      "path" : "/organization/projects/{projectID}/data_retention"
+    },
+    "admin.organization.projects.groups.create" : {
+      "method" : "POST",
+      "path" : "/organization/projects/{projectID}/groups"
+    },
+    "admin.organization.projects.groups.delete" : {
+      "method" : "DELETE",
+      "path" : "/organization/projects/{project_id}/groups/{groupID}"
+    },
+    "admin.organization.projects.groups.list" : {
+      "method" : "GET",
+      "path" : "/organization/projects/{projectID}/groups"
+    },
+    "admin.organization.projects.groups.retrieve" : {
+      "method" : "GET",
+      "path" : "/organization/projects/{project_id}/groups/{groupID}"
+    },
+    "admin.organization.projects.groups.roles.create" : {
+      "method" : "POST",
+      "path" : "/projects/{project_id}/groups/{groupID}/roles"
+    },
+    "admin.organization.projects.groups.roles.delete" : {
+      "method" : "DELETE",
+      "path" : "/projects/{project_id}/groups/{group_id}/roles/{roleID}"
+    },
+    "admin.organization.projects.groups.roles.list" : {
+      "method" : "GET",
+      "path" : "/projects/{project_id}/groups/{groupID}/roles"
+    },
+    "admin.organization.projects.groups.roles.retrieve" : {
+      "method" : "GET",
+      "path" : "/projects/{project_id}/groups/{group_id}/roles/{roleID}"
+    },
+    "admin.organization.projects.hostedToolPermissions.retrieve" : {
+      "method" : "GET",
+      "path" : "/organization/projects/{projectID}/hosted_tool_permissions"
+    },
+    "admin.organization.projects.hostedToolPermissions.update" : {
+      "method" : "POST",
+      "path" : "/organization/projects/{projectID}/hosted_tool_permissions"
+    },
+    "admin.organization.projects.list" : {
+      "method" : "GET",
+      "path" : "/organization/projects"
+    },
+    "admin.organization.projects.modelPermissions.delete" : {
+      "method" : "DELETE",
+      "path" : "/organization/projects/{projectID}/model_permissions"
+    },
+    "admin.organization.projects.modelPermissions.retrieve" : {
+      "method" : "GET",
+      "path" : "/organization/projects/{projectID}/model_permissions"
+    },
+    "admin.organization.projects.modelPermissions.update" : {
+      "method" : "POST",
+      "path" : "/organization/projects/{projectID}/model_permissions"
+    },
+    "admin.organization.projects.rateLimits.listRateLimits" : {
+      "method" : "GET",
+      "path" : "/organization/projects/{projectID}/rate_limits"
+    },
+    "admin.organization.projects.rateLimits.updateRateLimit" : {
+      "method" : "POST",
+      "path" : "/organization/projects/{project_id}/rate_limits/{rateLimitID}"
+    },
+    "admin.organization.projects.retrieve" : {
+      "method" : "GET",
+      "path" : "/organization/projects/{projectID}"
+    },
+    "admin.organization.projects.roles.create" : {
+      "method" : "POST",
+      "path" : "/projects/{projectID}/roles"
+    },
+    "admin.organization.projects.roles.delete" : {
+      "method" : "DELETE",
+      "path" : "/projects/{project_id}/roles/{roleID}"
+    },
+    "admin.organization.projects.roles.list" : {
+      "method" : "GET",
+      "path" : "/projects/{projectID}/roles"
+    },
+    "admin.organization.projects.roles.retrieve" : {
+      "method" : "GET",
+      "path" : "/projects/{project_id}/roles/{roleID}"
+    },
+    "admin.organization.projects.roles.update" : {
+      "method" : "POST",
+      "path" : "/projects/{project_id}/roles/{roleID}"
+    },
+    "admin.organization.projects.serviceAccounts.apiKeys.create" : {
+      "method" : "POST",
+      "path" : "/organization/projects/{project_id}/service_accounts/{serviceAccountID}/api_keys"
+    },
+    "admin.organization.projects.serviceAccounts.create" : {
+      "method" : "POST",
+      "path" : "/organization/projects/{projectID}/service_accounts"
+    },
+    "admin.organization.projects.serviceAccounts.delete" : {
+      "method" : "DELETE",
+      "path" : "/organization/projects/{project_id}/service_accounts/{serviceAccountID}"
+    },
+    "admin.organization.projects.serviceAccounts.list" : {
+      "method" : "GET",
+      "path" : "/organization/projects/{projectID}/service_accounts"
+    },
+    "admin.organization.projects.serviceAccounts.retrieve" : {
+      "method" : "GET",
+      "path" : "/organization/projects/{project_id}/service_accounts/{serviceAccountID}"
+    },
+    "admin.organization.projects.serviceAccounts.update" : {
+      "method" : "POST",
+      "path" : "/organization/projects/{project_id}/service_accounts/{serviceAccountID}"
+    },
+    "admin.organization.projects.serviceTierSettings.retrieve" : {
+      "method" : "GET",
+      "path" : "/organization/projects/{projectID}/service_tier_settings"
+    },
+    "admin.organization.projects.serviceTierSettings.update" : {
+      "method" : "POST",
+      "path" : "/organization/projects/{projectID}/service_tier_settings"
+    },
+    "admin.organization.projects.spendAlerts.create" : {
+      "method" : "POST",
+      "path" : "/organization/projects/{projectID}/spend_alerts"
+    },
+    "admin.organization.projects.spendAlerts.delete" : {
+      "method" : "DELETE",
+      "path" : "/organization/projects/{project_id}/spend_alerts/{alertID}"
+    },
+    "admin.organization.projects.spendAlerts.list" : {
+      "method" : "GET",
+      "path" : "/organization/projects/{projectID}/spend_alerts"
+    },
+    "admin.organization.projects.spendAlerts.retrieve" : {
+      "method" : "GET",
+      "path" : "/organization/projects/{project_id}/spend_alerts/{alertID}"
+    },
+    "admin.organization.projects.spendAlerts.update" : {
+      "method" : "POST",
+      "path" : "/organization/projects/{project_id}/spend_alerts/{alertID}"
+    },
+    "admin.organization.projects.spendLimit.delete" : {
+      "method" : "DELETE",
+      "path" : "/organization/projects/{projectID}/spend_limit"
+    },
+    "admin.organization.projects.spendLimit.retrieve" : {
+      "method" : "GET",
+      "path" : "/organization/projects/{projectID}/spend_limit"
+    },
+    "admin.organization.projects.spendLimit.update" : {
+      "method" : "POST",
+      "path" : "/organization/projects/{projectID}/spend_limit"
+    },
+    "admin.organization.projects.update" : {
+      "method" : "POST",
+      "path" : "/organization/projects/{projectID}"
+    },
+    "admin.organization.projects.users.create" : {
+      "method" : "POST",
+      "path" : "/organization/projects/{projectID}/users"
+    },
+    "admin.organization.projects.users.delete" : {
+      "method" : "DELETE",
+      "path" : "/organization/projects/{project_id}/users/{userID}"
+    },
+    "admin.organization.projects.users.list" : {
+      "method" : "GET",
+      "path" : "/organization/projects/{projectID}/users"
+    },
+    "admin.organization.projects.users.retrieve" : {
+      "method" : "GET",
+      "path" : "/organization/projects/{project_id}/users/{userID}"
+    },
+    "admin.organization.projects.users.roles.create" : {
+      "method" : "POST",
+      "path" : "/projects/{project_id}/users/{userID}/roles"
+    },
+    "admin.organization.projects.users.roles.delete" : {
+      "method" : "DELETE",
+      "path" : "/projects/{project_id}/users/{user_id}/roles/{roleID}"
+    },
+    "admin.organization.projects.users.roles.list" : {
+      "method" : "GET",
+      "path" : "/projects/{project_id}/users/{userID}/roles"
+    },
+    "admin.organization.projects.users.roles.retrieve" : {
+      "method" : "GET",
+      "path" : "/projects/{project_id}/users/{user_id}/roles/{roleID}"
+    },
+    "admin.organization.projects.users.update" : {
+      "method" : "POST",
+      "path" : "/organization/projects/{project_id}/users/{userID}"
+    },
+    "admin.organization.roles.create" : {
+      "method" : "POST",
+      "path" : "/organization/roles"
+    },
+    "admin.organization.roles.delete" : {
+      "method" : "DELETE",
+      "path" : "/organization/roles/{roleID}"
+    },
+    "admin.organization.roles.list" : {
+      "method" : "GET",
+      "path" : "/organization/roles"
+    },
+    "admin.organization.roles.retrieve" : {
+      "method" : "GET",
+      "path" : "/organization/roles/{roleID}"
+    },
+    "admin.organization.roles.update" : {
+      "method" : "POST",
+      "path" : "/organization/roles/{roleID}"
+    },
+    "admin.organization.spendAlerts.create" : {
+      "method" : "POST",
+      "path" : "/organization/spend_alerts"
+    },
+    "admin.organization.spendAlerts.delete" : {
+      "method" : "DELETE",
+      "path" : "/organization/spend_alerts/{alertID}"
+    },
+    "admin.organization.spendAlerts.list" : {
+      "method" : "GET",
+      "path" : "/organization/spend_alerts"
+    },
+    "admin.organization.spendAlerts.retrieve" : {
+      "method" : "GET",
+      "path" : "/organization/spend_alerts/{alertID}"
+    },
+    "admin.organization.spendAlerts.update" : {
+      "method" : "POST",
+      "path" : "/organization/spend_alerts/{alertID}"
+    },
+    "admin.organization.spendLimit.delete" : {
+      "method" : "DELETE",
+      "path" : "/organization/spend_limit"
+    },
+    "admin.organization.spendLimit.retrieve" : {
+      "method" : "GET",
+      "path" : "/organization/spend_limit"
+    },
+    "admin.organization.spendLimit.update" : {
+      "method" : "POST",
+      "path" : "/organization/spend_limit"
+    },
+    "admin.organization.usage.audioSpeeches" : {
+      "method" : "GET",
+      "path" : "/organization/usage/audio_speeches"
+    },
+    "admin.organization.usage.audioTranscriptions" : {
+      "method" : "GET",
+      "path" : "/organization/usage/audio_transcriptions"
+    },
+    "admin.organization.usage.codeInterpreterSessions" : {
+      "method" : "GET",
+      "path" : "/organization/usage/code_interpreter_sessions"
+    },
+    "admin.organization.usage.completions" : {
+      "method" : "GET",
+      "path" : "/organization/usage/completions"
+    },
+    "admin.organization.usage.costs" : {
+      "method" : "GET",
+      "path" : "/organization/costs"
+    },
+    "admin.organization.usage.decisions" : {
+      "method" : "GET",
+      "path" : "/organization/usage/decisions"
+    },
+    "admin.organization.usage.embeddings" : {
+      "method" : "GET",
+      "path" : "/organization/usage/embeddings"
+    },
+    "admin.organization.usage.fileSearchCalls" : {
+      "method" : "GET",
+      "path" : "/organization/usage/file_search_calls"
+    },
+    "admin.organization.usage.images" : {
+      "method" : "GET",
+      "path" : "/organization/usage/images"
+    },
+    "admin.organization.usage.moderations" : {
+      "method" : "GET",
+      "path" : "/organization/usage/moderations"
+    },
+    "admin.organization.usage.vectorStores" : {
+      "method" : "GET",
+      "path" : "/organization/usage/vector_stores"
+    },
+    "admin.organization.usage.webSearchCalls" : {
+      "method" : "GET",
+      "path" : "/organization/usage/web_search_calls"
+    },
+    "admin.organization.users.delete" : {
+      "method" : "DELETE",
+      "path" : "/organization/users/{userID}"
+    },
+    "admin.organization.users.list" : {
+      "method" : "GET",
+      "path" : "/organization/users"
+    },
+    "admin.organization.users.retrieve" : {
+      "method" : "GET",
+      "path" : "/organization/users/{userID}"
+    },
+    "admin.organization.users.roles.create" : {
+      "method" : "POST",
+      "path" : "/organization/users/{userID}/roles"
+    },
+    "admin.organization.users.roles.delete" : {
+      "method" : "DELETE",
+      "path" : "/organization/users/{user_id}/roles/{roleID}"
+    },
+    "admin.organization.users.roles.list" : {
+      "method" : "GET",
+      "path" : "/organization/users/{userID}/roles"
+    },
+    "admin.organization.users.roles.retrieve" : {
+      "method" : "GET",
+      "path" : "/organization/users/{user_id}/roles/{roleID}"
+    },
+    "admin.organization.users.update" : {
+      "method" : "POST",
+      "path" : "/organization/users/{userID}"
+    },
+    "admin.organization.workloadIdentityProviders.create" : {
+      "method" : "POST",
+      "path" : "/organization/workload_identity_providers"
+    },
+    "admin.organization.workloadIdentityProviders.delete" : {
+      "method" : "DELETE",
+      "path" : "/organization/workload_identity_providers/{workloadIdentityProviderID}"
+    },
+    "admin.organization.workloadIdentityProviders.federationRules.create" : {
+      "method" : "POST",
+      "path" : "/organization/workload_identity_providers/{workloadIdentityProviderID}/federation_rules"
+    },
+    "admin.organization.workloadIdentityProviders.federationRules.delete" : {
+      "method" : "DELETE",
+      "path" : "/organization/workload_identity_providers/{workload_identity_provider_id}/federation_rules/{workloadIdentityFederationRuleID}"
+    },
+    "admin.organization.workloadIdentityProviders.federationRules.list" : {
+      "method" : "GET",
+      "path" : "/organization/workload_identity_providers/{workloadIdentityProviderID}/federation_rules"
+    },
+    "admin.organization.workloadIdentityProviders.federationRules.retrieve" : {
+      "method" : "GET",
+      "path" : "/organization/workload_identity_providers/{workload_identity_provider_id}/federation_rules/{workloadIdentityFederationRuleID}"
+    },
+    "admin.organization.workloadIdentityProviders.federationRules.update" : {
+      "method" : "POST",
+      "path" : "/organization/workload_identity_providers/{workload_identity_provider_id}/federation_rules/{workloadIdentityFederationRuleID}"
+    },
+    "admin.organization.workloadIdentityProviders.list" : {
+      "method" : "GET",
+      "path" : "/organization/workload_identity_providers"
+    },
+    "admin.organization.workloadIdentityProviders.retrieve" : {
+      "method" : "GET",
+      "path" : "/organization/workload_identity_providers/{workloadIdentityProviderID}"
+    },
+    "admin.organization.workloadIdentityProviders.update" : {
+      "method" : "POST",
+      "path" : "/organization/workload_identity_providers/{workloadIdentityProviderID}"
+    },
+    "audio.speech.create" : {
+      "method" : "POST",
+      "path" : "/audio/speech"
+    },
+    "audio.transcriptions.create" : {
+      "method" : "POST",
+      "path" : "/audio/transcriptions"
+    },
+    "audio.translations.create" : {
+      "method" : "POST",
+      "path" : "/audio/translations"
+    },
+    "audio.voiceConsents.create" : {
+      "method" : "POST",
+      "path" : "/audio/voice_consents"
+    },
+    "audio.voiceConsents.delete" : {
+      "method" : "DELETE",
+      "path" : "/audio/voice_consents/{consentID}"
+    },
+    "audio.voiceConsents.list" : {
+      "method" : "GET",
+      "path" : "/audio/voice_consents"
+    },
+    "audio.voiceConsents.retrieve" : {
+      "method" : "GET",
+      "path" : "/audio/voice_consents/{consentID}"
+    },
+    "audio.voiceConsents.update" : {
+      "method" : "POST",
+      "path" : "/audio/voice_consents/{consentID}"
+    },
+    "audio.voices.create" : {
+      "method" : "POST",
+      "path" : "/audio/voices"
+    },
+    "audio.voices.delete" : {
+      "method" : "DELETE",
+      "path" : "/audio/voices/{voiceID}"
+    },
+    "batches.cancel" : {
+      "method" : "POST",
+      "path" : "/batches/{batchID}/cancel"
+    },
+    "batches.create" : {
+      "method" : "POST",
+      "path" : "/batches"
+    },
+    "batches.list" : {
+      "method" : "GET",
+      "path" : "/batches"
+    },
+    "batches.retrieve" : {
+      "method" : "GET",
+      "path" : "/batches/{batchID}"
+    },
+    "beta.agents.automations.create" : {
+      "method" : "POST",
+      "path" : "/agents/automations"
+    },
+    "beta.agents.automations.delete" : {
+      "method" : "DELETE",
+      "path" : "/agents/automations/{automationID}"
+    },
+    "beta.agents.automations.invocations.create" : {
+      "method" : "POST",
+      "path" : "/agents/automations/{automationID}/invocations"
+    },
+    "beta.agents.automations.invocations.list" : {
+      "method" : "GET",
+      "path" : "/agents/automations/{automationID}/invocations"
+    },
+    "beta.agents.automations.invocations.retrieve" : {
+      "method" : "GET",
+      "path" : "/agents/automations/{automation_id}/invocations/{invocationID}"
+    },
+    "beta.agents.automations.list" : {
+      "method" : "GET",
+      "path" : "/agents/automations"
+    },
+    "beta.agents.automations.pause" : {
+      "method" : "POST",
+      "path" : "/agents/automations/{automationID}/pause"
+    },
+    "beta.agents.automations.resume" : {
+      "method" : "POST",
+      "path" : "/agents/automations/{automationID}/resume"
+    },
+    "beta.agents.automations.retrieve" : {
+      "method" : "GET",
+      "path" : "/agents/automations/{automationID}"
+    },
+    "beta.agents.automations.update" : {
+      "method" : "POST",
+      "path" : "/agents/automations/{automationID}"
+    },
+    "beta.agents.create" : {
+      "method" : "POST",
+      "path" : "/agents"
+    },
+    "beta.agents.delete" : {
+      "method" : "DELETE",
+      "path" : "/agents/{agentID}"
+    },
+    "beta.agents.environments.create" : {
+      "method" : "POST",
+      "path" : "/agents/environments"
+    },
+    "beta.agents.environments.files.create" : {
+      "method" : "POST",
+      "path" : "/agents/environments/{environmentID}/files"
+    },
+    "beta.agents.environments.files.list" : {
+      "method" : "GET",
+      "path" : "/agents/environments/{environmentID}/files"
+    },
+    "beta.agents.environments.list" : {
+      "method" : "GET",
+      "path" : "/agents/environments"
+    },
+    "beta.agents.environments.retrieve" : {
+      "method" : "GET",
+      "path" : "/agents/environments/{environmentID}"
+    },
+    "beta.agents.environments.templates.create" : {
+      "method" : "POST",
+      "path" : "/agents/environments/templates"
+    },
+    "beta.agents.environments.templates.delete" : {
+      "method" : "DELETE",
+      "path" : "/agents/environments/templates/{environmentTemplateID}"
+    },
+    "beta.agents.environments.templates.list" : {
+      "method" : "GET",
+      "path" : "/agents/environments/templates"
+    },
+    "beta.agents.environments.templates.retrieve" : {
+      "method" : "GET",
+      "path" : "/agents/environments/templates/{environmentTemplateID}"
+    },
+    "beta.agents.environments.templates.update" : {
+      "method" : "POST",
+      "path" : "/agents/environments/templates/{environmentTemplateID}"
+    },
+    "beta.agents.list" : {
+      "method" : "GET",
+      "path" : "/agents"
+    },
+    "beta.agents.retrieve" : {
+      "method" : "GET",
+      "path" : "/agents/{agentID}"
+    },
+    "beta.agents.sessions.artifacts.content" : {
+      "method" : "GET",
+      "path" : "/agents/sessions/{session_id}/artifacts/{artifactID}/content"
+    },
+    "beta.agents.sessions.artifacts.delete" : {
+      "method" : "DELETE",
+      "path" : "/agents/sessions/{session_id}/artifacts/{artifactID}"
+    },
+    "beta.agents.sessions.artifacts.list" : {
+      "method" : "GET",
+      "path" : "/agents/sessions/{sessionID}/artifacts"
+    },
+    "beta.agents.sessions.artifacts.retrieve" : {
+      "method" : "GET",
+      "path" : "/agents/sessions/{session_id}/artifacts/{artifactID}"
+    },
+    "beta.agents.sessions.create" : {
+      "method" : "POST",
+      "path" : "/agents/sessions"
+    },
+    "beta.agents.sessions.delete" : {
+      "method" : "DELETE",
+      "path" : "/agents/sessions/{sessionID}"
+    },
+    "beta.agents.sessions.events.create" : {
+      "method" : "POST",
+      "path" : "/agents/sessions/{sessionID}/events"
+    },
+    "beta.agents.sessions.events.stream" : {
+      "method" : "GET",
+      "path" : "/agents/sessions/{sessionID}/events"
+    },
+    "beta.agents.sessions.items.list" : {
+      "method" : "GET",
+      "path" : "/agents/sessions/{sessionID}/items"
+    },
+    "beta.agents.sessions.list" : {
+      "method" : "GET",
+      "path" : "/agents/sessions"
+    },
+    "beta.agents.sessions.retrieve" : {
+      "method" : "GET",
+      "path" : "/agents/sessions/{sessionID}"
+    },
+    "beta.agents.sessions.subagents.items.list" : {
+      "method" : "GET",
+      "path" : "/agents/sessions/{session_id}/subagents/{subagentID}/items"
+    },
+    "beta.agents.sessions.subagents.list" : {
+      "method" : "GET",
+      "path" : "/agents/sessions/{sessionID}/subagents"
+    },
+    "beta.agents.sessions.subagents.retrieve" : {
+      "method" : "GET",
+      "path" : "/agents/sessions/{session_id}/subagents/{subagentID}"
+    },
+    "beta.agents.sessions.subagents.turns.items.list" : {
+      "method" : "GET",
+      "path" : "/agents/sessions/{session_id}/subagents/{subagent_id}/turns/{turnID}/items"
+    },
+    "beta.agents.sessions.subagents.turns.list" : {
+      "method" : "GET",
+      "path" : "/agents/sessions/{session_id}/subagents/{subagentID}/turns"
+    },
+    "beta.agents.sessions.subagents.turns.retrieve" : {
+      "method" : "GET",
+      "path" : "/agents/sessions/{session_id}/subagents/{subagent_id}/turns/{turnID}"
+    },
+    "beta.agents.sessions.traces.list" : {
+      "method" : "GET",
+      "path" : "/agents/sessions/{sessionID}/traces"
+    },
+    "beta.agents.sessions.turns.items.list" : {
+      "method" : "GET",
+      "path" : "/agents/sessions/{session_id}/turns/{turnID}/items"
+    },
+    "beta.agents.sessions.turns.list" : {
+      "method" : "GET",
+      "path" : "/agents/sessions/{sessionID}/turns"
+    },
+    "beta.agents.sessions.turns.retrieve" : {
+      "method" : "GET",
+      "path" : "/agents/sessions/{session_id}/turns/{turnID}"
+    },
+    "beta.agents.sessions.update" : {
+      "method" : "POST",
+      "path" : "/agents/sessions/{sessionID}"
+    },
+    "beta.agents.update" : {
+      "method" : "POST",
+      "path" : "/agents/{agentID}"
+    },
+    "beta.agents.vaults.create" : {
+      "method" : "POST",
+      "path" : "/vaults"
+    },
+    "beta.agents.vaults.credentials.create" : {
+      "method" : "POST",
+      "path" : "/vaults/{vaultID}/credentials"
+    },
+    "beta.agents.vaults.credentials.delete" : {
+      "method" : "DELETE",
+      "path" : "/vaults/{vault_id}/credentials/{credentialID}"
+    },
+    "beta.agents.vaults.credentials.list" : {
+      "method" : "GET",
+      "path" : "/vaults/{vaultID}/credentials"
+    },
+    "beta.agents.vaults.credentials.retrieve" : {
+      "method" : "GET",
+      "path" : "/vaults/{vault_id}/credentials/{credentialID}"
+    },
+    "beta.agents.vaults.credentials.update" : {
+      "method" : "POST",
+      "path" : "/vaults/{vault_id}/credentials/{credentialID}"
+    },
+    "beta.agents.vaults.delete" : {
+      "method" : "DELETE",
+      "path" : "/vaults/{vaultID}"
+    },
+    "beta.agents.vaults.list" : {
+      "method" : "GET",
+      "path" : "/vaults"
+    },
+    "beta.agents.vaults.retrieve" : {
+      "method" : "GET",
+      "path" : "/vaults/{vaultID}"
+    },
+    "beta.agents.vaults.update" : {
+      "method" : "POST",
+      "path" : "/vaults/{vaultID}"
+    },
+    "beta.assistants.create" : {
+      "method" : "POST",
+      "path" : "/assistants"
+    },
+    "beta.assistants.delete" : {
+      "method" : "DELETE",
+      "path" : "/assistants/{assistantID}"
+    },
+    "beta.assistants.list" : {
+      "method" : "GET",
+      "path" : "/assistants"
+    },
+    "beta.assistants.retrieve" : {
+      "method" : "GET",
+      "path" : "/assistants/{assistantID}"
+    },
+    "beta.assistants.update" : {
+      "method" : "POST",
+      "path" : "/assistants/{assistantID}"
+    },
+    "beta.chatkit.sessions.cancel" : {
+      "method" : "POST",
+      "path" : "/chatkit/sessions/{sessionID}/cancel"
+    },
+    "beta.chatkit.sessions.create" : {
+      "method" : "POST",
+      "path" : "/chatkit/sessions"
+    },
+    "beta.chatkit.threads.delete" : {
+      "method" : "DELETE",
+      "path" : "/chatkit/threads/{threadID}"
+    },
+    "beta.chatkit.threads.list" : {
+      "method" : "GET",
+      "path" : "/chatkit/threads"
+    },
+    "beta.chatkit.threads.listItems" : {
+      "method" : "GET",
+      "path" : "/chatkit/threads/{threadID}/items"
+    },
+    "beta.chatkit.threads.retrieve" : {
+      "method" : "GET",
+      "path" : "/chatkit/threads/{threadID}"
+    },
+    "beta.realtime.sessions.create" : {
+      "method" : "POST",
+      "path" : "/realtime/sessions"
+    },
+    "beta.realtime.transcriptionSessions.create" : {
+      "method" : "POST",
+      "path" : "/realtime/transcription_sessions"
+    },
+    "beta.responses.cancel" : {
+      "method" : "POST",
+      "path" : "/responses/{responseID}/cancel?beta=true"
+    },
+    "beta.responses.compact" : {
+      "method" : "POST",
+      "path" : "/responses/compact?beta=true"
+    },
+    "beta.responses.create" : {
+      "method" : "POST",
+      "path" : "/responses?beta=true"
+    },
+    "beta.responses.delete" : {
+      "method" : "DELETE",
+      "path" : "/responses/{responseID}?beta=true"
+    },
+    "beta.responses.inputItems.list" : {
+      "method" : "GET",
+      "path" : "/responses/{responseID}/input_items?beta=true"
+    },
+    "beta.responses.inputTokens.count" : {
+      "method" : "POST",
+      "path" : "/responses/input_tokens?beta=true"
+    },
+    "beta.responses.retrieve" : {
+      "method" : "GET",
+      "path" : "/responses/{responseID}?beta=true"
+    },
+    "beta.threads.create" : {
+      "method" : "POST",
+      "path" : "/threads"
+    },
+    "beta.threads.createAndRun" : {
+      "method" : "POST",
+      "path" : "/threads/runs"
+    },
+    "beta.threads.delete" : {
+      "method" : "DELETE",
+      "path" : "/threads/{threadID}"
+    },
+    "beta.threads.messages.create" : {
+      "method" : "POST",
+      "path" : "/threads/{threadID}/messages"
+    },
+    "beta.threads.messages.delete" : {
+      "method" : "DELETE",
+      "path" : "/threads/{thread_id}/messages/{messageID}"
+    },
+    "beta.threads.messages.list" : {
+      "method" : "GET",
+      "path" : "/threads/{threadID}/messages"
+    },
+    "beta.threads.messages.retrieve" : {
+      "method" : "GET",
+      "path" : "/threads/{thread_id}/messages/{messageID}"
+    },
+    "beta.threads.messages.update" : {
+      "method" : "POST",
+      "path" : "/threads/{thread_id}/messages/{messageID}"
+    },
+    "beta.threads.retrieve" : {
+      "method" : "GET",
+      "path" : "/threads/{threadID}"
+    },
+    "beta.threads.runs.cancel" : {
+      "method" : "POST",
+      "path" : "/threads/{thread_id}/runs/{runID}/cancel"
+    },
+    "beta.threads.runs.create" : {
+      "method" : "POST",
+      "path" : "/threads/{threadID}/runs"
+    },
+    "beta.threads.runs.list" : {
+      "method" : "GET",
+      "path" : "/threads/{threadID}/runs"
+    },
+    "beta.threads.runs.retrieve" : {
+      "method" : "GET",
+      "path" : "/threads/{thread_id}/runs/{runID}"
+    },
+    "beta.threads.runs.steps.list" : {
+      "method" : "GET",
+      "path" : "/threads/{thread_id}/runs/{runID}/steps"
+    },
+    "beta.threads.runs.steps.retrieve" : {
+      "method" : "GET",
+      "path" : "/threads/{thread_id}/runs/{run_id}/steps/{stepID}"
+    },
+    "beta.threads.runs.submitToolOutputs" : {
+      "method" : "POST",
+      "path" : "/threads/{thread_id}/runs/{runID}/submit_tool_outputs"
+    },
+    "beta.threads.runs.update" : {
+      "method" : "POST",
+      "path" : "/threads/{thread_id}/runs/{runID}"
+    },
+    "beta.threads.update" : {
+      "method" : "POST",
+      "path" : "/threads/{threadID}"
+    },
+    "chat.completions.create" : {
+      "method" : "POST",
+      "path" : "/chat/completions"
+    },
+    "chat.completions.delete" : {
+      "method" : "DELETE",
+      "path" : "/chat/completions/{completionID}"
+    },
+    "chat.completions.list" : {
+      "method" : "GET",
+      "path" : "/chat/completions"
+    },
+    "chat.completions.messages.list" : {
+      "method" : "GET",
+      "path" : "/chat/completions/{completionID}/messages"
+    },
+    "chat.completions.retrieve" : {
+      "method" : "GET",
+      "path" : "/chat/completions/{completionID}"
+    },
+    "chat.completions.update" : {
+      "method" : "POST",
+      "path" : "/chat/completions/{completionID}"
+    },
+    "completions.create" : {
+      "method" : "POST",
+      "path" : "/completions"
+    },
+    "containers.create" : {
+      "method" : "POST",
+      "path" : "/containers"
+    },
+    "containers.delete" : {
+      "method" : "DELETE",
+      "path" : "/containers/{containerID}"
+    },
+    "containers.files.content.retrieve" : {
+      "method" : "GET",
+      "path" : "/containers/{container_id}/files/{fileID}/content"
+    },
+    "containers.files.create" : {
+      "method" : "POST",
+      "path" : "/containers/{containerID}/files"
+    },
+    "containers.files.delete" : {
+      "method" : "DELETE",
+      "path" : "/containers/{container_id}/files/{fileID}"
+    },
+    "containers.files.list" : {
+      "method" : "GET",
+      "path" : "/containers/{containerID}/files"
+    },
+    "containers.files.retrieve" : {
+      "method" : "GET",
+      "path" : "/containers/{container_id}/files/{fileID}"
+    },
+    "containers.list" : {
+      "method" : "GET",
+      "path" : "/containers"
+    },
+    "containers.retrieve" : {
+      "method" : "GET",
+      "path" : "/containers/{containerID}"
+    },
+    "contentProvenanceChecks.create" : {
+      "method" : "POST",
+      "path" : "/content_provenance_checks"
+    },
+    "conversations.create" : {
+      "method" : "POST",
+      "path" : "/conversations"
+    },
+    "conversations.delete" : {
+      "method" : "DELETE",
+      "path" : "/conversations/{conversationID}"
+    },
+    "conversations.items.create" : {
+      "method" : "POST",
+      "path" : "/conversations/{conversationID}/items"
+    },
+    "conversations.items.delete" : {
+      "method" : "DELETE",
+      "path" : "/conversations/{conversation_id}/items/{itemID}"
+    },
+    "conversations.items.list" : {
+      "method" : "GET",
+      "path" : "/conversations/{conversationID}/items"
+    },
+    "conversations.items.retrieve" : {
+      "method" : "GET",
+      "path" : "/conversations/{conversation_id}/items/{itemID}"
+    },
+    "conversations.retrieve" : {
+      "method" : "GET",
+      "path" : "/conversations/{conversationID}"
+    },
+    "conversations.update" : {
+      "method" : "POST",
+      "path" : "/conversations/{conversationID}"
+    },
+    "decisions.create" : {
+      "method" : "POST",
+      "path" : "/decisions"
+    },
+    "evals.create" : {
+      "method" : "POST",
+      "path" : "/evals"
+    },
+    "evals.delete" : {
+      "method" : "DELETE",
+      "path" : "/evals/{evalID}"
+    },
+    "evals.list" : {
+      "method" : "GET",
+      "path" : "/evals"
+    },
+    "evals.retrieve" : {
+      "method" : "GET",
+      "path" : "/evals/{evalID}"
+    },
+    "evals.runs.cancel" : {
+      "method" : "POST",
+      "path" : "/evals/{eval_id}/runs/{runID}/cancel"
+    },
+    "evals.runs.create" : {
+      "method" : "POST",
+      "path" : "/evals/{evalID}/runs"
+    },
+    "evals.runs.delete" : {
+      "method" : "DELETE",
+      "path" : "/evals/{eval_id}/runs/{runID}"
+    },
+    "evals.runs.list" : {
+      "method" : "GET",
+      "path" : "/evals/{evalID}/runs"
+    },
+    "evals.runs.outputItems.list" : {
+      "method" : "GET",
+      "path" : "/evals/{eval_id}/runs/{runID}/output_items"
+    },
+    "evals.runs.outputItems.retrieve" : {
+      "method" : "GET",
+      "path" : "/evals/{eval_id}/runs/{run_id}/output_items/{outputItemID}"
+    },
+    "evals.runs.retrieve" : {
+      "method" : "GET",
+      "path" : "/evals/{eval_id}/runs/{runID}"
+    },
+    "evals.update" : {
+      "method" : "POST",
+      "path" : "/evals/{evalID}"
+    },
+    "files.content" : {
+      "method" : "GET",
+      "path" : "/files/{fileID}/content"
+    },
+    "files.create" : {
+      "method" : "POST",
+      "path" : "/files"
+    },
+    "files.delete" : {
+      "method" : "DELETE",
+      "path" : "/files/{fileID}"
+    },
+    "files.list" : {
+      "method" : "GET",
+      "path" : "/files"
+    },
+    "files.retrieve" : {
+      "method" : "GET",
+      "path" : "/files/{fileID}"
+    },
+    "fineTuning.alpha.graders.run" : {
+      "method" : "POST",
+      "path" : "/fine_tuning/alpha/graders/run"
+    },
+    "fineTuning.alpha.graders.validate" : {
+      "method" : "POST",
+      "path" : "/fine_tuning/alpha/graders/validate"
+    },
+    "fineTuning.checkpoints.permissions.create" : {
+      "method" : "POST",
+      "path" : "/fine_tuning/checkpoints/{fineTunedModelCheckpoint}/permissions"
+    },
+    "fineTuning.checkpoints.permissions.delete" : {
+      "method" : "DELETE",
+      "path" : "/fine_tuning/checkpoints/{fine_tuned_model_checkpoint}/permissions/{permissionID}"
+    },
+    "fineTuning.checkpoints.permissions.list" : {
+      "method" : "GET",
+      "path" : "/fine_tuning/checkpoints/{fineTunedModelCheckpoint}/permissions"
+    },
+    "fineTuning.checkpoints.permissions.retrieve" : {
+      "method" : "GET",
+      "path" : "/fine_tuning/checkpoints/{fineTunedModelCheckpoint}/permissions"
+    },
+    "fineTuning.jobs.cancel" : {
+      "method" : "POST",
+      "path" : "/fine_tuning/jobs/{fineTuningJobID}/cancel"
+    },
+    "fineTuning.jobs.checkpoints.list" : {
+      "method" : "GET",
+      "path" : "/fine_tuning/jobs/{fineTuningJobID}/checkpoints"
+    },
+    "fineTuning.jobs.create" : {
+      "method" : "POST",
+      "path" : "/fine_tuning/jobs"
+    },
+    "fineTuning.jobs.list" : {
+      "method" : "GET",
+      "path" : "/fine_tuning/jobs"
+    },
+    "fineTuning.jobs.listEvents" : {
+      "method" : "GET",
+      "path" : "/fine_tuning/jobs/{fineTuningJobID}/events"
+    },
+    "fineTuning.jobs.pause" : {
+      "method" : "POST",
+      "path" : "/fine_tuning/jobs/{fineTuningJobID}/pause"
+    },
+    "fineTuning.jobs.resume" : {
+      "method" : "POST",
+      "path" : "/fine_tuning/jobs/{fineTuningJobID}/resume"
+    },
+    "fineTuning.jobs.retrieve" : {
+      "method" : "GET",
+      "path" : "/fine_tuning/jobs/{fineTuningJobID}"
+    },
+    "images.createVariation" : {
+      "method" : "POST",
+      "path" : "/images/variations"
+    },
+    "images.edit" : {
+      "method" : "POST",
+      "path" : "/images/edits"
+    },
+    "images.generate" : {
+      "method" : "POST",
+      "path" : "/images/generations"
+    },
+    "live.create" : {
+      "method" : "POST",
+      "path" : "/live/sessions"
+    },
+    "live.sessions.accept" : {
+      "method" : "POST",
+      "path" : "/live/sessions/{sessionID}/accept"
+    },
+    "live.sessions.downloadRecording" : {
+      "method" : "GET",
+      "path" : "/live/sessions/{sessionID}/content"
+    },
+    "live.sessions.fork" : {
+      "method" : "POST",
+      "path" : "/live/sessions/{sessionID}/fork"
+    },
+    "live.sessions.hangup" : {
+      "method" : "POST",
+      "path" : "/live/sessions/{sessionID}/hangup"
+    },
+    "live.sessions.refer" : {
+      "method" : "POST",
+      "path" : "/live/sessions/{sessionID}/refer"
+    },
+    "live.sessions.reject" : {
+      "method" : "POST",
+      "path" : "/live/sessions/{sessionID}/reject"
+    },
+    "models.delete" : {
+      "method" : "DELETE",
+      "path" : "/models/{model}"
+    },
+    "models.list" : {
+      "method" : "GET",
+      "path" : "/models"
+    },
+    "models.retrieve" : {
+      "method" : "GET",
+      "path" : "/models/{model}"
+    },
+    "moderations.create" : {
+      "method" : "POST",
+      "path" : "/moderations"
+    },
+    "realtime.calls.accept" : {
+      "method" : "POST",
+      "path" : "/realtime/calls/{callID}/accept"
+    },
+    "realtime.calls.create" : {
+      "method" : "POST",
+      "path" : "/realtime/calls"
+    },
+    "realtime.calls.hangup" : {
+      "method" : "POST",
+      "path" : "/realtime/calls/{callID}/hangup"
+    },
+    "realtime.calls.refer" : {
+      "method" : "POST",
+      "path" : "/realtime/calls/{callID}/refer"
+    },
+    "realtime.calls.reject" : {
+      "method" : "POST",
+      "path" : "/realtime/calls/{callID}/reject"
+    },
+    "realtime.clientSecrets.create" : {
+      "method" : "POST",
+      "path" : "/realtime/client_secrets"
+    },
+    "realtime.translations.clientSecrets.create" : {
+      "method" : "POST",
+      "path" : "/realtime/translations/client_secrets"
+    },
+    "responses.cancel" : {
+      "method" : "POST",
+      "path" : "/responses/{responseID}/cancel"
+    },
+    "responses.compact" : {
+      "method" : "POST",
+      "path" : "/responses/compact"
+    },
+    "responses.create" : {
+      "method" : "POST",
+      "path" : "/responses"
+    },
+    "responses.delete" : {
+      "method" : "DELETE",
+      "path" : "/responses/{responseID}"
+    },
+    "responses.inputItems.list" : {
+      "method" : "GET",
+      "path" : "/responses/{responseID}/input_items"
+    },
+    "responses.inputTokens.count" : {
+      "method" : "POST",
+      "path" : "/responses/input_tokens"
+    },
+    "responses.retrieve" : {
+      "method" : "GET",
+      "path" : "/responses/{responseID}"
+    },
+    "safety.alerts.retrieve" : {
+      "method" : "GET",
+      "path" : "/safety/alerts/{id}"
+    },
+    "safety.cases.retrieve" : {
+      "method" : "GET",
+      "path" : "/safety/cases/{id}"
+    },
+    "skills.content.retrieve" : {
+      "method" : "GET",
+      "path" : "/skills/{skillID}/content"
+    },
+    "skills.create" : {
+      "method" : "POST",
+      "path" : "/skills"
+    },
+    "skills.delete" : {
+      "method" : "DELETE",
+      "path" : "/skills/{skillID}"
+    },
+    "skills.list" : {
+      "method" : "GET",
+      "path" : "/skills"
+    },
+    "skills.retrieve" : {
+      "method" : "GET",
+      "path" : "/skills/{skillID}"
+    },
+    "skills.update" : {
+      "method" : "POST",
+      "path" : "/skills/{skillID}"
+    },
+    "skills.versions.content.retrieve" : {
+      "method" : "GET",
+      "path" : "/skills/{skill_id}/versions/{version}/content"
+    },
+    "skills.versions.create" : {
+      "method" : "POST",
+      "path" : "/skills/{skillID}/versions"
+    },
+    "skills.versions.delete" : {
+      "method" : "DELETE",
+      "path" : "/skills/{skill_id}/versions/{version}"
+    },
+    "skills.versions.list" : {
+      "method" : "GET",
+      "path" : "/skills/{skillID}/versions"
+    },
+    "skills.versions.retrieve" : {
+      "method" : "GET",
+      "path" : "/skills/{skill_id}/versions/{version}"
+    },
+    "uploads.cancel" : {
+      "method" : "POST",
+      "path" : "/uploads/{uploadID}/cancel"
+    },
+    "uploads.complete" : {
+      "method" : "POST",
+      "path" : "/uploads/{uploadID}/complete"
+    },
+    "uploads.create" : {
+      "method" : "POST",
+      "path" : "/uploads"
+    },
+    "uploads.parts.create" : {
+      "method" : "POST",
+      "path" : "/uploads/{uploadID}/parts"
+    },
+    "vectorStores.create" : {
+      "method" : "POST",
+      "path" : "/vector_stores"
+    },
+    "vectorStores.delete" : {
+      "method" : "DELETE",
+      "path" : "/vector_stores/{vectorStoreID}"
+    },
+    "vectorStores.fileBatches.cancel" : {
+      "method" : "POST",
+      "path" : "/vector_stores/{vector_store_id}/file_batches/{batchID}/cancel"
+    },
+    "vectorStores.fileBatches.create" : {
+      "method" : "POST",
+      "path" : "/vector_stores/{vectorStoreID}/file_batches"
+    },
+    "vectorStores.fileBatches.listFiles" : {
+      "method" : "GET",
+      "path" : "/vector_stores/{vector_store_id}/file_batches/{batchID}/files"
+    },
+    "vectorStores.fileBatches.retrieve" : {
+      "method" : "GET",
+      "path" : "/vector_stores/{vector_store_id}/file_batches/{batchID}"
+    },
+    "vectorStores.files.content" : {
+      "method" : "GET",
+      "path" : "/vector_stores/{vector_store_id}/files/{fileID}/content"
+    },
+    "vectorStores.files.create" : {
+      "method" : "POST",
+      "path" : "/vector_stores/{vectorStoreID}/files"
+    },
+    "vectorStores.files.delete" : {
+      "method" : "DELETE",
+      "path" : "/vector_stores/{vector_store_id}/files/{fileID}"
+    },
+    "vectorStores.files.list" : {
+      "method" : "GET",
+      "path" : "/vector_stores/{vectorStoreID}/files"
+    },
+    "vectorStores.files.retrieve" : {
+      "method" : "GET",
+      "path" : "/vector_stores/{vector_store_id}/files/{fileID}"
+    },
+    "vectorStores.files.update" : {
+      "method" : "POST",
+      "path" : "/vector_stores/{vector_store_id}/files/{fileID}"
+    },
+    "vectorStores.list" : {
+      "method" : "GET",
+      "path" : "/vector_stores"
+    },
+    "vectorStores.retrieve" : {
+      "method" : "GET",
+      "path" : "/vector_stores/{vectorStoreID}"
+    },
+    "vectorStores.search" : {
+      "method" : "POST",
+      "path" : "/vector_stores/{vectorStoreID}/search"
+    },
+    "vectorStores.update" : {
+      "method" : "POST",
+      "path" : "/vector_stores/{vectorStoreID}"
+    },
+    "videos.create" : {
+      "method" : "POST",
+      "path" : "/videos"
+    },
+    "videos.createCharacter" : {
+      "method" : "POST",
+      "path" : "/videos/characters"
+    },
+    "videos.delete" : {
+      "method" : "DELETE",
+      "path" : "/videos/{videoID}"
+    },
+    "videos.downloadContent" : {
+      "method" : "GET",
+      "path" : "/videos/{videoID}/content"
+    },
+    "videos.edit" : {
+      "method" : "POST",
+      "path" : "/videos/edits"
+    },
+    "videos.extend" : {
+      "method" : "POST",
+      "path" : "/videos/extensions"
+    },
+    "videos.getCharacter" : {
+      "method" : "GET",
+      "path" : "/videos/characters/{characterID}"
+    },
+    "videos.list" : {
+      "method" : "GET",
+      "path" : "/videos"
+    },
+    "videos.remix" : {
+      "method" : "POST",
+      "path" : "/videos/{videoID}/remix"
+    },
+    "videos.retrieve" : {
+      "method" : "GET",
+      "path" : "/videos/{videoID}"
+    },
+    "webhooks.create" : {
+      "method" : "POST",
+      "path" : "/webhook_endpoints"
+    },
+    "webhooks.delete" : {
+      "method" : "DELETE",
+      "path" : "/webhook_endpoints/{webhookEndpointID}"
+    },
+    "webhooks.eventTypes.list" : {
+      "method" : "GET",
+      "path" : "/webhook_event_types"
+    },
+    "webhooks.list" : {
+      "method" : "GET",
+      "path" : "/webhook_endpoints"
+    },
+    "webhooks.retrieve" : {
+      "method" : "GET",
+      "path" : "/webhook_endpoints/{webhookEndpointID}"
+    },
+    "webhooks.rotateSecret" : {
+      "method" : "POST",
+      "path" : "/webhook_endpoints/{webhookEndpointID}/rotate_secret"
+    },
+    "webhooks.test" : {
+      "method" : "POST",
+      "path" : "/webhook_endpoints/{webhookEndpointID}/test"
+    },
+    "webhooks.update" : {
+      "method" : "POST",
+      "path" : "/webhook_endpoints/{webhookEndpointID}"
+    }
+  }
+}

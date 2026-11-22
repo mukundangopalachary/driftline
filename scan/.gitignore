@@ -1,0 +1,7 @@
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+# Native tree-sitter libraries, built by scripts/build-tree-sitter.sh (decisions/0027).
+native/
+.idea
+*.iml

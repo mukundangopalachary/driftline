@@ -144,6 +144,8 @@ Stages 0 and 1 can overlap. Stage 6 is deliberately late and optional until user
 
 ## Stage 4: Repo scan (RabbitMQ and scan service)
 
+> Progress 2026-11-22: decisions `0026` (TypeScript, URL plus generated SDK tables, GitHub App, tarball, retries and limits) and `0027` (tree-sitter). SDK tables checked to be generatable (`research/sdk-endpoint-tables.md`). **Built in `scan/`:** native tree-sitter build script, the scanner (imports, clients, aliases, class fields, SDK calls through generated tables, vendor URLs with HTTP method, file and line), the repository walker with the 0026 limits and skip rules, and the SDK table generator with tables for `stripe` 23.2.0, `openai` 7.62.0 and Octokit 18.0.0 (95 to 100% match the specs). 16 tests. **Not built yet:** RabbitMQ and the worker, the GitHub App connection, usage map storage, endpoint-level matching.
+
 **Goal:** Endpoint-level impact: "you call the removed endpoint, here is the file and line."
 
 **Work**

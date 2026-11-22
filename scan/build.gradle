@@ -1,0 +1,59 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '4.1.2'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.driftline'
+version = '0.0.1-SNAPSHOT'
+description = 'Driftline scan service: finds vendor API usage in repositories (plan.md Stage 4)'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(27)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter'
+	implementation 'org.springframework.boot:spring-boot-starter-jackson'
+	// tree-sitter's official Java bindings (decisions/0027). Native libraries: scripts/build-tree-sitter.sh
+	implementation 'io.github.tree-sitter:jtreesitter:0.27.0'
+
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+// Where the native tree-sitter libraries are. Built locally by scripts/build-tree-sitter.sh.
+def nativeDir = providers.environmentVariable('TREE_SITTER_LIB_DIR').orElse(layout.projectDirectory.dir('native').asFile.path)
+
+tasks.named('test') {
+	useJUnitPlatform()
+	jvmArgs '--enable-native-access=ALL-UNNAMED'
+	systemProperty 'java.library.path', nativeDir.get()
+	systemProperty 'driftline.tree-sitter.dir', nativeDir.get()
+	doFirst {
+		if (!new File(nativeDir.get(), 'libtree-sitter.so').exists()) {
+			throw new GradleException("Native tree-sitter libraries not found in ${nativeDir.get()}. Run scripts/build-tree-sitter.sh first.")
+		}
+	}
+}
+
+tasks.named('bootRun') {
+	jvmArgs '--enable-native-access=ALL-UNNAMED'
+	systemProperty 'java.library.path', nativeDir.get()
+	systemProperty 'driftline.tree-sitter.dir', nativeDir.get()
+}
+
+// Regenerate an SDK method table from an unpacked npm package (research/sdk-endpoint-tables.md).
+// Usually run through scripts/generate-sdk-tables.sh.
+tasks.register('generateSdkTables', JavaExec) {
+	group = 'sdk'
+	description = 'Generate an SDK method to endpoint table: --args="VENDOR PACKAGE_DIR OUT_DIR [SPEC.json]"'
+	classpath = sourceSets.main.runtimeClasspath
+	mainClass = 'com.driftline.scan.sdk.GenerateSdkTables'
+}
