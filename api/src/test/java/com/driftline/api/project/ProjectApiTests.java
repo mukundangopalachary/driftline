@@ -47,7 +47,7 @@ class ProjectApiTests {
 	}
 
 	private static MockHttpServletRequestBuilder withAuth(MockHttpServletRequestBuilder b, Login login) {
-		return b.cookie(login.access(), new Cookie("XSRF-TOKEN", "t")).header("X-XSRF-TOKEN", "t");
+		return b.cookie(login.access(), new Cookie("DRIFTLINE-XSRF", "t")).header("X-DRIFTLINE-XSRF", "t");
 	}
 
 	private String createProject(Login login, String name) throws Exception {

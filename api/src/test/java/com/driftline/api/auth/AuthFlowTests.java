@@ -75,8 +75,8 @@ class AuthFlowTests {
 
 		// Spring skips its own CSRF check when the bearer resolver finds a token, so ours must catch this.
 		mvc.perform(post("/api/auth/logout-all").cookie(access(token))).andExpect(status().isForbidden());
-		mvc.perform(post("/api/auth/logout-all").cookie(access(token), new jakarta.servlet.http.Cookie("XSRF-TOKEN", "a"))
-				.header("X-XSRF-TOKEN", "b"))
+		mvc.perform(post("/api/auth/logout-all").cookie(access(token), new jakarta.servlet.http.Cookie("DRIFTLINE-XSRF", "a"))
+				.header("X-DRIFTLINE-XSRF", "b"))
 			.andExpect(status().isForbidden());
 		mvc.perform(postWithCsrf("/api/auth/logout-all", access(token))).andExpect(status().isNoContent());
 	}
@@ -224,8 +224,8 @@ class AuthFlowTests {
 	@Test
 	void csrfCookieIsSetOnEveryResponseAndReadableByScript() throws Exception {
 		mvc.perform(get("/actuator/health"))
-			.andExpect(cookie().exists("XSRF-TOKEN"))
-			.andExpect(cookie().httpOnly("XSRF-TOKEN", false));
+			.andExpect(cookie().exists("DRIFTLINE-XSRF"))
+			.andExpect(cookie().httpOnly("DRIFTLINE-XSRF", false));
 	}
 
 	@Test

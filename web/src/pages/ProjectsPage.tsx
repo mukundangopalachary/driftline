@@ -2,7 +2,13 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { Link } from 'react-router'
 import { z } from 'zod'
-import { ApiError, useCreateProject, useDeleteProject, useProjects } from '../projects/api.ts'
+import {
+  ApiError,
+  sessionProblem,
+  useCreateProject,
+  useDeleteProject,
+  useProjects,
+} from '../projects/api.ts'
 
 const schema = z.object({
   name: z.string().trim().min(1, 'Enter a name').max(100, 'At most 100 characters'),
@@ -25,13 +31,14 @@ export default function ProjectsPage() {
   )
 
   const createError =
-    create.error instanceof ApiError && create.error.status === 409
+    sessionProblem(create.error) ??
+    (create.error instanceof ApiError && create.error.status === 409
       ? 'You already have a project with that name'
       : create.error instanceof ApiError && create.error.status === 422
         ? 'You can have at most 3 projects. Delete one to add another.'
         : create.error
           ? 'Could not create the project'
-          : null
+          : null)
 
   return (
     <section>

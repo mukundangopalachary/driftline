@@ -99,7 +99,7 @@ What the code in `api/` does, including choices made while building it.
 
 **Endpoints** (`/api/auth`)
 - `GET /me` current user. `POST /refresh` new access token from the refresh cookie. `POST /logout` this browser. `POST /logout-all` every token of this user.
-- All POSTs need the CSRF header (`X-XSRF-TOKEN` copied from the `XSRF-TOKEN` cookie). Spring's CSRF protection with the cookie repository and the plain request handler (the default XOR handler would stop the frontend reading the value).
+- All POSTs need the CSRF header (`X-DRIFTLINE-XSRF` copied from the `DRIFTLINE-XSRF` cookie; Spring's default names until 2026-11-22, see below). Spring's CSRF protection with the cookie repository and the plain request handler (the default XOR handler would stop the frontend reading the value).
 - `refresh` and `logout` do not read the access token, so an expired cookie cannot block them.
 
 **Revocation** (resolves the open question on revoking all of a user's tokens)
@@ -128,4 +128,12 @@ What the code in `api/` does, including choices made while building it.
 
 ## CSRF gap found and fixed (2026-11-20)
 
-Spring Security's resource-server setup turns CSRF protection off for any request where the bearer token resolver finds a token. It assumes the token is in an `Authorization` header. Ours is in a cookie the browser sends automatically, so every request with the access cookie skipped CSRF, which defeated the CSRF decision above. Found when a new endpoint test posted without the header and got 201. Fixed with `CsrfEnforcementFilter`, which checks the `X-XSRF-TOKEN` header against the `XSRF-TOKEN` cookie on every non-safe request. Covered by tests in `AuthFlowTests` and `ProjectApiTests`.
+Spring Security's resource-server setup turns CSRF protection off for any request where the bearer token resolver finds a token. It assumes the token is in an `Authorization` header. Ours is in a cookie the browser sends automatically, so every request with the access cookie skipped CSRF, which defeated the CSRF decision above. Found when a new endpoint test posted without the header and got 201. Fixed with `CsrfEnforcementFilter`, which checks the CSRF header against the CSRF cookie on every non-safe request. Covered by tests in `AuthFlowTests` and `ProjectApiTests`.
+
+## Fixed 2026-11-22: CSRF cookie name collision, and every error showing as 401
+
+Found when the owner could not save anything after logging in again: reads worked, every write failed.
+
+- **Cookie names.** Spring's default `XSRF-TOKEN` is also Angular's and Laravel's default, and browsers share cookies between all apps on the same host, whatever the port. A leftover `XSRF-TOKEN` from another localhost app can make the page copy a value that does not match the one the browser sends, so every write fails the CSRF check. Renamed to `DRIFTLINE-XSRF` (cookie) and `X-DRIFTLINE-XSRF` (header).
+- **Error statuses.** Errors are rendered through an internal dispatch to `/error`, and the security rules treated that dispatch as unauthenticated. So every error from the real server (400, 403, 404, 409) reached the browser as 401, and the frontend read it as an expired session. Error dispatches are now permitted. MockMvc tests could not see this because MockMvc skips that dispatch. `RealServerErrorTests` runs the real server on a port and checks 201, 409, 403 and 401.
+- The forms now say "Your session has expired" (401) or "The security check failed" (403), instead of a message about the input.

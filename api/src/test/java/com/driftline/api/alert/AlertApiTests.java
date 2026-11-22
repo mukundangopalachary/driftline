@@ -47,8 +47,8 @@ class AlertApiTests {
 	static final Instant LATER = Instant.now().minus(1, ChronoUnit.MINUTES);
 
 	private MockHttpServletRequestBuilder as(Owner o, MockHttpServletRequestBuilder b) {
-		return b.cookie(new Cookie("access_token", accessTokens.issue(o.userId()).value()), new Cookie("XSRF-TOKEN", "t"))
-			.header("X-XSRF-TOKEN", "t");
+		return b.cookie(new Cookie("access_token", accessTokens.issue(o.userId()).value()), new Cookie("DRIFTLINE-XSRF", "t"))
+			.header("X-DRIFTLINE-XSRF", "t");
 	}
 
 	private MockHttpServletRequestBuilder json(Owner o, MockHttpServletRequestBuilder b, String body) {

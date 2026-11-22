@@ -6,6 +6,7 @@ import AlertSettingsPanel from '../alerts/AlertSettingsPanel.tsx'
 import AlertsPanel from '../alerts/AlertsPanel.tsx'
 import {
   ApiError,
+  sessionProblem,
   useDeclareUsage,
   useProject,
   useRemoveUsage,
@@ -56,13 +57,14 @@ export default function ProjectPage() {
   }
 
   const declareError =
-    declare.error instanceof ApiError && declare.error.status === 409
+    sessionProblem(declare.error) ??
+    (declare.error instanceof ApiError && declare.error.status === 409
       ? 'Already declared with that version'
       : declare.error instanceof ApiError && declare.error.status === 400
         ? `That version does not look right${selectedVendor?.versionHint ? `. ${selectedVendor.name} versions look like ${selectedVendor.versionHint}` : ''}`
         : declare.error
           ? 'Could not save'
-          : null
+          : null)
 
   return (
     <section>

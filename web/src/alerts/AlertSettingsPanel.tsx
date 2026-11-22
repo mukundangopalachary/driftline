@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Usage } from '../projects/api.ts'
-import { ApiError } from '../projects/api.ts'
+import { ApiError, sessionProblem } from '../projects/api.ts'
 import { type AlertMode, useAlertSettings, useMute, useSetAlertMode, useSetSlack } from './api.ts'
 
 const MODE_LABEL: Record<AlertMode, string> = {
@@ -27,11 +27,12 @@ export default function AlertSettingsPanel({
   const s = settings.data
   const vendors = [...new Map(usage.map((u) => [u.vendorId, u.vendorName])).entries()]
   const slackError =
-    setSlack.error instanceof ApiError && setSlack.error.status === 400
+    sessionProblem(setSlack.error) ??
+    (setSlack.error instanceof ApiError && setSlack.error.status === 400
       ? 'Use a Slack incoming webhook URL (https://hooks.slack.com/...)'
       : setSlack.error
         ? 'Could not save'
-        : null
+        : null)
 
   return (
     <section className="mt-10">

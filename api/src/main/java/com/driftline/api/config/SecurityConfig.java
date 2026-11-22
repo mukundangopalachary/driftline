@@ -11,6 +11,7 @@ import com.driftline.api.auth.RateLimitFilter;
 import com.driftline.api.auth.RefreshTokenService;
 import com.driftline.api.auth.RevocationService;
 import com.driftline.api.user.UserService;
+import jakarta.servlet.DispatcherType;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.core.StringRedisTemplate;
@@ -36,11 +37,18 @@ import org.springframework.web.client.RestClient;
 @Configuration
 public class SecurityConfig {
 
+	public static final String CSRF_COOKIE = "DRIFTLINE-XSRF";
+	public static final String CSRF_HEADER = "X-DRIFTLINE-XSRF";
+
 	@Bean
 	SecurityFilterChain securityFilterChain(HttpSecurity http, UserService users, AccessTokenService accessTokens,
 			RefreshTokenService refreshTokens, RevocationService revocation, AuthCookies cookies,
 			StringRedisTemplate redis, AppProperties props, RestClient.Builder restClients) throws Exception {
 		CookieCsrfTokenRepository csrfRepository = CookieCsrfTokenRepository.withHttpOnlyFalse();
+		// Driftline's own names: XSRF-TOKEN is also Angular's and Laravel's default, and cookies are shared by every
+		// app on the same host (any port), so a leftover cookie from another localhost app broke every save.
+		csrfRepository.setCookieName(CSRF_COOKIE);
+		csrfRepository.setHeaderName(CSRF_HEADER);
 		http
 			// IF_REQUIRED, not STATELESS: the OAuth login handshake keeps its state value in a short-lived
 			// session. The success handler invalidates it. Nothing else creates a session.
@@ -50,6 +58,9 @@ public class SecurityConfig {
 				.csrfTokenRepository(csrfRepository)
 				.csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler()))
 			.authorizeHttpRequests(auth -> auth
+				// Errors are rendered by an internal dispatch to /error. Without this, that dispatch counts as
+				// unauthenticated and every error status (400, 403, 404, 409) reached the browser as 401.
+				.dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
 				.requestMatchers("/actuator/health/**").permitAll()
 				.requestMatchers("/api/auth/oauth2/**").permitAll()
 				// Refresh and logout check their own cookies. The access token may already be expired.

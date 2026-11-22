@@ -228,3 +228,25 @@ describe('declare dependencies', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Project not found')
   })
 })
+
+describe('save failures that are not about the input', () => {
+  it('says the session expired instead of blaming the version', async () => {
+    fetchMock.mockImplementation(async (input, init) => {
+      const url = String(input)
+      if (url === '/api/auth/me') return json(me)
+      if (url === '/api/vendors') return json([stripe])
+      if (url === '/api/projects/p1')
+        return json({ id: 'p1', name: 'Billing', createdAt: '', declaredCount: 0 })
+      if (url === '/api/projects/p1/usage' && init?.method === 'POST') return json({}, 401)
+      if (url === '/api/auth/refresh') return json({}, 401)
+      return json([])
+    })
+    renderApp('/projects/p1')
+
+    await userEvent.selectOptions(await screen.findByLabelText('Vendor'), 'v1')
+    await userEvent.click(screen.getByRole('button', { name: 'Declare' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Your session has expired. Sign in again.',
+    )
+  })
+})

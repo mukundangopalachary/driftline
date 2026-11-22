@@ -22,7 +22,7 @@ Builds on `0002-react-frontend-framework.md` and `0008-typescript-frontend.md` (
 
 ## Auth interaction
 
-Both tokens live in httpOnly cookies (see `0009-jwt-sessions.md`), so frontend JavaScript never reads them. Every state-changing request must send the CSRF token (Spring's cookie repository: read the `XSRF-TOKEN` cookie, send it in the `X-XSRF-TOKEN` header).
+Both tokens live in httpOnly cookies (see `0009-jwt-sessions.md`), so frontend JavaScript never reads them. Every state-changing request must send the CSRF token (Spring's cookie repository: read the `DRIFTLINE-XSRF` cookie, send it in the `X-DRIFTLINE-XSRF` header; renamed from Spring's defaults on 2026-11-22, see `0009`).
 
 ## Not decided here
 

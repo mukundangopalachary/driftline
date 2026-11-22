@@ -1,6 +1,7 @@
 // Calls to the Driftline API. Both auth tokens live in httpOnly cookies the browser sends by itself,
 // so this code never sees them (decisions/0009). What it does handle:
-//  - CSRF: copy the XSRF-TOKEN cookie into the X-XSRF-TOKEN header on state-changing requests
+//  - CSRF: copy the DRIFTLINE-XSRF cookie into the X-DRIFTLINE-XSRF header on state-changing requests.
+//    Driftline's own names, because XSRF-TOKEN is shared with other apps on localhost (cookies ignore ports)
 //  - expired access token: on 401, ask the API for a new one using the refresh cookie, then retry once
 
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS'])
@@ -15,8 +16,8 @@ export function readCookie(name: string): string | undefined {
 }
 
 function csrfHeaders(): Record<string, string> {
-  const token = readCookie('XSRF-TOKEN')
-  return token ? { 'X-XSRF-TOKEN': token } : {}
+  const token = readCookie('DRIFTLINE-XSRF')
+  return token ? { 'X-DRIFTLINE-XSRF': token } : {}
 }
 
 // Several requests can fail with 401 at the same moment. They share one refresh call.

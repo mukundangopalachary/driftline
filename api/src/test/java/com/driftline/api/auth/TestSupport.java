@@ -36,7 +36,7 @@ final class TestSupport {
 	static MockHttpServletRequestBuilder postWithCsrf(String url, Cookie... cookies) {
 		Cookie[] all = new Cookie[cookies.length + 1];
 		System.arraycopy(cookies, 0, all, 0, cookies.length);
-		all[cookies.length] = new Cookie("XSRF-TOKEN", "test-csrf-token");
-		return post(url).cookie(all).header("X-XSRF-TOKEN", "test-csrf-token");
+		all[cookies.length] = new Cookie("DRIFTLINE-XSRF", "test-csrf-token");
+		return post(url).cookie(all).header("X-DRIFTLINE-XSRF", "test-csrf-token");
 	}
 }

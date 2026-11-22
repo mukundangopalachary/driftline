@@ -20,6 +20,17 @@ export class ApiError extends Error {
   }
 }
 
+/**
+ * A message for failures that have nothing to do with what the user typed, so a form never blames its input for
+ * an expired session or a failed security check. Returns null for other errors.
+ */
+export function sessionProblem(error: unknown): string | null {
+  if (!(error instanceof ApiError)) return null
+  if (error.status === 401) return 'Your session has expired. Sign in again.'
+  if (error.status === 403) return 'The security check failed. Reload the page and try again.'
+  return null
+}
+
 export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await apiFetch(path, init)
   if (!response.ok) {

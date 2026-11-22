@@ -9,13 +9,13 @@ function respond(status: number) {
 
 beforeEach(() => {
   vi.stubGlobal('fetch', fetchMock)
-  document.cookie = 'XSRF-TOKEN=csrf-123; path=/'
+  document.cookie = 'DRIFTLINE-XSRF=csrf-123; path=/'
 })
 
 afterEach(() => {
   fetchMock.mockReset()
   vi.unstubAllGlobals()
-  document.cookie = 'XSRF-TOKEN=; path=/; max-age=0'
+  document.cookie = 'DRIFTLINE-XSRF=; path=/; max-age=0'
 })
 
 function headersOf(callIndex: number): Headers {
@@ -29,8 +29,8 @@ describe('apiFetch', () => {
     await apiFetch('/api/things', { method: 'POST' })
     await apiFetch('/api/things')
 
-    expect(headersOf(0).get('X-XSRF-TOKEN')).toBe('csrf-123')
-    expect(headersOf(1).get('X-XSRF-TOKEN')).toBeNull()
+    expect(headersOf(0).get('X-DRIFTLINE-XSRF')).toBe('csrf-123')
+    expect(headersOf(1).get('X-DRIFTLINE-XSRF')).toBeNull()
   })
 
   it('refreshes once on 401 and retries the original request', async () => {
@@ -49,7 +49,7 @@ describe('apiFetch', () => {
     ])
     const refreshInit = fetchMock.mock.calls[1][1] as RequestInit
     expect(refreshInit.method).toBe('POST')
-    expect(new Headers(refreshInit.headers).get('X-XSRF-TOKEN')).toBe('csrf-123')
+    expect(new Headers(refreshInit.headers).get('X-DRIFTLINE-XSRF')).toBe('csrf-123')
   })
 
   it('returns the 401 and does not retry when the refresh fails', async () => {
