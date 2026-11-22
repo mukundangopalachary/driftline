@@ -28,7 +28,7 @@
 
 ## Still open
 
-- Where RabbitMQ runs on free hosting (hosting is open).
+- Where RabbitMQ runs on free hosting. Owner, 2026-11-22: hosting is a topic for later.
 - How the matcher combines declared usage with found usage. `architecture.md` already says alerts carry a confidence label (`declared`, `found in code`).
 
 ## Implemented (2026-11-22, Claude's notes)
@@ -37,4 +37,4 @@
 - `scans.attempts` counts every start, so a job whose worker keeps dying also stops after 4 attempts.
 - Archives: only source files the scanner reads are unpacked; at most 500 MB written per archive (against archive bombs, Claude's number); entries that are links, or would land outside the work folder, are skipped.
 - The scan service reads the collector's stored specs to report paths in the spec's spelling.
-- In development the scan service connects to Postgres with the main database user. A role of its own, like the collector's (`0019`), is open.
+- The scan service connects to Postgres with the main database user. Owner, 2026-11-22: "lets use that db itself, not an issue". No separate role, unlike the collector (`0019`).
