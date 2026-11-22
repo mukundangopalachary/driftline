@@ -4,11 +4,13 @@ version = "0.1.0"
 description = "Driftline upstream collector: fetches vendor API specs and changelogs, writes changes to Postgres."
 requires-python = ">=3.15"
 dependencies = [
+    "google-genai>=3.6.1",
     "httpx",
     "psycopg[binary]",
     "pydantic",
     "pydantic-settings",
     "pyyaml",
+    "redis>=8.1.0",
 ]
 
 [dependency-groups]

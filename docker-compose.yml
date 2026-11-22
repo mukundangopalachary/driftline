@@ -1,4 +1,4 @@
-# Infra (Postgres, Redis) always. API and Nginx (with the built frontend) under the "app" profile.
+# Infra (Postgres, Redis) always. API, collector and Nginx (with the built frontend) under the "app" profile.
 services:
   postgres:
     image: postgres:16
@@ -52,6 +52,24 @@ services:
       timeout: 5s
       retries: 12
       start_period: 30s
+
+  # Collector (decisions/0019, 0023). Needs its database role first: scripts/create-collector-role.sh
+  collector:
+    profiles: ["app"]
+    build: ./collector
+    env_file: .env
+    environment:
+      POSTGRES_HOST: postgres
+      REDIS_HOST: redis
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      # The API applies the migrations that create the collector's tables.
+      api:
+        condition: service_healthy
+    restart: unless-stopped
 
   nginx:
     profiles: ["app"]

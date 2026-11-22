@@ -12,6 +12,7 @@ import psycopg
 
 from .check import CheckOutcome, check_source
 from .config import Settings
+from .extract import Extractor
 from .registry import Registry, SourceDef
 from .retention import purge_old_snapshot_content
 
@@ -35,19 +36,28 @@ def run_once(
     registry: Registry,
     settings: Settings,
     force: bool = False,
+    extractor: Extractor | None = None,
 ) -> list[CheckOutcome]:
     sources = [s for _, s in registry.all_sources()] if force else due_sources(conn, registry, datetime.now(UTC))
     outcomes = []
     for source in sources:
         try:
-            outcomes.append(check_source(conn, client, source, settings.max_body_bytes))
+            outcomes.append(check_source(conn, client, source, settings.max_body_bytes, extractor))
         except psycopg.Error:
             log.exception("database error while checking %s", source.id)
             raise
     purged = purge_old_snapshot_content(conn)
     if purged:
         log.info("removed content of %d snapshots older than the retention period", purged)
+    pending = pending_review_count(conn)
+    if pending:
+        log.info("%d changes are waiting for review: python -m driftline_collector review", pending)
     return outcomes
+
+
+def pending_review_count(conn: psycopg.Connection) -> int:
+    row = conn.execute("select count(*) from api_changes where status = 'pending_review'").fetchone()
+    return int(row[0]) if row else 0
 
 
 def run_forever(
@@ -56,10 +66,11 @@ def run_forever(
     registry: Registry,
     settings: Settings,
     stop: threading.Event,
+    extractor: Extractor | None = None,
 ) -> None:
     log.info("collector started, %d sources", len(registry.all_sources()))
     while not stop.is_set():
-        outcomes = run_once(conn, client, registry, settings)
+        outcomes = run_once(conn, client, registry, settings, extractor=extractor)
         if outcomes:
             summary = ", ".join(f"{o.source_key}={o.result}" for o in outcomes)
             log.info("checked %d sources: %s", len(outcomes), summary)

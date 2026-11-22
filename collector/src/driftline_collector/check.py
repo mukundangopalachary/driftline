@@ -7,6 +7,10 @@ For an OpenAPI spec, a new version is compared with the previous one (specdiff) 
 snapshot and its changes are then stored in one transaction, so a crash never leaves a snapshot whose changes
 were not recorded. If the diff itself fails, nothing is stored and the check counts as failed, so the same
 version is diffed again on the next check.
+
+A Markdown changelog works the same way: its new entries go to the LLM (extract.py) first, then the snapshot,
+the model answers and the changes are stored together. A failed model call stores nothing, and the next check
+tries again (answers already received come from the cache).
 """
 
 import gzip
@@ -22,8 +26,11 @@ import httpx
 import psycopg
 import yaml
 
+from .changelog import new_entries
 from .changes import SnapshotPair, store_spec_changes
+from .extract import ChangelogTarget, EntryResult, Extractor, known_endpoints, store_entry_results
 from .fetch import fetch
+from .llm import LlmError
 from .registry import SourceDef
 from .specdiff import SpecChange, diff_specs
 
@@ -39,6 +46,7 @@ class CheckOutcome:
     snapshot_id: UUID | None = None
     error: str | None = None
     changes: int = 0
+    held: int = 0
 
 
 def parse(body: bytes, fmt: str) -> tuple[Any, str | None]:
@@ -53,14 +61,24 @@ def parse(body: bytes, fmt: str) -> tuple[Any, str | None]:
         return None, f"does not parse as {fmt}: {exc}"[:500]
 
 
-def check_source(conn: psycopg.Connection, client: httpx.Client, source: SourceDef, max_bytes: int) -> CheckOutcome:
+def check_source(
+    conn: psycopg.Connection,
+    client: httpx.Client,
+    source: SourceDef,
+    max_bytes: int,
+    extractor: Extractor | None = None,
+) -> CheckOutcome:
     row = conn.execute(
-        "select id, vendor_id, etag, last_content_sha256, consecutive_failures from sources where source_key = %s",
+        """
+        select s.id, s.vendor_id, v.slug, s.etag, s.last_content_sha256, s.consecutive_failures
+        from sources s join vendors v on v.id = s.vendor_id
+        where s.source_key = %s
+        """,
         (source.id,),
     ).fetchone()
     if row is None:
         raise LookupError(f"source {source.id} is not in the sources table. Run sync first.")
-    source_id, vendor_id, etag, last_sha, failures = row
+    source_id, vendor_id, vendor_slug, etag, last_sha, failures = row
 
     result = fetch(client, source.url, etag, max_bytes)
 
@@ -81,27 +99,41 @@ def check_source(conn: psycopg.Connection, client: httpx.Client, source: SourceD
         return CheckOutcome(source.id, "unchanged")
 
     previous_id: UUID | None = None
-    changes: list[SpecChange] = []
-    if source.kind == "openapi_spec" and last_sha is not None:
+    previous_body: bytes | None = None
+    if last_sha is not None and source.kind in ("openapi_spec", "changelog_markdown"):
         previous = conn.execute(
             "select id, content_gzip from source_snapshots where source_id = %s and content_sha256 = %s",
             (source_id, last_sha),
         ).fetchone()
         if previous is None or previous[1] is None:
-            log.warning("source %s: previous version %s has no stored content, not diffed", source.id, last_sha)
+            log.warning("source %s: previous version %s has no stored content, not compared", source.id, last_sha)
         else:
-            previous_id = previous[0]
-            try:
-                old_document, _ = parse(gzip.decompress(previous[1]), source.format)
-                changes = diff_specs(old_document, document)
-            except Exception as exc:  # a bug in the diff must not lose this version: retry next check
-                log.exception("source %s: spec diff failed", source.id)
-                return _record_failure(
-                    conn, source.id, source_id, failures, f"spec diff failed: {exc}"[:500], broken=False
-                )
+            previous_id, previous_body = previous[0], gzip.decompress(previous[1])
+
+    changes: list[SpecChange] = []
+    entry_results: list[EntryResult] = []
+    if source.kind == "openapi_spec" and previous_body is not None:
+        try:
+            old_document, _ = parse(previous_body, source.format)
+            changes = diff_specs(old_document, document)
+        except Exception as exc:  # a bug in the diff must not lose this version: retry next check
+            log.exception("source %s: spec diff failed", source.id)
+            return _record_failure(conn, source.id, source_id, failures, f"spec diff failed: {exc}"[:500], broken=False)
+    elif source.kind == "changelog_markdown" and previous_body is not None:
+        entries = new_entries(previous_body.decode("utf-8", errors="replace"), document)
+        if entries and extractor is None:
+            # Storing the snapshot now would make these entries the base of the next comparison and lose them.
+            return _record_failure(
+                conn, source.id, source_id, failures, f"{len(entries)} new entries but no LLM configured", broken=False
+            )
+        try:
+            entry_results = [extractor.extract(vendor_slug, entry) for entry in entries] if extractor else []
+        except LlmError as exc:
+            return _record_failure(conn, source.id, source_id, failures, f"LLM call failed: {exc}"[:500], broken=False)
     del document  # large specs: free the parsed tree before compressing and storing
 
-    stored = 0
+    stored = held = 0
+    endpoints = known_endpoints(conn, vendor_id) if entry_results else None
     with conn.transaction():
         snapshot = conn.execute(
             """
@@ -119,9 +151,13 @@ def check_source(conn: psycopg.Connection, client: httpx.Client, source: SourceD
             (source_id, sha, result.etag, len(result.body), gzip.compress(result.body)),
         ).fetchone()
         assert snapshot is not None
-        if previous_id is not None:
+        if previous_id is not None and source.kind == "openapi_spec":
             pair = SnapshotPair(source_id, vendor_id, source.url, source.api_version, previous_id, snapshot[0])
             stored = store_spec_changes(conn, pair, changes, datetime.now(UTC))
+        if entry_results:
+            target = ChangelogTarget(source_id, vendor_id, source.url, source.api_version, snapshot[0])
+            accepted, held = store_entry_results(conn, target, entry_results, endpoints, datetime.now(UTC))
+            stored = accepted + held
         conn.execute(
             """
             update sources set etag = %s, last_content_sha256 = %s, last_checked_at = now(), last_changed_at = now(),
@@ -130,8 +166,15 @@ def check_source(conn: psycopg.Connection, client: httpx.Client, source: SourceD
             """,
             (result.etag, sha, source_id),
         )
-    log.info("source %s changed, snapshot %s (%d bytes), %d changes", source.id, snapshot[0], len(result.body), stored)
-    return CheckOutcome(source.id, "changed", snapshot_id=snapshot[0], changes=stored)
+    log.info(
+        "source %s changed, snapshot %s (%d bytes), %d changes (%d held for review)",
+        source.id,
+        snapshot[0],
+        len(result.body),
+        stored,
+        held,
+    )
+    return CheckOutcome(source.id, "changed", snapshot_id=snapshot[0], changes=stored, held=held)
 
 
 def _record_success(conn: psycopg.Connection, source_id: UUID, etag: str | None) -> None:

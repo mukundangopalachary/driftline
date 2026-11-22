@@ -29,12 +29,12 @@ API changelog watcher. Watches third-party APIs a team depends on, diffs their s
 
 ## Commands
 
-- Infra: `docker compose up -d` (Postgres 5432, Redis 6379). Full stack in Docker: `docker compose --profile app up -d --build` (API plus Nginx serving the web build, on host 8081; `docs/decisions/0017`). `docker compose down` stops it, volumes kept
+- Infra: `docker compose up -d` (Postgres 5432, Redis 6379). Full stack in Docker: `docker compose --profile app up -d --build` (API, collector, and Nginx serving the web build on host 8081; `docs/decisions/0017`). `docker compose down` stops it, volumes kept
 - Dev keys: `scripts/gen-dev-keys.sh` writes ES256 keys into git-ignored `.env`. Copy `.env.example` to `.env` for other values
 - Collector DB role (dev): set `COLLECTOR_DB_PASSWORD` in `.env`, start the API once (migrations), then `scripts/create-collector-role.sh`. Safe to rerun
 - GitHub login needs an OAuth app: setup in `docs/decisions/0011-plain-github-oauth-app.md`, then set `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` in `.env`
 - API: `cd api && ./gradlew test` (needs Docker, uses Testcontainers), `./gradlew bootRun` (port 8082, needs compose up)
-- Collector: `cd collector && uv sync`, `uv run pytest` (needs Docker), `uv run ruff check .`, `uv run mypy src tests`. Run against the local DB: `uv run python -m driftline_collector run-once` (`--all` forces every source), `run` for the loop. Needs the collector role (above). `uv run python -m driftline_collector diff OLD.json NEW.json` prints the changes between two local spec files (no database)
+- Collector: `cd collector && uv sync`, `uv run pytest` (needs Docker), `uv run ruff check .`, `uv run mypy src tests`. Run against the local DB: `uv run python -m driftline_collector run-once` (`--all` forces every source), `run` for the loop. Needs the collector role (above). `uv run python -m driftline_collector diff OLD.json NEW.json` prints the changes between two local spec files (no database). `review` goes through LLM changes held for review (`--list`, `--accept ID`, `--reject ID`). `extract FILE --vendor V [--heading H]` runs the LLM on a local changelog (uses quota: free tier allows 20 calls a day). Needs `GEMINI_API_KEY` in `.env`. In Docker the collector is the `collector` service of the `app` profile
 - Web: `cd web && pnpm install`, `pnpm dev` (5173, proxies `/api` to 8082), `pnpm test`, `pnpm build`, `pnpm lint`. pnpm via Corepack: `corepack enable pnpm`
 
 ## Working rules

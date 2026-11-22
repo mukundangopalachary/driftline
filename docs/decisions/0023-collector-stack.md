@@ -39,7 +39,9 @@
 - Versions resolved by uv on 2026-11-22 and locked in `collector/uv.lock` (Python 3.15.2).
 - Spec diff written in-house as planned, no extra library (`design/spec-diff.md`). Change rows are inserted with psycopg `executemany` so a large Stripe batch is not one round trip per row.
 
+- Added for the LLM step: `google-genai` (Google's official SDK, as decided) and `redis` (redis-py). Locked in `uv.lock`.
+- Docker: `collector/Dockerfile` (uv 0.13.9 build stage, `python:3.15-slim`, non-root user), and a `collector` compose service under the `app` profile. It starts after the API is healthy, because the API applies the migrations.
+
 ## Not decided here
 
 - Exact library versions (pinned in the uv lockfile when added).
-- How the collector runs in Docker (a compose service, likely under the `app` profile like the API).

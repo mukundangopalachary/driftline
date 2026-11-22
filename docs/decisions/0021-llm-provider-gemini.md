@@ -67,7 +67,12 @@ Also open: what the similarity search is for (for example spotting the same chan
 - **Held items never produce alerts** until accepted. The change record carries a status (accepted, pending review, rejected) and the reviewer's decision is kept with it.
 - Telling the reviewer that items are waiting: for now the collector logs a count after each run. A proper notification comes with the Stage 3 notifier if needed.
 
+## Decided at build time, 2026-11-22
+
+- **Model: `gemini-2.5-flash`**, Claude's pick after the owner asked for "a model u think would have high availability". The newer `gemini-3.8-flash` was tried first and returned `503 high demand`. Configurable with `LLM_MODEL`. Free-tier limits seen: 5 requests a minute, 20 a day. Details in `design/changelog-extraction.md`.
+- **Output storage:** raw answers in `llm_extractions`, changes in `api_changes` with status and review fields (migration V5).
+
 ## Not decided here
 
-- Which Gemini model exactly (tier decided above).
-- Where the output is stored (a likely shape: raw model output, model id, prompt version, confidence and review status, next to the change record).
+- When to move to the more accurate model (owner: "faster now, accurate later").
+- An evaluation set with expected outputs, to measure precision and recalibrate the thresholds.
