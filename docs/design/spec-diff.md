@@ -1,6 +1,6 @@
 # Spec diff
 
-> Status: built 2026-11-22 (`collector/src/driftline_collector/specdiff.py`). The rules and noise rules below are **Claude's choices**, made under the owner's "u decide the rest" for the collector. The owner can change any of them.
+> Status: built 2026-11-22 (`collector/src/driftline_collector/specdiff.py`). The rules and noise rules below are **Claude's choices** (two points confirmed by the owner, see the end), made under the owner's "u decide the rest" for the collector. The owner can change any of them.
 
 ## What it does
 
@@ -64,7 +64,7 @@ So wording-only edits produce **no change at all**. `docs_only` changes come fro
 
 The diff of two GitHub files (14 MB each) took 0.3 s, with about 170 MB of memory for both parsed files.
 
-## Open (owner)
+## Decided by the owner (2026-11-22)
 
-- **Stripe fan-out.** Most of Stripe's rows reach an endpoint only through expandable fields (objects returned only when the client asks with `expand[]`). For example, a field added to `refund` shows up on 201 endpoints. That is correct at the per-endpoint level `0022` calls for, but it is a lot of low-severity rows. Options when this matters: leave it (the free tier groups by type anyway), skip paths that go through an expandable field, or cap the depth. Not changed until the owner decides.
-- **Response enum additions** are stored as additive, `low`. Clients that switch over every value could break on a new one. Left as additive to keep noise down.
+- **Stripe fan-out: leave it.** Changes reached only through expandable fields stay one row per endpoint. For example, a field added to `refund` shows up on 201 endpoints. The free tier groups by type anyway (`0022`). Other options considered: skip paths that go through an expandable field, or cap the depth.
+- **Response enum additions: additive (`low`) for now.** Clients that switch over every value could break on a new one. Revisit if that turns out to matter.
