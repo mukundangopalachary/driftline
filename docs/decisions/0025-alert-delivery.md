@@ -2,7 +2,7 @@
 
 - Date: 2026-11-22
 - Decided by: owner (timing, email provider choice delegated as "whichever is easier", Slack), Claude (deduplication, delegated as "you choose")
-- Status: accepted. Two points still need the owner, see "Open".
+- Status: accepted
 
 ## Timing (owner)
 
@@ -44,9 +44,12 @@ Brevo is easier: it works today with no domain. Authenticating a domain later im
 
 A project can have one Slack incoming webhook URL. Slack gets the same messages as email, following the project's mode. The URL is a secret (anyone holding it can post to that channel), so the API never returns it in full after it is saved.
 
-## Open (owner)
+## Answered by the owner (2026-11-22)
 
-- **Where alert emails go.** Users only log in with GitHub and the API asks for `read:user`, so no email address is stored. Options: add GitHub's `user:email` scope and use the primary verified address; let users type an address and confirm it by email; or both.
-- **Can free users pick `high_immediate` or `immediate`,** or are those modes premium only? Read for now as: every user can choose any mode, and only the default differs.
+- **Alert emails go to the user's GitHub primary verified email.** Login asks GitHub for the `user:email` scope in addition to `read:user`. The address is refreshed at each login. A user without a verified primary email gets no email alerts (Slack still works).
+- **Free users can pick `digest` or `high_immediate`. `immediate` is premium only.** If a premium user picked `immediate` and later drops to free, the project falls back to `high_immediate`.
+
+## Still open
+
 - How a user becomes premium. Billing is not built (`plan.md` Stage 7), so for now a plan column is set by hand.
 - The digest's send time. Claude's default: 08:00 UTC, until users have a time zone setting.

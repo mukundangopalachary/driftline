@@ -129,7 +129,7 @@ Stages 0 and 1 can overlap. Stage 6 is deliberately late and optional until user
 - ~~Matcher and notifier as separate services or inside the API~~ decided: inside the API, polling Postgres (`decisions/0024`)
 - ~~Alert deduplication and grouping rules~~ decided (`decisions/0025`)
 - ~~Digest vs immediate alerts~~ decided: digest by default for free, high-severity immediate for premium, user can choose (`decisions/0025`). Email via Brevo, second channel Slack incoming webhook
-- Open: where alert emails go (no email stored today), whether free users can pick immediate modes (`decisions/0025`)
+- ~~Where alert emails go, which modes free users get~~ decided: GitHub primary verified email; free users get digest or high-immediate, all-immediate is premium (`decisions/0025`)
 
 **Exit criteria**
 - A real vendor change produces a real alert to a real inbox
