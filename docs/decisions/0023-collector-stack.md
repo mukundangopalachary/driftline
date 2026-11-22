@@ -29,7 +29,7 @@
   - Saved spec fixtures: small hand-trimmed excerpts for unit tests, plus real spec pairs (the ones measured in `research/vendor-sources.md`) for a slower test.
 - **Lint and format:** Ruff (both in one tool).
 - **Type checking:** mypy, with the Pydantic plugin.
-- **CI:** a `collector` job added to `.github/workflows/ci.yml` when the code exists (Ruff, mypy, pytest).
+- **CI:** a `collector` job added to `.github/workflows/ci.yml` when the code exists (Ruff, mypy, pytest). The workflow is paused for now, see `0017`.
 
 ## Implemented (2026-11-22)
 

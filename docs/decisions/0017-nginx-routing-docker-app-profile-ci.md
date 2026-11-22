@@ -28,3 +28,7 @@ Through Nginx the API asks GitHub to return to `http://localhost:8081/api/auth/o
 
 - Hosting, TLS, production images and registries, deploy step.
 - Whether CI should block merging (branch protection).
+
+## Paused 2026-11-22 (owner)
+
+The workflow file is removed until the owner says otherwise: GitHub Actions is disabled on the owner's account. It never ran. To bring it back, restore it from git: `git checkout 9f35838 -- .github/workflows/ci.yml` (the last commit that has it). Until then, run the checks locally (commands in `CLAUDE.md`).
