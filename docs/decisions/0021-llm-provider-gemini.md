@@ -51,9 +51,23 @@ Also open: what the similarity search is for (for example spotting the same chan
 - **Breaking changes need 0.90** to be accepted automatically, because a false breaking alert costs the most trust.
 - Reasoning: a model's self-reported confidence is poorly calibrated, so the checks carry as much weight as the number. Revisit both thresholds once the evaluation set gives real precision figures.
 
+## Claude's choices (delegated by owner, 2026-11-22): cache and review
+
+### Cache key and lifetime
+
+- Key: `llm:v1:<sha256>` where the hash covers the model id, the prompt version, the generation settings (temperature and the like) and the input text after normalising line endings and trailing whitespace. Changing the model, the prompt or the settings gives a new key, so stale answers are never reused. `v1` is bumped if the key format itself changes.
+- Value: the model's response as JSON.
+- Lifetime: **7 days.** The owner suggested a day or two. Reason for longer: unchanged sources are already skipped by ETag or content hash before the LLM is reached, so the cache mostly helps when the same entry text shows up again, for example a changelog page that keeps old entries for weeks and changes only at the top, or retries after a failed run. A week covers that, and the memory cost is small at this volume.
+- The cache only saves calls. Whether an entry was already processed is decided from Postgres (the stored change records), not from the cache.
+
+### Who reviews held items, and where
+
+- **Reviewer: the owner, as operator.** There are no other operators and no admin role. Users never see held items.
+- **Where: a command in the collector**, for example `python -m collector review`. It lists held items one by one with the source link, the quoted text, the extracted fields and the failed check or low confidence, and lets the reviewer accept, reject or correct each. No web screen: an admin page needs an admin role, which is the early admin work `plan.md` warns against. Revisit if review volume grows or someone else needs to review.
+- **Held items never produce alerts** until accepted. The change record carries a status (accepted, pending review, rejected) and the reviewer's decision is kept with it.
+- Telling the reviewer that items are waiting: for now the collector logs a count after each run. A proper notification comes with the Stage 3 notifier if needed.
+
 ## Not decided here
 
 - Which Gemini model exactly (tier decided above).
 - Where the output is stored (a likely shape: raw model output, model id, prompt version, confidence and review status, next to the change record).
-- Where items held for review show up and who reviews them.
-- Cache key (likely a hash of input text, model id and prompt version) and cache lifetime.

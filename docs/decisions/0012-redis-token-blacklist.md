@@ -41,7 +41,7 @@ Constraints that keep this safe (Claude's notes):
 - **Cache keys always get a TTL.** Redis must never run an eviction policy that can drop non-TTL keys (`allkeys-*`). The blacklist and revoke-all cutoff keys must not be evicted, or revoked tokens would become valid again. Today no `maxmemory` is set, so nothing is evicted. If a limit is ever set, use `volatile-*` or `noeviction`, or move the cache to its own Redis instance.
 - **The cache fails open.** If Redis is down, the collector calls the model again instead of failing. This is the opposite of token checks, which fail closed.
 - **The cache is not the record.** The raw model output, model id, prompt version and confidence are still stored in Postgres next to each change, so every claim stays traceable to its source.
-- Key prefix suggestion: `llm:` followed by a hash of input text, model id and prompt version.
+- Key `llm:v1:<sha256>`, 7-day TTL. Details in `0021`.
 
 ## Scaffold notes (2026-11-18)
 
