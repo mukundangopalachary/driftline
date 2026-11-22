@@ -11,7 +11,7 @@ API changelog watcher. Watches third-party APIs a team depends on, diffs their s
 ## Stack (decided)
 
 - Java: API, scan service (worker), aggregator, and the rest of the backend. Built with Gradle (`docs/decisions/0001-gradle-java-build-tool.md`). Spring Boot (`docs/decisions/0005-spring-boot.md`), latest versions, JPA (`0010`). Auth is GitHub OAuth (`0006`, plain OAuth app `0011`) with JWT, ES256, Docker secrets (`0009`, `0015`). Migrations: Flyway (`0007`)
-- Python: upstream collector only
+- Python: upstream collector only. Python 3.15, uv, sync, httpx, psycopg 3 (plain SQL), Pydantic, pytest with Testcontainers, Ruff, mypy (`docs/decisions/0023-collector-stack.md`). Writes Postgres directly (`0019`), sources in `collector/sources.yml` (`0020`), Gemini behind a thin wrapper (`0021`)
 - Vite.js with React and TypeScript: frontend (`docs/decisions/0002-react-frontend-framework.md`, `0008`)
 - PostgreSQL: main database. Redis: JWT blacklist, refresh-token cache, rate-limit counters, and the collector's LLM response cache (`0012`, `0021`)
 - RabbitMQ: scan jobs. Kafka: runtime events (stage 6, later)
