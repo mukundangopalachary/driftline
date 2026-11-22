@@ -13,7 +13,7 @@ API changelog watcher. Watches third-party APIs a team depends on, diffs their s
 - Java: API, scan service (worker), aggregator, and the rest of the backend. Built with Gradle (`docs/decisions/0001-gradle-java-build-tool.md`). Spring Boot (`docs/decisions/0005-spring-boot.md`), latest versions, JPA (`0010`). Auth is GitHub OAuth (`0006`, plain OAuth app `0011`) with JWT, ES256, Docker secrets (`0009`, `0015`). Migrations: Flyway (`0007`)
 - Python: upstream collector only
 - Vite.js with React and TypeScript: frontend (`docs/decisions/0002-react-frontend-framework.md`, `0008`)
-- PostgreSQL: main database. Redis: token state only, JWT blacklist, refresh-token cache and rate-limit counters (`0012`)
+- PostgreSQL: main database. Redis: JWT blacklist, refresh-token cache, rate-limit counters, and the collector's LLM response cache (`0012`, `0021`)
 - RabbitMQ: scan jobs. Kafka: runtime events (stage 6, later)
 - Nginx reverse proxy, Docker
 
@@ -22,7 +22,7 @@ API changelog watcher. Watches third-party APIs a team depends on, diffs their s
 - Usage detection is hybrid, built in stages: declare, then repo scan, then runtime observation
 - Runtime path uses a separate aggregator service, not the scan service
 - CVE catalog is a non-goal
-- Postgres is the system of record. No further datastore until a measured problem needs one. One exception, chosen by the owner: Redis for token state only, the JWT blacklist, refresh-token cache and rate-limit counters (`docs/decisions/0012-redis-token-blacklist.md`)
+- Postgres is the system of record. No further datastore until a measured problem needs one. One exception, chosen by the owner: Redis for the JWT blacklist, refresh-token cache, rate-limit counters and the LLM response cache (`docs/decisions/0012-redis-token-blacklist.md`). No vector store for now (`0021`)
 - Schema conventions: `docs/decisions/0013-schema-conventions.md`. Frontend stack: `docs/decisions/0014-frontend-stack.md`
 - Vendor registry: curated table seeded by migration, declared usage per project (`docs/decisions/0016-vendor-registry-and-declared-usage.md`)
 - Monorepo, one folder per service: `api/`, `scan/`, `aggregator/`, `collector/`, `web/`. Compose and `nginx/` at root (`docs/decisions/0004-monorepo.md`)

@@ -36,6 +36,11 @@ It is called only for unstructured changelog text the collector already fetched 
 
 Also open: what the similarity search is for (for example spotting the same change reported by two sources, or matching a changelog entry to a spec diff), and which embedding model makes the vectors.
 
+## Resolved later, 2026-11-22 (owner)
+
+- **No vector store for now.** Claude's assessment, given when asked: not needed yet. The first 3 vendors use no LLM at all, volume is low, and the likely similarity uses (the same change reported by two sources, a changelog entry matching a spec diff) can start with deterministic matching on vendor, version, endpoint and change type. Revisit if fuzzy cross-source matching turns out to be needed. The "no further datastore" rule stays intact.
+- **LLM responses are cached in Redis.** This widens Redis's scope, recorded in `0012`.
+
 ## Claude's choice (delegated by owner): confidence threshold
 
 - An LLM-extracted change is **accepted automatically only if** the model's confidence is **0.80 or higher** and all checks pass:
@@ -51,4 +56,4 @@ Also open: what the similarity search is for (for example spotting the same chan
 - Which Gemini model exactly (tier decided above).
 - Where the output is stored (a likely shape: raw model output, model id, prompt version, confidence and review status, next to the change record).
 - Where items held for review show up and who reviews them.
-- The vector store and its purpose, and where the response cache lives (see the conflict note).
+- Cache key (likely a hash of input text, model id and prompt version) and cache lifetime.

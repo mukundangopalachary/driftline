@@ -4,7 +4,7 @@
 
 ## Stack (decided)
 
-Java with Gradle and Spring Boot (backend), Python (upstream collector), Vite.js with React and TypeScript (frontend), RabbitMQ (job queue), Kafka (runtime event stream), PostgreSQL (main database), Redis (token state only: JWT blacklist, refresh-token cache, rate-limit counters, `decisions/0012-redis-token-blacklist.md`), Nginx (reverse proxy), Docker.
+Java with Gradle and Spring Boot (backend), Python (upstream collector), Vite.js with React and TypeScript (frontend), RabbitMQ (job queue), Kafka (runtime event stream), PostgreSQL (main database), Redis (JWT blacklist, refresh-token cache, rate-limit counters, LLM response cache, `decisions/0012-redis-token-blacklist.md`), Nginx (reverse proxy), Docker.
 
 ## Diagram
 
@@ -35,7 +35,7 @@ flowchart LR
     MATCH[/Impact matcher<br/>TBD/]
     NOTIFY[/Notifier<br/>TBD/]
     PG[(PostgreSQL)]
-    REDIS[(Redis<br/>token state)]
+    REDIS[(Redis<br/>token state, LLM cache)]
     VENDOR([Third-party API vendors<br/>specs, changelogs])
 
     User --> NGINX --> UI

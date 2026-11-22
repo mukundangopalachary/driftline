@@ -100,7 +100,7 @@ Stages 0 and 1 can overlap. Stage 6 is deliberately late and optional until user
 - ~~Registry format and where it lives~~ decided: YAML file in the repo, `decisions/0020`
 - ~~How the collector writes to the Java side~~ decided: direct Postgres writes from Python, Java reads, `decisions/0019`
 - First 3 vendors (prefer ones with public OpenAPI specs). Decided: GitHub, Stripe and OpenAI (`decisions/0018`). Research in `research/vendor-sources.md`
-- LLM provider: decided, Google Gemini API, `decisions/0021`. Faster model now, thin wrapper, response cache, confidence threshold 0.80 (0.90 for breaking) decided. Vector store choice and output storage open
+- LLM provider: decided, Google Gemini API, `decisions/0021`. Faster model now, thin wrapper, response cache, confidence threshold 0.80 (0.90 for breaking) decided. No vector store for now, LLM cache in Redis. Output storage open
 
 **Exit criteria**
 - 3 vendors monitored for 2+ weeks without manual fixes
