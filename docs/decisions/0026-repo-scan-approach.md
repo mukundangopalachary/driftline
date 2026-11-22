@@ -30,3 +30,11 @@
 
 - Where RabbitMQ runs on free hosting (hosting is open).
 - How the matcher combines declared usage with found usage. `architecture.md` already says alerts carry a confidence label (`declared`, `found in code`).
+
+## Implemented (2026-11-22, Claude's notes)
+
+- Queues: exchange `driftline.scan`; `scan.jobs`; `scan.retry.1` to `.3` wait 30 s, 2 min and 10 min (message TTL, then back to `scan.jobs`); `scan.dead` keeps jobs that failed every attempt. A message is the scan id.
+- `scans.attempts` counts every start, so a job whose worker keeps dying also stops after 4 attempts.
+- Archives: only source files the scanner reads are unpacked; at most 500 MB written per archive (against archive bombs, Claude's number); entries that are links, or would land outside the work folder, are skipped.
+- The scan service reads the collector's stored specs to report paths in the spec's spelling.
+- In development the scan service connects to Postgres with the main database user. A role of its own, like the collector's (`0019`), is open.

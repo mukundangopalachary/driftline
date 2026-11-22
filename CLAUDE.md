@@ -29,7 +29,7 @@ API changelog watcher. Watches third-party APIs a team depends on, diffs their s
 
 ## Commands
 
-- Infra: `docker compose up -d` (Postgres 5432, Redis 6379). Full stack in Docker: `docker compose --profile app up -d --build` (API, collector, and Nginx serving the web build on host 8081; `docs/decisions/0017`). `docker compose down` stops it, volumes kept
+- Infra: `docker compose up -d` (Postgres 5432, Redis 6379, RabbitMQ 5672 with its UI on 15672). Full stack in Docker: `docker compose --profile app up -d --build` (API, collector, scan service, and Nginx serving the web build on host 8081; `docs/decisions/0017`). Until the GitHub App exists the scan service reads archives from `scan/archives/OWNER/NAME/SHA.tar.gz`. `docker compose down` stops it, volumes kept
 - Dev keys: `scripts/gen-dev-keys.sh` writes ES256 keys into git-ignored `.env`. Copy `.env.example` to `.env` for other values
 - Collector DB role (dev): set `COLLECTOR_DB_PASSWORD` in `.env`, start the API once (migrations), then `scripts/create-collector-role.sh`. Safe to rerun
 - Alert email uses Resend: set `RESEND_API_KEY` in `.env` (`docs/decisions/0025`). Without a verified domain it only delivers to the Resend account's own address. Without a key, email alerts are off and Slack still works. Matcher and notifier run inside the API (`0024`)

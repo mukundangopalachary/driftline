@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: driftline-scan
+  config:
+    # Local dev: the git-ignored .env at the repo root, like the API. Ignored when absent.
+    import: optional:file:../.env[.properties]
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/driftline}
+    username: ${POSTGRES_USER:driftline}
+    password: ${POSTGRES_PASSWORD:driftline_dev}
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:driftline}
+    password: ${RABBITMQ_PASSWORD:driftline_dev}
+    listener:
+      simple:
+        # One job at a time per worker (decisions/0026).
+        prefetch: 1
+        concurrency: 1
+        max-concurrency: 1
+        default-requeue-rejected: false
+
+driftline:
+  scan:
+    # decisions/0026: 3 retries with increasing waits, then the dead-letter queue.
+    max-retries: 3
+    retry-delays: 30s, 2m, 10m
+    max-archive-bytes: 200000000
+    # What may be written to disk from one archive (source files only).
+    max-extracted-bytes: 500000000
+    max-files: 50000
+    max-time: 10m
+    archive-dir: ${SCAN_ARCHIVE_DIR:./archives}
+    work-dir: ${SCAN_WORK_DIR:${java.io.tmpdir}/driftline-scan}

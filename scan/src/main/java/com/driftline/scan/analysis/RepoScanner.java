@@ -34,7 +34,7 @@ public class RepoScanner {
 	public record Result(List<UsageHit> hits, int filesScanned, int filesSkipped, String truncated) {
 	}
 
-	static final Set<String> SKIPPED_DIRECTORIES = Set.of("node_modules", "dist", "build", "out", ".next", ".nuxt",
+	public static final Set<String> SKIPPED_DIRECTORIES = Set.of("node_modules", "dist", "build", "out", ".next", ".nuxt",
 			"coverage", "vendor", ".git", ".turbo", ".cache", "bower_components");
 	static final List<String> EXTENSIONS = List.of(".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".mts", ".cts");
 
@@ -46,7 +46,7 @@ public class RepoScanner {
 		this.limits = limits;
 	}
 
-	static boolean wanted(String name) {
+	public static boolean wanted(String name) {
 		if (name.endsWith(".d.ts") || name.endsWith(".d.mts") || name.endsWith(".d.cts") || name.contains(".min.")) {
 			return false;
 		}

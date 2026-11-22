@@ -23,8 +23,19 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-jackson'
 	// tree-sitter's official Java bindings (decisions/0027). Native libraries: scripts/build-tree-sitter.sh
 	implementation 'io.github.tree-sitter:jtreesitter:0.27.0'
+	implementation 'org.springframework.boot:spring-boot-starter-amqp'
+	implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+	implementation 'org.apache.commons:commons-compress:1.28.0'
+	runtimeOnly 'org.postgresql:postgresql'
 
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testImplementation 'org.springframework.boot:spring-boot-testcontainers'
+	testImplementation 'org.testcontainers:testcontainers-junit-jupiter'
+	testImplementation 'org.testcontainers:testcontainers-postgresql'
+	testImplementation 'org.testcontainers:testcontainers-rabbitmq'
+	// Tests build the schema from the API's own migrations (the API owns the schema, decisions/0013).
+	testImplementation 'org.flywaydb:flyway-core'
+	testImplementation 'org.flywaydb:flyway-database-postgresql'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 

@@ -1,4 +1,4 @@
-# Infra (Postgres, Redis) always. API, collector and Nginx (with the built frontend) under the "app" profile.
+# Infra (Postgres, Redis, RabbitMQ) always. API, collector, scan and Nginx (with the built frontend) under the "app" profile.
 services:
   postgres:
     image: postgres:16
@@ -28,6 +28,23 @@ services:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
       timeout: 3s
+      retries: 10
+
+  # Scan job queue (decisions/0026). Management UI on http://localhost:15672 (same user and password).
+  rabbitmq:
+    image: rabbitmq:4.2-management
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-driftline}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-driftline_dev}
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitdata:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
       retries: 10
 
   # The app services below only start with the "app" profile: docker compose --profile app up -d --build
@@ -71,6 +88,30 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
+  # Scan service (plan.md Stage 4). Until the GitHub App exists, archives come from ./scan/archives
+  # laid out as OWNER/NAME/SHA.tar.gz.
+  scan:
+    profiles: ["app"]
+    build:
+      context: .
+      dockerfile: scan/Dockerfile
+    env_file: .env
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-driftline}
+      RABBITMQ_HOST: rabbitmq
+      SCAN_ARCHIVE_DIR: /archives
+    volumes:
+      - ./scan/archives:/archives:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      # The API applies the migrations that create the scan tables.
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
   nginx:
     profiles: ["app"]
     build:
@@ -84,3 +125,4 @@ services:
 volumes:
   pgdata:
   redisdata:
+  rabbitdata:
