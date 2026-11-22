@@ -98,4 +98,4 @@ Alerts should carry a confidence label by source: declared, found in code, seen 
 - RabbitMQ consumer timeout and heartbeat for long scans
 - GitHub app webhooks to trigger rescans on push
 - Runtime collection method: SDK, log ingestion, or proxy (metadata only)
-- Scan target language for v1
+- ~~Scan target language for v1~~ decided: TypeScript / JavaScript (`decisions/0026`)

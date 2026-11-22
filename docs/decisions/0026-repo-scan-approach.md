@@ -1,0 +1,29 @@
+# 0026: Repo scan: TypeScript first, URL plus generated SDK tables, GitHub App, tarball download
+
+- Date: 2026-11-22
+- Decided by: owner (Stage 4 questions)
+- Status: accepted. Retry policy and some details still open, see the end.
+
+## Decision
+
+| Question | Choice | Options considered |
+|---|---|---|
+| First language to scan | **TypeScript / JavaScript** | Python, Java, Go |
+| Mapping code to vendor endpoints | **URL matching plus generated SDK tables** | URL strings only, hand-written tables, generated tables only |
+| Repo access | **A GitHub App**, installed per repo, read-only contents, push webhooks | Adding the `repo` scope to the login OAuth app (read and write to every private repo) |
+| Fetching repo code | **GitHub's tarball download API** for one commit | `git clone --depth 1` |
+
+## What each choice means (Claude's notes)
+
+- **URL matching:** string literals and template strings that look like vendor URLs or paths (for example `https://api.stripe.com/v1/customers` or `` `/v1/customers/${id}` ``) are matched against the paths in the vendor's spec, which the collector already stores.
+- **Generated SDK tables:** a table per vendor SDK mapping method calls to endpoints (for example `stripe.customers.create` to `POST /v1/customers`). Generated, not hand-written: Stripe's and OpenAI's SDKs are generated from their OpenAPI specs, so their method names follow the specs. **Not verified yet** for the current SDK versions, and GitHub's Octokit is organised differently. Checking each SDK is the first piece of Stage 4 work.
+- **GitHub App:** a second GitHub registration next to the login OAuth app (`0011`). The user installs it on chosen repos. It gives a short-lived installation token for reading contents and sends push webhooks for rescans (`plan.md` Stage 4). The owner registers it, like the OAuth app.
+- **Tarball download:** the worker downloads one commit's archive over HTTPS and unpacks it into a temporary directory. No git runs, so nothing in the repo (hooks, submodules, LFS filters) can trigger anything. GitHub only, which matches GitHub App access.
+- **Safety rules for untrusted repos**, whatever the fetch method: never run code from the repo (no install, no build), limit archive size, file count and scan time, skip symlinks pointing outside the directory, skip binaries and vendored folders such as `node_modules`, and delete the files after the scan.
+
+## Open (owner)
+
+- **Retry, dead-letter and idempotency policy for scan jobs.** Claude's proposal, not decided: one job at a time per worker, acknowledged only after the usage map is saved; 3 retries with increasing waits, then a dead-letter queue; a scan identified by repo plus commit, so the same commit is not scanned twice.
+- Limits for archive size, file count and scan time.
+- Where RabbitMQ runs on free hosting (hosting is open).
+- How the matcher combines declared usage with found usage. `architecture.md` already says alerts carry a confidence label (`declared`, `found in code`).

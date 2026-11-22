@@ -156,10 +156,10 @@ Stages 0 and 1 can overlap. Stage 6 is deliberately late and optional until user
 - Matcher upgraded to endpoint-level impact
 
 **Decisions needed**
-- First scan target language
-- How the SDK-to-endpoint mapping is built and maintained (the hard part)
-- Clone and cleanup strategy for untrusted repos
-- Retry, dead-letter, and idempotency policy for scan jobs
+- ~~First scan target language~~ decided: TypeScript / JavaScript (`decisions/0026`)
+- ~~How the SDK-to-endpoint mapping is built and maintained~~ decided: URL matching plus SDK tables generated from the SDKs and specs (`decisions/0026`)
+- ~~Clone and cleanup strategy for untrusted repos~~ decided: GitHub tarball download, never run repo code, delete after scan. Access through a GitHub App (`decisions/0026`)
+- Retry, dead-letter, and idempotency policy for scan jobs (open, proposal in `decisions/0026`)
 
 **Exit criteria**
 - Scan a real repo and correctly find usage for at least 2 vendors
