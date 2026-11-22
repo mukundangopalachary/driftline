@@ -227,7 +227,7 @@ Stages 0 and 1 can overlap. Stage 6 is deliberately late and optional until user
 - Assisted vendor-source discovery
 - More vendors and more scan languages
 - Issue-tracker integration (create ticket per deprecation with deadline)
-- Billing and plans
+- Billing and plans. Tier intent decided (free grouped by type, premium per endpoint), `decisions/0022`
 - Optional public API-change feed as a growth channel
 
 ---

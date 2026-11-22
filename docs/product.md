@@ -115,7 +115,7 @@ Direct competitors exist for the change-watching half (changelog and spec monito
 - Usage detection approach
 - Change-source strategy (specs first, or docs/changelog parsing first)
 - Where AI is used, and where deterministic logic must be used
-- Pricing unit (APIs watched, seats, projects)
+- Pricing unit (APIs watched, seats, projects). Tiers decided: free and premium, `decisions/0022`
 - Self-serve vs sales-assisted
 - Public data layer (a free public "API change feed") as a growth channel?
 

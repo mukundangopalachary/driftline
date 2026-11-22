@@ -206,6 +206,13 @@ The collector gets its own Postgres role with exactly these grants (`0019`). Set
 - **Quote cap:** spec-diff quotes are capped at **1000 characters**, with `quote_truncated` set when cut. The full content stays in the snapshots, so nothing is lost. Changelog quotes are not cut, because the LLM check needs the exact text (`0021`).
 - **Collector role:** **not** created by a Flyway migration. Claude's note on why that is fine: a migration would have to carry the password, which would then sit in git. Instead the role is created outside Flyway (in dev, a Postgres init script that reads the password from `.env`; in production, by whoever runs the database, hosting is open). The migration only grants table permissions to the role by name.
 
+## Answered by the owner, later (2026-11-22)
+
+- **Severity time windows:** the deadline comes from the vendor's own deprecation or sunset date (`effective_date`) when there is one. When there is none, use a default of 1 to 2 weeks. Claude's reading, owner to correct: `medium` 1 week, `low` 2 weeks.
+- **Snapshot retention: 1 month.** Context from the owner: everything runs on free tiers. Snapshot content older than a month is deleted. Whether the snapshot row (hash, size, date) stays without its content is open.
+- **Change granularity:** one record per endpoint change in `api_changes` plus `api_change_endpoints`. Free users see changes grouped by type, premium users per endpoint, both read from the same rows (`0022`).
+- **Source health:** `failing` after 1 failed check, `broken` after 3 failed checks in a row, and `broken` at once when the content downloads but no longer parses. The owner is told when a source becomes `broken`.
+
 ## Measured snapshot sizes (gzip, 2026-11-22)
 
 | Spec | Raw | Compressed |
@@ -219,7 +226,5 @@ Rough estimate for the first 3 vendors at the commit rates seen in `research/ven
 
 ## Open in this sketch
 
-- Time windows for `medium` and `low`, and how each `change_type` maps to a default severity.
-- Retention for `source_snapshots` (keep all, keep the last N per source, or drop content after the diffs are stored).
-- Thresholds for `failing` and `broken`.
-- Whether one spec commit that changes many endpoints becomes one `api_changes` row or one per endpoint (affects alert grouping in Stage 3).
+- How each `change_type` maps to a default severity.
+- Whether a snapshot row outlives its content after the 1-month retention.
