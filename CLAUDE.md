@@ -34,7 +34,7 @@ API changelog watcher. Watches third-party APIs a team depends on, diffs their s
 - Collector DB role (dev): set `COLLECTOR_DB_PASSWORD` in `.env`, start the API once (migrations), then `scripts/create-collector-role.sh`. Safe to rerun
 - GitHub login needs an OAuth app: setup in `docs/decisions/0011-plain-github-oauth-app.md`, then set `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` in `.env`
 - API: `cd api && ./gradlew test` (needs Docker, uses Testcontainers), `./gradlew bootRun` (port 8082, needs compose up)
-- Collector: `cd collector && uv sync`, `uv run pytest` (needs Docker), `uv run ruff check .`, `uv run mypy src tests`. Run against the local DB: `uv run python -m driftline_collector run-once` (`--all` forces every source), `run` for the loop. Needs the collector role (above)
+- Collector: `cd collector && uv sync`, `uv run pytest` (needs Docker), `uv run ruff check .`, `uv run mypy src tests`. Run against the local DB: `uv run python -m driftline_collector run-once` (`--all` forces every source), `run` for the loop. Needs the collector role (above). `uv run python -m driftline_collector diff OLD.json NEW.json` prints the changes between two local spec files (no database)
 - Web: `cd web && pnpm install`, `pnpm dev` (5173, proxies `/api` to 8082), `pnpm test`, `pnpm build`, `pnpm lint`. pnpm via Corepack: `corepack enable pnpm`
 
 ## Working rules

@@ -249,4 +249,5 @@ Rough estimate for the first 3 vendors at the commit rates seen in `research/ven
 ## Open
 
 - Nothing left in the table design itself. Collector behaviour (retention job schedule, review command) is built with the collector.
+- How spec diffs fill `api_changes`: `design/spec-diff.md`.
 

@@ -37,6 +37,7 @@
 - `pydantic-settings` added to read settings from the environment and the repo's `.env`, in keeping with the Pydantic choice.
 - Testcontainers' Postgres module is imported from `testcontainers.community.postgres` (the old path is deprecated in 4.15).
 - Versions resolved by uv on 2026-11-22 and locked in `collector/uv.lock` (Python 3.15.2).
+- Spec diff written in-house as planned, no extra library (`design/spec-diff.md`). Change rows are inserted with psycopg `executemany` so a large Stripe batch is not one round trip per row.
 
 ## Not decided here
 
