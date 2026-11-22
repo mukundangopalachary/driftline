@@ -98,7 +98,7 @@ Stages 0 and 1 can overlap. Stage 6 is deliberately late and optional until user
 
 **Decisions needed**
 - Registry format and where it lives (file in repo vs table)
-- How the collector writes to the Java side (direct Postgres, queue, or API). Listed as open in `architecture.md`
+- ~~How the collector writes to the Java side~~ decided: direct Postgres writes from Python, Java reads, `decisions/0019`
 - First 3 vendors (prefer ones with public OpenAPI specs). Decided: GitHub, Stripe and OpenAI (`decisions/0018`). Research in `research/vendor-sources.md`
 - LLM provider and where its output is stored
 
@@ -242,7 +242,7 @@ Stages 0 and 1 can overlap. Stage 6 is deliberately late and optional until user
 
 ## Open items carried from `architecture.md`
 
-- Collector-to-Java handoff method
+- ~~Collector-to-Java handoff method~~ decided, `decisions/0019`
 - Matcher and notifier placement
 - Scan worker safety limits and idempotency
 - RabbitMQ consumer timeout and heartbeat for long scans
