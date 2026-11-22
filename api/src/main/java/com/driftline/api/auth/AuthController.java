@@ -40,7 +40,7 @@ public class AuthController {
 		this.cookies = cookies;
 	}
 
-	public record MeResponse(UUID id, String githubLogin, String name, String avatarUrl) {
+	public record MeResponse(UUID id, String githubLogin, String name, String avatarUrl, String email, String plan) {
 	}
 
 	/** The signed-in user. 401 when not signed in. */
@@ -48,7 +48,8 @@ public class AuthController {
 	public MeResponse me(Authentication authentication) {
 		User user = users.findById(UUID.fromString(authentication.getName()))
 			.orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
-		return new MeResponse(user.getId(), user.getGithubLogin(), user.getName(), user.getAvatarUrl());
+		return new MeResponse(user.getId(), user.getGithubLogin(), user.getName(), user.getAvatarUrl(),
+				user.getEmail(), user.getPlan());
 	}
 
 	/**
