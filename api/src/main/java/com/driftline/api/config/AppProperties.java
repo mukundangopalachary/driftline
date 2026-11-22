@@ -17,7 +17,9 @@ public record AppProperties(
 		@NotNull Duration refreshTtl,
 		@Valid @NotNull Cookie cookie,
 		@Valid @NotNull RateLimit rateLimit,
-		@Valid @NotNull Limits limits) {
+		@Valid @NotNull Limits limits,
+		@Valid @NotNull Github github,
+		@Valid @NotNull Alerts alerts) {
 
 	public record Jwt(
 			@NotBlank(message = "JWT_PRIVATE_KEY_B64 is not set. Run scripts/gen-dev-keys.sh") String privateKeyB64,
@@ -33,5 +35,24 @@ public record AppProperties(
 	}
 
 	public record Limits(@Positive int maxProjectsPerUser) {
+	}
+
+	public record Github(@NotBlank String apiUrl) {
+	}
+
+	/** Matcher and notifier jobs (decisions/0024, 0025). */
+	public record Alerts(
+			boolean jobsEnabled,
+			@Positive int maxAttempts,
+			@Positive int maxItemsPerMessage,
+			@Valid @NotNull Brevo brevo) {
+	}
+
+	/** Brevo transactional email. Without an API key and sender, email alerts are off and Slack still works. */
+	public record Brevo(@NotBlank String apiUrl, String apiKey, String senderEmail, String senderName) {
+
+		public boolean configured() {
+			return apiKey != null && !apiKey.isBlank() && senderEmail != null && !senderEmail.isBlank();
+		}
 	}
 }

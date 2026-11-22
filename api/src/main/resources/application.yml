@@ -26,7 +26,8 @@ spring:
           github:
             client-id: ${GITHUB_CLIENT_ID:unset}
             client-secret: ${GITHUB_CLIENT_SECRET:unset}
-            scope: read:user
+            # user:email: the primary verified address is where alert emails go (decisions/0025).
+            scope: read:user,user:email
             redirect-uri: "{baseUrl}/api/auth/oauth2/callback/{registrationId}"
 
 server:
@@ -62,3 +63,22 @@ driftline:
   limits:
     # Per user. Decisions/0016.
     max-projects-per-user: 3
+  github:
+    api-url: https://api.github.com
+  # Stage 3 jobs inside the API (decisions/0024, 0025).
+  alerts:
+    jobs-enabled: ${ALERT_JOBS_ENABLED:true}
+    # How often accepted changes are matched and immediate alerts sent.
+    poll-interval: PT5M
+    # Daily digest and deadline reminders. 08:00 UTC until users have a time zone setting.
+    digest-cron: "0 0 8 * * *"
+    # A failed send is retried by later runs up to this many attempts.
+    max-attempts: 5
+    # Longer messages list the first items and point to the dashboard.
+    max-items-per-message: 50
+    brevo:
+      api-url: https://api.brevo.com
+      api-key: ${BREVO_API_KEY:}
+      # Must be a sender verified in Brevo (a 6-digit code is sent to it).
+      sender-email: ${ALERT_SENDER_EMAIL:}
+      sender-name: Driftline

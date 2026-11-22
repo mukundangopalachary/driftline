@@ -5,6 +5,7 @@ import com.driftline.api.auth.AuthCookies;
 import com.driftline.api.auth.CookieBearerTokenResolver;
 import com.driftline.api.auth.CsrfCookieFilter;
 import com.driftline.api.auth.CsrfEnforcementFilter;
+import com.driftline.api.auth.GithubUserService;
 import com.driftline.api.auth.OAuthLoginSuccessHandler;
 import com.driftline.api.auth.RateLimitFilter;
 import com.driftline.api.auth.RefreshTokenService;
@@ -23,6 +24,7 @@ import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.www.BasicAuthenticationFilter;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
+import org.springframework.web.client.RestClient;
 
 /**
  * Security rules. Decisions: docs/decisions/0006, 0009, 0011, 0015.
@@ -37,7 +39,7 @@ public class SecurityConfig {
 	@Bean
 	SecurityFilterChain securityFilterChain(HttpSecurity http, UserService users, AccessTokenService accessTokens,
 			RefreshTokenService refreshTokens, RevocationService revocation, AuthCookies cookies,
-			StringRedisTemplate redis, AppProperties props) throws Exception {
+			StringRedisTemplate redis, AppProperties props, RestClient.Builder restClients) throws Exception {
 		CookieCsrfTokenRepository csrfRepository = CookieCsrfTokenRepository.withHttpOnlyFalse();
 		http
 			// IF_REQUIRED, not STATELESS: the OAuth login handshake keeps its state value in a short-lived
@@ -56,6 +58,8 @@ public class SecurityConfig {
 			.oauth2Login(oauth -> oauth
 				.authorizationEndpoint(a -> a.baseUri("/api/auth/oauth2/authorization"))
 				.redirectionEndpoint(r -> r.baseUri("/api/auth/oauth2/callback/*"))
+				// Adds the primary verified email for alerts (decisions/0025).
+				.userInfoEndpoint(u -> u.userService(new GithubUserService(restClients, props.github().apiUrl())))
 				.successHandler(new OAuthLoginSuccessHandler(users, accessTokens, refreshTokens, cookies, props))
 				.failureHandler((request, response, exception) ->
 					response.sendRedirect(props.frontendUrl() + "/login?error=oauth")))

@@ -48,7 +48,8 @@ public class OAuthLoginSuccessHandler implements AuthenticationSuccessHandler {
 			githubId,
 			(String) attrs.get("login"),
 			(String) attrs.get("name"),
-			(String) attrs.get("avatar_url"));
+			(String) attrs.get("avatar_url"),
+			(String) attrs.get(GithubUserService.PRIMARY_EMAIL));
 
 		var access = accessTokens.issue(user.getId());
 		var refresh = refreshTokens.issue(user.getId());

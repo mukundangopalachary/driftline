@@ -1,0 +1,8 @@
+# Test overrides, merged over the main application.yml. Jobs are called directly by tests, never on a timer,
+# and no test ever reaches the real Brevo, whatever the developer's .env holds.
+driftline:
+  alerts:
+    jobs-enabled: false
+    brevo:
+      api-key: ""
+      sender-email: ""

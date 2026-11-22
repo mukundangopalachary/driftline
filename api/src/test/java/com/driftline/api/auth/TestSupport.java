@@ -17,7 +17,7 @@ final class TestSupport {
 
 	static User newUser(UserRepository users) {
 		long githubId = ThreadLocalRandom.current().nextLong(1, Long.MAX_VALUE);
-		return users.save(new User(githubId, "octo-" + githubId, "Octo Cat", "https://example.test/a.png"));
+		return users.save(new User(githubId, "octo-" + githubId, "Octo Cat", "https://example.test/a.png", "octo-" + githubId + "@example.test"));
 	}
 
 	static Cookie access(String token) {

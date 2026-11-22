@@ -30,6 +30,13 @@ public class User {
 	@Column(name = "avatar_url")
 	private String avatarUrl;
 
+	/** GitHub primary verified email, where alert emails go (decisions/0025). Null when GitHub gave none. */
+	private String email;
+
+	/** free or premium. Billing is not built, set by hand for now (decisions/0025). */
+	@Column(nullable = false)
+	private String plan = "free";
+
 	@Column(name = "created_at", nullable = false, updatable = false)
 	private Instant createdAt;
 
@@ -39,11 +46,12 @@ public class User {
 	protected User() {
 	}
 
-	public User(long githubId, String githubLogin, String name, String avatarUrl) {
+	public User(long githubId, String githubLogin, String name, String avatarUrl, String email) {
 		this.githubId = githubId;
 		this.githubLogin = githubLogin;
 		this.name = name;
 		this.avatarUrl = avatarUrl;
+		this.email = email;
 	}
 
 	// updated_at is maintained by the application, not triggers (decisions/0013).
@@ -59,10 +67,11 @@ public class User {
 		updatedAt = Instant.now();
 	}
 
-	public void updateProfile(String githubLogin, String name, String avatarUrl) {
+	public void updateProfile(String githubLogin, String name, String avatarUrl, String email) {
 		this.githubLogin = githubLogin;
 		this.name = name;
 		this.avatarUrl = avatarUrl;
+		this.email = email;
 	}
 
 	public UUID getId() {
@@ -83,5 +92,17 @@ public class User {
 
 	public String getAvatarUrl() {
 		return avatarUrl;
+	}
+
+	public String getEmail() {
+		return email;
+	}
+
+	public String getPlan() {
+		return plan;
+	}
+
+	public boolean isPremium() {
+		return "premium".equals(plan);
 	}
 }

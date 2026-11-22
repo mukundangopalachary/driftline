@@ -42,7 +42,7 @@ class ProjectApiTests {
 
 	private Login login() {
 		long githubId = ThreadLocalRandom.current().nextLong(1, Long.MAX_VALUE);
-		User user = users.save(new User(githubId, "octo-" + githubId, "Octo", null));
+		User user = users.save(new User(githubId, "octo-" + githubId, "Octo", null, null));
 		return new Login(user, new Cookie("access_token", accessTokens.issue(user.getId()).value()));
 	}
 
