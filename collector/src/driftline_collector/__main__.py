@@ -2,8 +2,10 @@
 
 import argparse
 import collections
+import datetime
 import json
 import logging
+import os
 import signal
 import sys
 import threading
@@ -51,7 +53,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "diff":
         return _diff(args.old, args.new)
 
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    configure_logging(os.environ.get("LOG_FORMAT", "text"))
     logging.getLogger("httpx").setLevel(logging.WARNING)
     settings = Settings()
 
@@ -77,6 +79,31 @@ def main(argv: list[str] | None = None) -> int:
                     signal.signal(sig, lambda *_: stop.set())
                 run_forever(conn, client, registry, settings, stop, extractor)
     return 0
+
+
+class JsonFormatter(logging.Formatter):
+    """One JSON object per line (Stage 5 structured logs), with the same fields as the API's: time, level, logger."""
+
+    def format(self, record: logging.LogRecord) -> str:
+        entry = {
+            "@timestamp": datetime.datetime.fromtimestamp(record.created, datetime.UTC).isoformat(),
+            "log.level": record.levelname,
+            "log.logger": record.name,
+            "message": record.getMessage(),
+            "service.name": "driftline-collector",
+        }
+        if record.exc_info:
+            entry["error.stack_trace"] = self.formatException(record.exc_info)
+        return json.dumps(entry, ensure_ascii=False)
+
+
+def configure_logging(fmt: str) -> None:
+    handler = logging.StreamHandler()
+    if fmt == "json":
+        handler.setFormatter(JsonFormatter())
+    else:
+        handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s"))
+    logging.basicConfig(level=logging.INFO, handlers=[handler], force=True)
 
 
 def build_extractor(settings: Settings) -> Extractor | None:

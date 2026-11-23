@@ -67,6 +67,8 @@ public class SecurityConfig {
 				// unauthenticated and every error status (400, 403, 404, 409) reached the browser as 401.
 				.dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
 				.requestMatchers("/actuator/health/**").permitAll()
+				// Metrics for a scraper inside the Docker network. Nginx does not route /actuator to the outside.
+				.requestMatchers("/actuator/prometheus").permitAll()
 				.requestMatchers(GITHUB_WEBHOOK).permitAll()
 				.requestMatchers("/api/auth/oauth2/**").permitAll()
 				// Refresh and logout check their own cookies. The access token may already be expired.

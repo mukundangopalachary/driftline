@@ -19,7 +19,8 @@ public record AppProperties(
 		@Valid @NotNull RateLimit rateLimit,
 		@Valid @NotNull Limits limits,
 		@Valid @NotNull Github github,
-		@Valid @NotNull Alerts alerts) {
+		@Valid @NotNull Alerts alerts,
+		@Valid @NotNull Ops ops) {
 
 	public record Jwt(
 			@NotBlank(message = "JWT_PRIVATE_KEY_B64 is not set. Run scripts/gen-dev-keys.sh") String privateKeyB64,
@@ -51,6 +52,10 @@ public record AppProperties(
 		private static boolean notBlank(String s) {
 			return s != null && !s.isBlank();
 		}
+	}
+
+	/** Alerts about Driftline itself. A blank email means log only. */
+	public record Ops(String email) {
 	}
 
 	/** Matcher and notifier jobs (decisions/0024, 0025). */

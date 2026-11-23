@@ -30,7 +30,8 @@ class SenderTests {
 				new AppProperties.Github("https://api.github.com", "https://github.com",
 						new AppProperties.App(null, null, null, null)),
 				new AppProperties.Alerts(false, 5, 50,
-						new AppProperties.Resend("https://api.resend.test", apiKey, sender, "Driftline")));
+						new AppProperties.Resend("https://api.resend.test", apiKey, sender, "Driftline")),
+				new AppProperties.Ops(null));
 	}
 
 	@Test

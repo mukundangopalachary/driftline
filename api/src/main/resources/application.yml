@@ -45,7 +45,8 @@ management:
   endpoints:
     web:
       exposure:
-        include: health
+        # prometheus: system metrics (Stage 5). Not routed by Nginx, so only reachable inside the Docker network.
+        include: health,prometheus
   endpoint:
     health:
       probes:
@@ -78,6 +79,10 @@ driftline:
       webhook-secret: ${GITHUB_APP_WEBHOOK_SECRET:}
       private-key-b64: ${GITHUB_APP_PRIVATE_KEY_B64:}
   # Stage 3 jobs inside the API (decisions/0024, 0025).
+  # Alerts about Driftline itself (Stage 5): a broken vendor source, dead-lettered scans, stuck deliveries.
+  ops:
+    # Where they go. Blank: logged only. Resend without a verified domain only delivers to its own account.
+    email: ${OPS_ALERT_EMAIL:}
   alerts:
     jobs-enabled: ${ALERT_JOBS_ENABLED:true}
     # How often accepted changes are matched and immediate alerts sent.

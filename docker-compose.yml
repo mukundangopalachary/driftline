@@ -77,6 +77,9 @@ services:
       RESEND_API_KEY: ${RESEND_API_KEY:-}
       ALERT_SENDER_EMAIL: ${ALERT_SENDER_EMAIL:-onboarding@resend.dev}
       ALERT_JOBS_ENABLED: ${ALERT_JOBS_ENABLED:-true}
+      OPS_ALERT_EMAIL: ${OPS_ALERT_EMAIL:-}
+      # Structured logs (Stage 5): one JSON object per line, Elastic Common Schema field names.
+      LOGGING_STRUCTURED_FORMAT_CONSOLE: ecs
     depends_on:
       postgres:
         condition: service_healthy
@@ -104,6 +107,7 @@ services:
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       LLM_MODEL: ${LLM_MODEL:-gemini-2.5-flash}
       LLM_MIN_INTERVAL_SECONDS: ${LLM_MIN_INTERVAL_SECONDS:-13}
+      LOG_FORMAT: json
     depends_on:
       postgres:
         condition: service_healthy
@@ -132,6 +136,7 @@ services:
       # Only what downloading a tarball needs: the app id and key, not the webhook secret or OAuth secrets.
       GITHUB_APP_ID: ${GITHUB_APP_ID:-}
       GITHUB_APP_PRIVATE_KEY_B64: ${GITHUB_APP_PRIVATE_KEY_B64:-}
+      LOGGING_STRUCTURED_FORMAT_CONSOLE: ecs
     volumes:
       - ./scan/archives:/archives:ro
     depends_on:

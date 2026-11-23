@@ -108,6 +108,15 @@ class GithubTests {
 		return info == null ? 0 : info.getMessageCount();
 	}
 
+	/** RabbitMQ counts a published message a moment later, so wait for the count rather than read it once. */
+	private void assertJobsWaiting(long expected) throws InterruptedException {
+		long deadline = System.currentTimeMillis() + 5_000;
+		while (jobsWaiting() != expected && System.currentTimeMillis() < deadline) {
+			Thread.sleep(50);
+		}
+		assertThat(jobsWaiting()).isEqualTo(expected);
+	}
+
 	@Test
 	void theAppKeyInGithubsFormatIsReadAndSignsAJwtGithubAccepts() {
 		var key = GithubAppKeys.parse(FakeGithub.privateKeyB64());
@@ -175,20 +184,20 @@ class GithubTests {
 			.andExpect(jsonPath("$.lastScan.commitSha").value(sha(1)))
 			.andExpect(jsonPath("$.lastScan.status").value("queued"))
 			.andReturn().getResponse().getContentAsString();
-		assertThat(jobsWaiting()).isEqualTo(before + 1);
+		assertJobsWaiting(before + 1);
 
 		String repoId = JsonPath.read(body, "$.id");
 		// Still queued: "Scan now" does not queue it twice.
 		mvc.perform(as(o, post("/api/projects/" + o.projectId() + "/repositories/" + repoId + "/scans")))
 			.andExpect(jsonPath("$.created").value(false));
-		assertThat(jobsWaiting()).isEqualTo(before + 1);
+		assertJobsWaiting(before + 1);
 		// Finished: "Scan now" scans the same commit again (decisions/0026, option B), keeping the scan's id.
 		String scanId = JsonPath.read(body, "$.lastScan.id");
 		jdbc.update("update scans set status = 'succeeded', attempts = 1, finished_at = now() where id = ?::uuid", scanId);
 		mvc.perform(as(o, post("/api/projects/" + o.projectId() + "/repositories/" + repoId + "/scans")))
 			.andExpect(jsonPath("$.created").value(true))
 			.andExpect(jsonPath("$.scanId").value(scanId));
-		assertThat(jobsWaiting()).isEqualTo(before + 2);
+		assertJobsWaiting(before + 2);
 		assertThat(jdbc.queryForObject("select status || ':' || attempts from scans where id = ?::uuid", String.class, scanId))
 			.isEqualTo("queued:0");
 
