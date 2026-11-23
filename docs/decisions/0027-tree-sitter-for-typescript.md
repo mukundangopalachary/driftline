@@ -24,3 +24,9 @@ The Java scan service reads TypeScript and JavaScript with **tree-sitter** throu
 
 - Syntax only: an alias such as `const customers = stripe.customers` needs the scanner's own tracking of variables within a file. Calls through wrapper functions in other files are missed (the false-negative risk in `plan.md` Stage 4).
 - The same parser can read the SDKs' JavaScript to generate the method tables (`research/sdk-endpoint-tables.md`).
+
+## Update 2026-11-23: across files
+
+Checked on a real repo (mfts/papermark), most calls were in files that **import** a client created elsewhere, so the per-file scan found almost nothing. The scanner now reads a repository in two passes: first which files export a client (`export const openai = new OpenAI()`) or a function returning one (`stripeInstance()`), then imports of those names (relative paths, and tsconfig.json `paths` aliases such as `@/*`) count as clients. Result on papermark: all 35 real Stripe and OpenAI calls found with file and line, no false positives (compared line by line with a text search, which itself missed 2 and wrongly counted 1).
+
+Still not followed: functions that call the vendor themselves (wrappers), clients passed as arguments, and **Vercel's AI SDK** (`@ai-sdk/openai`), which papermark uses for chat and which calls OpenAI through its own API. Open.

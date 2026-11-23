@@ -13,6 +13,7 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -74,6 +75,24 @@ public class RepoScanner {
 		// Sorted, so the same commit always gives the same hits in the same order (plan.md exit criterion).
 		files.sort(Comparator.comparing(p -> root.relativize(p).toString()));
 
+		// Pass 1: which files export a client or a function returning one, so imports of them count in pass 2.
+		Map<String, Map<String, FileAnalyzer.Export>> exports = RepoModules.newIndex();
+		int indexed = 0;
+		for (Path file : files) {
+			if (indexed++ >= limits.maxFiles() || Instant.now().isAfter(deadline)) {
+				break;
+			}
+			String source = read(file);
+			if (source == null) {
+				continue;
+			}
+			Map<String, FileAnalyzer.Export> fileExports = analyzer.exports(relative(root, file), source);
+			if (!fileExports.isEmpty()) {
+				exports.put(relative(root, file), fileExports);
+			}
+		}
+		RepoModules modules = RepoModules.of(root, exports);
+
 		List<UsageHit> hits = new ArrayList<>();
 		int scanned = 0;
 		int skipped = 0;
@@ -93,9 +112,13 @@ public class RepoScanner {
 				continue;
 			}
 			scanned++;
-			hits.addAll(analyzer.analyze(root.relativize(file).toString().replace('\\', '/'), source));
+			hits.addAll(analyzer.analyze(relative(root, file), source, modules.isEmpty() ? null : modules));
 		}
 		return new Result(hits, scanned, skipped, truncated);
+	}
+
+	private static String relative(Path root, Path file) {
+		return root.relativize(file).toString().replace('\\', '/');
 	}
 
 	/** The file as text, or null when it is too big, binary, or minified. */

@@ -32,7 +32,11 @@ import java.util.Set;
  * pattern, but only in files that use that vendor (a client or a vendor URL), so unrelated strings do not count
  * (decisions/0029).</li>
  *
- * Calls made through wrapper functions in other files are not followed (the false-negative risk in plan.md).
+ * Across files (RepoScanner, two passes): a file that exports a client ({@code export const openai = new OpenAI()})
+ * or a function that returns one ({@code export const stripeInstance = () => stripeNew}) is recorded first; files
+ * that import those names from the repo (relative paths or tsconfig aliases such as {@code @/lib/openai}) then
+ * treat them as clients. Functions returning a client also work within one file. Deeper wrappers (functions that
+ * call the vendor themselves) are still not followed (the false-negative risk in plan.md).
  */
 public class FileAnalyzer {
 
@@ -59,6 +63,16 @@ public class FileAnalyzer {
 		});
 	}
 
+	/** What a file exports that matters to the scan: a client, or a function that returns one. */
+	public record Export(String vendor, boolean factory) {
+	}
+
+	/** Finds what an import from inside the repository refers to. Null for npm packages and unknown files. */
+	public interface ModuleResolver {
+
+		Map<String, Export> exportsOf(String fromFile, String specifier);
+	}
+
 	/** A client or alias: which vendor, and the call segments it already stands for. */
 	private record Binding(String vendor, List<String> prefix) {
 	}
@@ -71,10 +85,14 @@ public class FileAnalyzer {
 		final Map<String, String> constructors = new HashMap<>();
 		/** binding key ("stripe", "this.stripe") -> binding */
 		final Map<String, Binding> bindings = new HashMap<>();
+		/** function name -> vendor of the client it returns ({@code stripeInstance()}) */
+		final Map<String, String> factories = new HashMap<>();
 		final Map<String, UsageHit> hits = new LinkedHashMap<>();
+		final ModuleResolver resolver;
 
-		Scope(String file) {
+		Scope(String file, ModuleResolver resolver) {
 			this.file = file;
+			this.resolver = resolver;
 		}
 
 		void hit(String vendor, Endpoint endpoint, Node at, String kind, String symbol) {
@@ -86,20 +104,172 @@ public class FileAnalyzer {
 	}
 
 	public List<UsageHit> analyze(String file, String source) {
+		return analyze(file, source, null);
+	}
+
+	public List<UsageHit> analyze(String file, String source, ModuleResolver resolver) {
 		try (Parser parser = new Parser(languages.forFile(file))) {
 			Optional<Tree> parsed = parser.parse(source);
 			if (parsed.isEmpty()) {
 				return List.of();
 			}
 			try (Tree tree = parsed.get()) {
-				Scope scope = new Scope(file);
+				Scope scope = new Scope(file, resolver);
 				List<Node> nodes = preorder(tree.getRootNode());
-				nodes.forEach(n -> collectConstructors(n, scope));
-				nodes.forEach(n -> collectBindings(n, scope));
+				bindAll(nodes, scope);
 				nodes.forEach(n -> collectUsage(n, scope));
 				collectModels(nodes, scope);
 				return new ArrayList<>(scope.hits.values());
 			}
+		}
+	}
+
+	/** Pass 1 of a repository scan: the clients and client-returning functions this file exports. */
+	public Map<String, Export> exports(String file, String source) {
+		try (Parser parser = new Parser(languages.forFile(file))) {
+			Optional<Tree> parsed = parser.parse(source);
+			if (parsed.isEmpty()) {
+				return Map.of();
+			}
+			try (Tree tree = parsed.get()) {
+				Scope scope = new Scope(file, null);
+				List<Node> nodes = preorder(tree.getRootNode());
+				bindAll(nodes, scope);
+				Map<String, Export> out = new HashMap<>();
+				for (Node node : tree.getRootNode().getNamedChildren()) {
+					if (!node.getType().equals("export_statement")) {
+						continue;
+					}
+					Node value = field(node, "value").orElse(null);
+					if (value != null && node.getText().startsWith("export default")) {
+						exportName("default", value.getText(), value, scope, out);
+					}
+					for (Node child : node.getNamedChildren()) {
+						switch (child.getType()) {
+							case "lexical_declaration", "variable_declaration" -> {
+								for (Node declarator : child.getNamedChildren()) {
+									Node name = field(declarator, "name").orElse(null);
+									if (name != null && name.getType().equals("identifier")) {
+										exportName(name.getText(), name.getText(), null, scope, out);
+									}
+								}
+							}
+							case "function_declaration" -> field(child, "name")
+								.ifPresent(name -> exportName(name.getText(), name.getText(), null, scope, out));
+							case "export_clause" -> {
+								for (Node spec : child.getNamedChildren()) {
+									String local = field(spec, "name").map(Node::getText).orElse(null);
+									String alias = field(spec, "alias").map(Node::getText).orElse(local);
+									if (local != null) {
+										exportName(alias, local, null, scope, out);
+									}
+								}
+							}
+							default -> {
+							}
+						}
+					}
+				}
+				return out;
+			}
+		}
+	}
+
+	private static void exportName(String exported, String local, Node value, Scope scope, Map<String, Export> out) {
+		Binding binding = scope.bindings.get(local);
+		if (binding != null && binding.prefix().isEmpty()) {
+			out.put(exported, new Export(binding.vendor(), false));
+		}
+		else if (scope.factories.containsKey(local)) {
+			out.put(exported, new Export(scope.factories.get(local), true));
+		}
+	}
+
+	/** Constructors, then clients, then functions returning clients, then clients those functions create. */
+	private void bindAll(List<Node> nodes, Scope scope) {
+		nodes.forEach(n -> collectConstructors(n, scope));
+		nodes.forEach(n -> collectBindings(n, scope));
+		nodes.forEach(n -> collectFactories(n, scope));
+		if (!scope.factories.isEmpty()) {
+			nodes.forEach(n -> collectBindings(n, scope));
+		}
+	}
+
+	/** {@code const f = () => client}, {@code function f() { return cond ? a : b; }} where a and b are clients. */
+	private void collectFactories(Node node, Scope scope) {
+		Node function = null;
+		String name = null;
+		if (node.getType().equals("function_declaration")) {
+			function = node;
+			name = field(node, "name").map(Node::getText).orElse(null);
+		}
+		else if (node.getType().equals("variable_declarator")) {
+			Node value = field(node, "value").orElse(null);
+			if (value != null && (value.getType().equals("arrow_function") || value.getType().equals("function_expression")
+					|| value.getType().equals("function"))) {
+				function = value;
+				name = field(node, "name").filter(n -> n.getType().equals("identifier")).map(Node::getText).orElse(null);
+			}
+		}
+		if (function == null || name == null) {
+			return;
+		}
+		String vendor = returnedClient(function, scope);
+		if (vendor != null) {
+			scope.factories.put(name, vendor);
+		}
+	}
+
+	private String returnedClient(Node function, Scope scope) {
+		Node body = field(function, "body").orElse(null);
+		if (body == null) {
+			return null;
+		}
+		List<Node> returned = new ArrayList<>();
+		if (!body.getType().equals("statement_block")) {
+			returned.add(body);
+		}
+		else {
+			Deque<Node> stack = new ArrayDeque<>(body.getNamedChildren());
+			while (!stack.isEmpty()) {
+				Node n = stack.pop();
+				if (n.getType().equals("return_statement")) {
+					n.getNamedChildren().stream().findFirst().ifPresent(returned::add);
+				}
+				else if (!n.getType().contains("function") && !n.getType().equals("class_declaration")) {
+					stack.addAll(n.getNamedChildren());
+				}
+			}
+		}
+		for (Node expression : returned) {
+			String vendor = clientOf(expression, scope);
+			if (vendor != null) {
+				return vendor;
+			}
+		}
+		return null;
+	}
+
+	/** The vendor of a client expression: a bound client, a newly created one, or either side of a ternary. */
+	private String clientOf(Node expression, Scope scope) {
+		switch (expression.getType()) {
+			case "identifier": {
+				Binding b = scope.bindings.get(expression.getText());
+				return b != null && b.prefix().isEmpty() ? b.vendor() : null;
+			}
+			case "ternary_expression": {
+				for (String part : List.of("consequence", "alternative")) {
+					String vendor = field(expression, part).map(n -> clientOf(n, scope)).orElse(null);
+					if (vendor != null) {
+						return vendor;
+					}
+				}
+				return null;
+			}
+			case "parenthesized_expression":
+				return expression.getNamedChildren().isEmpty() ? null : clientOf(expression.getNamedChild(0).orElseThrow(), scope);
+			default:
+				return createdClient(expression, scope);
 		}
 	}
 
@@ -155,9 +325,12 @@ public class FileAnalyzer {
 	}
 
 	private void importStatement(Node node, Scope scope) {
-		VendorProfile profile = field(node, "source").map(FileAnalyzer::stringValue).map(this::vendorForModule)
-			.orElse(null);
+		String source = field(node, "source").map(FileAnalyzer::stringValue).orElse(null);
+		VendorProfile profile = source == null ? null : vendorForModule(source);
 		if (profile == null) {
+			if (source != null && scope.resolver != null) {
+				importFromRepo(node, scope.resolver.exportsOf(scope.file, source), scope);
+			}
 			return;
 		}
 		for (Node child : node.getNamedChildren()) {
@@ -190,6 +363,44 @@ public class FileAnalyzer {
 					}
 				}
 			}
+		}
+	}
+
+	/** {@code import { openai } from "@/lib/openai"}: names another file of the repo exports as clients or factories. */
+	private static void importFromRepo(Node node, Map<String, Export> exports, Scope scope) {
+		if (exports == null || exports.isEmpty()) {
+			return;
+		}
+		for (Node child : node.getNamedChildren()) {
+			if (!child.getType().equals("import_clause")) {
+				continue;
+			}
+			for (Node part : child.getNamedChildren()) {
+				if (part.getType().equals("identifier")) {
+					bindImport(exports.get("default"), part.getText(), scope);
+				}
+				else if (part.getType().equals("named_imports")) {
+					for (Node spec : part.getNamedChildren()) {
+						String name = field(spec, "name").map(Node::getText).orElse(null);
+						String local = field(spec, "alias").map(Node::getText).orElse(name);
+						if (name != null) {
+							bindImport(exports.get(name), local, scope);
+						}
+					}
+				}
+			}
+		}
+	}
+
+	private static void bindImport(Export export, String local, Scope scope) {
+		if (export == null) {
+			return;
+		}
+		if (export.factory()) {
+			scope.factories.put(local, export.vendor());
+		}
+		else {
+			scope.bindings.put(local, new Binding(export.vendor(), List.of()));
 		}
 	}
 
@@ -265,7 +476,11 @@ public class FileAnalyzer {
 				if (required != null) {
 					return required.vendor();
 				}
-				return function.getType().equals("identifier") ? scope.constructors.get(function.getText()) : null;
+				if (!function.getType().equals("identifier")) {
+					return null;
+				}
+				String vendor = scope.constructors.get(function.getText());
+				return vendor != null ? vendor : scope.factories.get(function.getText()); // stripeInstance(...)
 			}
 			default:
 				return null;
