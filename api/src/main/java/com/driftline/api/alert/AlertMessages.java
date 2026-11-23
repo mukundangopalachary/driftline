@@ -75,6 +75,10 @@ class AlertMessages {
 			}
 		}
 		counts.forEach((type, n) -> text.append("  ").append(label(type)).append(": ").append(n).append("\n"));
+		long inCode = rows.stream().filter(AlertNotifier.Row::inCode).count();
+		if (inCode > 0) {
+			text.append("  Found in your code: ").append(inCode).append(inCode == 1 ? " change" : " changes").append("\n");
+		}
 		rows.stream().map(AlertNotifier.Row::effectiveDate).filter(d -> d != null).min(Comparator.naturalOrder())
 			.ifPresent(d -> text.append("  Earliest deadline: ").append(when(d, today)).append("\n"));
 	}
@@ -83,6 +87,7 @@ class AlertMessages {
 	private void appendEach(StringBuilder text, List<AlertNotifier.Row> rows, LocalDate today) {
 		List<AlertNotifier.Row> sorted = rows.stream()
 			.sorted(Comparator.comparing((AlertNotifier.Row r) -> SEVERITY_ORDER.indexOf(r.severity()))
+				.thenComparing(r -> !r.inCode())
 				.thenComparing(r -> TYPE_ORDER.indexOf(r.changeType())))
 			.toList();
 		for (AlertNotifier.Row row : sorted.subList(0, Math.min(maxItems, sorted.size()))) {
@@ -95,11 +100,23 @@ class AlertMessages {
 			if (row.endpoints() != null && !row.summary().contains(row.endpoints())) {
 				text.append("    Endpoints: ").append(row.endpoints()).append("\n");
 			}
+			if (row.locations() != null) {
+				text.append("    Used in your code: ").append(shorten(row.locations(), 5)).append("\n");
+			}
 			text.append("    Source: ").append(row.sourceUrl()).append("\n");
 		}
 		if (sorted.size() > maxItems) {
 			text.append("  ...and ").append(sorted.size() - maxItems).append(" more, see the dashboard.\n");
 		}
+	}
+
+	/** The first {@code max} of a comma-separated list, and how many more. */
+	static String shorten(String list, int max) {
+		String[] parts = list.split(", ");
+		if (parts.length <= max) {
+			return list;
+		}
+		return String.join(", ", java.util.Arrays.copyOf(parts, max)) + " and " + (parts.length - max) + " more";
 	}
 
 	private static String when(LocalDate date, LocalDate today) {

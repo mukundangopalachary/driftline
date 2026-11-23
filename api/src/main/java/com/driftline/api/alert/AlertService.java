@@ -34,13 +34,14 @@ public class AlertService {
 	static final int MAX_SNOOZE_DAYS = 90;
 	private static final List<String> SEVERITY_ORDER = List.of("high", "medium", "low");
 
+	/** {@code locations}: where the project's code uses what changed, for alerts found in code (decisions/0030). */
 	public record Item(UUID alertId, String severity, String summary, String endpoints, String sourceUrl,
-			String sourceQuote, boolean quoteTruncated) {
+			String sourceQuote, boolean quoteTruncated, boolean inCode, List<String> locations) {
 	}
 
 	public record Group(String key, UUID vendorId, String vendorName, String changeType, String severity, int count,
 			LocalDate effectiveDate, LocalDate detectedOn, boolean acknowledged, Instant snoozedUntil, boolean muted,
-			List<UUID> alertIds, List<Item> items, int hiddenItems) {
+			List<UUID> alertIds, List<Item> items, int hiddenItems, int inCode) {
 	}
 
 	public record AlertList(String plan, boolean perEndpoint, List<Group> groups) {
@@ -66,7 +67,8 @@ public class AlertService {
 
 	private record Row(UUID alertId, UUID vendorId, String vendorName, String changeType, String severity,
 			LocalDate effectiveDate, LocalDate detectedOn, String summary, String endpoints, String sourceUrl,
-			String sourceQuote, boolean quoteTruncated, Instant acknowledgedAt, Instant snoozedUntil, boolean muted) {
+			String sourceQuote, boolean quoteTruncated, Instant acknowledgedAt, Instant snoozedUntil, boolean muted,
+			boolean inCode, String locations) {
 	}
 
 	@Transactional(readOnly = true)
@@ -80,7 +82,10 @@ public class AlertService {
 				                          || coalesce(' (' || e.field || ')', ''), ', ' order by e.path)
 				        from api_change_endpoints e where e.api_change_id = c.id),
 				       c.source_url, c.source_quote, c.quote_truncated, a.acknowledged_at, a.snoozed_until,
-				       exists (select 1 from vendor_mutes m where m.project_id = a.project_id and m.vendor_id = c.vendor_id)
+				       exists (select 1 from vendor_mutes m where m.project_id = a.project_id and m.vendor_id = c.vendor_id),
+				       a.confidence_label = 'code',
+				       (select string_agg(r.owner || '/' || r.name || ' ' || l.file || ':' || l.line, '|' order by r.name, l.file, l.line)
+				        from alert_locations l join repositories r on r.id = l.repository_id where l.alert_id = a.id)
 				from alerts a
 				join api_changes c on c.id = a.api_change_id
 				join vendors v on v.id = c.vendor_id
@@ -89,7 +94,8 @@ public class AlertService {
 				limit ?""", (rs, i) -> new Row(rs.getObject(1, UUID.class), rs.getObject(2, UUID.class),
 				rs.getString(3), rs.getString(4), rs.getString(5), rs.getObject(6, LocalDate.class),
 				rs.getObject(7, LocalDate.class), rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11),
-				rs.getBoolean(12), toInstant(rs.getTimestamp(13)), toInstant(rs.getTimestamp(14)), rs.getBoolean(15)),
+				rs.getBoolean(12), toInstant(rs.getTimestamp(13)), toInstant(rs.getTimestamp(14)), rs.getBoolean(15),
+				rs.getBoolean(16), rs.getString(17)),
 				projectId, includeAcknowledged, MAX_ALERTS_READ);
 
 		Map<String, List<Row>> grouped = new LinkedHashMap<>();
@@ -105,7 +111,8 @@ public class AlertService {
 				.min((a, b) -> SEVERITY_ORDER.indexOf(a) - SEVERITY_ORDER.indexOf(b)).orElse("low");
 			List<Item> items = premium
 				? members.stream().limit(MAX_ITEMS_PER_GROUP).map(r -> new Item(r.alertId(), r.severity(), r.summary(),
-						r.endpoints(), r.sourceUrl(), r.sourceQuote(), r.quoteTruncated())).toList()
+						r.endpoints(), r.sourceUrl(), r.sourceQuote(), r.quoteTruncated(), r.inCode(),
+						r.locations() == null ? List.of() : List.of(r.locations().split("\\|")))).toList()
 				: List.of();
 			Instant snoozed = members.stream().map(Row::snoozedUntil).filter(s -> s != null && s.isAfter(Instant.now()))
 				.max(Instant::compareTo).orElse(null);
@@ -113,7 +120,8 @@ public class AlertService {
 					members.size(), first.effectiveDate(), first.detectedOn(),
 					members.stream().allMatch(r -> r.acknowledgedAt() != null), snoozed, first.muted(),
 					members.stream().map(Row::alertId).toList(), items,
-					premium ? Math.max(0, members.size() - MAX_ITEMS_PER_GROUP) : 0));
+					premium ? Math.max(0, members.size() - MAX_ITEMS_PER_GROUP) : 0,
+					(int) members.stream().filter(Row::inCode).count()));
 		}
 		return new AlertList(user(userId).getPlan(), premium, groups);
 	}

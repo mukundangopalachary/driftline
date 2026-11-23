@@ -57,6 +57,11 @@ function GroupRow({ group, projectId }: { group: AlertGroup; projectId: string }
         {group.effectiveDate && (
           <span className="text-sm text-slate-700">deadline {when(group.effectiveDate)}</span>
         )}
+        {group.inCode > 0 && (
+          <span className="rounded bg-sky-100 px-2 py-0.5 text-xs font-medium text-sky-800">
+            {group.inCode === group.count ? 'in your code' : `${group.inCode} in your code`}
+          </span>
+        )}
         {group.muted && <span className="text-xs text-slate-500">(vendor muted)</span>}
         {group.snoozedUntil && (
           <span className="text-xs text-slate-500">
@@ -101,6 +106,12 @@ function GroupRow({ group, projectId }: { group: AlertGroup; projectId: string }
               <div>{item.summary}</div>
               {item.endpoints && !item.summary.includes(item.endpoints) && (
                 <div className="text-slate-600">{item.endpoints}</div>
+              )}
+              {item.locations.length > 0 && (
+                <div className="text-sky-800">
+                  Used in your code:{' '}
+                  <span className="font-mono text-xs">{item.locations.join(', ')}</span>
+                </div>
               )}
               <a
                 href={item.sourceUrl}
@@ -166,7 +177,7 @@ export default function AlertsPanel({ projectId }: { projectId: string }) {
 
       {alerts.data && groups.length === 0 && (
         <p className="mt-2 text-slate-600">
-          No alerts. Changes found from now on for the APIs declared above show up here.
+          No alerts. Changes found from now on show up here: for the APIs declared above, and for what your connected repositories call.
         </p>
       )}
       {groups.length > 0 && (

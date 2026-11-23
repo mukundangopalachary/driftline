@@ -46,6 +46,27 @@ public class ScanQueue {
 
 	/** A commit already scanned or queued is not queued again. */
 	public Queued enqueue(UUID repositoryId, String commitSha) {
+		return enqueue(repositoryId, commitSha, false);
+	}
+
+	/**
+	 * {@code rescan}: "Scan now" (decisions/0026, option B). A finished scan of the same commit is reset and queued
+	 * again, so improvements to Driftline reach code that has not changed. A scan still queued or running is left
+	 * alone.
+	 */
+	public Queued enqueue(UUID repositoryId, String commitSha, boolean rescan) {
+		if (rescan) {
+			List<UUID> reset = jdbc.queryForList("""
+					update scans set status = 'queued', attempts = 0, error = null, files_scanned = null,
+					    files_skipped = null, truncated = null, started_at = null, finished_at = null,
+					    queued_at = now(), updated_at = now()
+					where repository_id = ? and commit_sha = ? and status in ('succeeded', 'failed')
+					returning id""", UUID.class, repositoryId, commitSha);
+			if (!reset.isEmpty()) {
+				rabbit.convertAndSend(EXCHANGE, JOB_KEY, reset.get(0).toString());
+				return new Queued(reset.get(0), true);
+			}
+		}
 		List<UUID> inserted = jdbc.queryForList("""
 				insert into scans (repository_id, commit_sha) values (?, ?)
 				on conflict (repository_id, commit_sha) do nothing returning id""", UUID.class, repositoryId, commitSha);

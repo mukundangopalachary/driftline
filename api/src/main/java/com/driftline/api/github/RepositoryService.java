@@ -85,7 +85,7 @@ public class RepositoryService {
 					if (inserted.isEmpty()) {
 						throw new ResponseStatusException(HttpStatus.CONFLICT, "Already connected");
 					}
-					scanHead(inserted.get(0), installation, repo.owner(), repo.name(), repo.defaultBranch());
+					scanHead(inserted.get(0), installation, repo.owner(), repo.name(), repo.defaultBranch(), false);
 					return get(projectId, inserted.get(0));
 				}
 			}
@@ -134,7 +134,7 @@ public class RepositoryService {
 		}
 	}
 
-	/** Scan the default branch's current commit now. A commit already scanned is not scanned again. */
+	/** Scan the default branch's current commit now, even if it was scanned before (decisions/0026, option B). */
 	public ScanQueue.Queued rescan(UUID userId, UUID projectId, UUID repositoryId) {
 		projects.get(userId, projectId);
 		ConnectedRepo repo = get(projectId, repositoryId);
@@ -146,15 +146,16 @@ public class RepositoryService {
 			throw new ResponseStatusException(HttpStatus.CONFLICT,
 					"Driftline's GitHub App no longer has access. Connect GitHub again from this project.");
 		}
-		return scanHead(repositoryId, installation.get(0), repo.owner(), repo.name(), repo.defaultBranch());
+		return scanHead(repositoryId, installation.get(0), repo.owner(), repo.name(), repo.defaultBranch(), true);
 	}
 
-	private ScanQueue.Queued scanHead(UUID repositoryId, long installation, String owner, String name, String branch) {
+	private ScanQueue.Queued scanHead(UUID repositoryId, long installation, String owner, String name, String branch,
+			boolean rescan) {
 		String sha = github.headSha(installation, owner, name, branch);
 		if (sha == null || !sha.matches("[0-9a-f]{40}")) {
 			throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "GitHub did not return a commit for " + branch);
 		}
-		return queue.enqueue(repositoryId, sha);
+		return queue.enqueue(repositoryId, sha, rescan);
 	}
 
 	/** Usage found by the newest successful scan. */

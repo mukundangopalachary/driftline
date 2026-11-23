@@ -17,6 +17,9 @@ import org.springframework.transaction.support.TransactionTemplate;
  * <li>Only changes that became known after the project declared the vendor: detection time, or review time for
  * a change accepted by the reviewer. Older changes stay in the feed but do not alert.</li>
  * <li>One alert per project per change (unique key), and each change is matched once ({@code matched_changes}).</li>
+ * <li>Found in code (Stage 4, decisions/0030): a change that touches an endpoint or model a scan found in the
+ * project's repositories gets the label {@code code} and the file and line in {@code alert_locations}. Declared
+ * vendors still alert at vendor level ({@code declared}).</li>
  * </ul>
  */
 @Service
@@ -24,6 +27,30 @@ public class ImpactMatcher {
 
 	private static final Logger log = LoggerFactory.getLogger(ImpactMatcher.class);
 	static final int BATCH = 2000;
+
+	/**
+	 * Changes (in the batch, bound as the one parameter) that touch usage found in a project's code: the newest
+	 * successful scan of each connected repository. A hit is an endpoint the code calls (same path with parameters
+	 * compared by position, same method unless either side does not say) or a model name the code uses. Only
+	 * changes known after the repository was connected count, like declarations.
+	 */
+	static final String CODE_HITS = """
+			select c.id as change_id, l.project_id, l.repository_id, f.file, f.line, f.col
+			from api_changes c
+			join (select distinct on (s.repository_id) s.id as scan_id, s.repository_id, r.project_id,
+			             r.created_at as connected_at
+			      from scans s join repositories r on r.id = s.repository_id
+			      where s.status = 'succeeded'
+			      order by s.repository_id, s.finished_at desc) l
+			  on coalesce(c.reviewed_at, c.detected_at) >= l.connected_at
+			join found_usage f on f.scan_id = l.scan_id and f.vendor_id = c.vendor_id
+			where c.id = any(?)
+			  and ((f.kind in ('sdk', 'url') and exists (
+			          select 1 from api_change_endpoints e
+			          where e.api_change_id = c.id
+			            and regexp_replace(e.path, '\\{[^}]*\\}', '{}', 'g') = regexp_replace(f.path, '\\{[^}]*\\}', '{}', 'g')
+			            and (e.http_method is null or f.http_method is null or e.http_method = f.http_method)))
+			    or (f.kind = 'model' and c.models is not null and f.model = any(c.models)))""";
 
 	public record Result(int changes, int alerts) {
 	}
@@ -72,7 +99,20 @@ public class ImpactMatcher {
 			return new Result(0, 0);
 		}
 		UUID[] ids = batch.toArray(UUID[]::new);
-		int alerts = jdbc.update("""
+		// Found in code first, so a change that also matches a declared vendor keeps the more specific label.
+		int inCode = jdbc.update("""
+				insert into alerts (project_id, api_change_id, confidence_label)
+				select distinct project_id, change_id, 'code' from (%s) hits
+				on conflict (project_id, api_change_id) do update set confidence_label = 'code', updated_at = now()
+				""".formatted(CODE_HITS), (Object) ids);
+		jdbc.update("""
+				insert into alert_locations (alert_id, repository_id, file, line, col)
+				select a.id, hits.repository_id, hits.file, hits.line, hits.col
+				from (%s) hits
+				join alerts a on a.project_id = hits.project_id and a.api_change_id = hits.change_id
+				on conflict do nothing
+				""".formatted(CODE_HITS), (Object) ids);
+		int alerts = inCode + jdbc.update("""
 				insert into alerts (project_id, api_change_id)
 				select distinct u.project_id, c.id
 				from api_changes c

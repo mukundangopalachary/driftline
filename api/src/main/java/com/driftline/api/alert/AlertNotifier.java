@@ -45,7 +45,7 @@ public class AlertNotifier {
 
 	record Row(UUID alertId, UUID projectId, String projectName, String alertMode, String slackWebhookUrl, String email,
 			boolean premium, String vendorName, String changeType, String severity, String summary,
-			LocalDate effectiveDate, String sourceUrl, String endpoints) {
+			LocalDate effectiveDate, String sourceUrl, String endpoints, boolean inCode, String locations) {
 	}
 
 	private record Target(String channel, String address) {
@@ -156,7 +156,10 @@ public class AlertNotifier {
 				       v.name, c.change_type, c.severity, c.summary, c.effective_date, c.source_url,
 				       (select string_agg(coalesce(e.http_method || ' ', '') || e.path
 				                          || coalesce(' (' || e.field || ')', ''), ', ' order by e.path)
-				        from api_change_endpoints e where e.api_change_id = c.id)
+				        from api_change_endpoints e where e.api_change_id = c.id),
+				       a.confidence_label = 'code',
+				       (select string_agg(r.name || '/' || l.file || ':' || l.line, ', ' order by r.name, l.file, l.line)
+				        from alert_locations l join repositories r on r.id = l.repository_id where l.alert_id = a.id)
 				from alerts a
 				join projects p on p.id = a.project_id
 				join users u on u.id = p.user_id
@@ -173,7 +176,8 @@ public class AlertNotifier {
 		return jdbc.query(sql, (rs, i) -> new Row(
 				rs.getObject(1, UUID.class), rs.getObject(2, UUID.class), rs.getString(3), rs.getString(4),
 				rs.getString(5), rs.getString(6), rs.getBoolean(7), rs.getString(8), rs.getString(9), rs.getString(10),
-				rs.getString(11), rs.getObject(12, LocalDate.class), rs.getString(13), rs.getString(14)),
+				rs.getString(11), rs.getObject(12, LocalDate.class), rs.getString(13), rs.getString(14), rs.getBoolean(15),
+				rs.getString(16)),
 				channel, maxAttempts);
 	}
 }

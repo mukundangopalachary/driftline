@@ -40,6 +40,7 @@ const group = (over: Partial<AlertGroup>): AlertGroup => ({
   alertIds: ['a1', 'a2'],
   items: [],
   hiddenItems: 0,
+  inCode: 0,
   ...over,
 })
 
@@ -137,8 +138,11 @@ describe('alerts panel', () => {
                   sourceUrl: 'https://example.test/spec.json#/x',
                   sourceQuote: '"rate": {}',
                   quoteTruncated: false,
+                  inCode: true,
+                  locations: ['octo/shop src/billing.ts:12'],
                 },
               ],
+              inCode: 1,
             }),
           ],
         })
@@ -148,6 +152,8 @@ describe('alerts panel', () => {
 
     await userEvent.click(await screen.findByRole('button', { name: 'Show endpoints' }))
     expect(screen.getByText('GET /v1/customers: response field `rate` removed')).toBeInTheDocument()
+    expect(screen.getByText('in your code')).toBeInTheDocument()
+    expect(screen.getByText('octo/shop src/billing.ts:12')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Source' })).toHaveAttribute(
       'href',
       'https://example.test/spec.json#/x',
