@@ -18,7 +18,6 @@ import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
@@ -51,9 +50,12 @@ public class SecurityConfig {
 		csrfRepository.setCookieName(CSRF_COOKIE);
 		csrfRepository.setHeaderName(CSRF_HEADER);
 		http
-			// IF_REQUIRED, not STATELESS: the OAuth login handshake keeps its state value in a short-lived
-			// session. The success handler invalidates it. Nothing else creates a session.
-			.sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
+			// Sessions stay at Spring's default (IF_REQUIRED): only the OAuth handshake creates one, for its state value,
+			// and the success handler invalidates it. Setting the policy explicitly would add a SessionManagementFilter.
+			// With cookie tokens every request is authenticated afresh, and that filter treated each one as a new login
+			// and cleared the CSRF token, so the cookie was deleted on every other request and saves failed at random
+			// (found 2026-11-23, BrowserCsrfTests). The OAuth login still runs its own session strategies.
+			.sessionManagement(s -> s.requireExplicitAuthenticationStrategy(true))
 			// Plain handler, not the default XOR one, so the frontend can send the cookie value as the header.
 			.csrf(csrf -> csrf
 				// GitHub's webhook proves itself with an HMAC signature, not a browser cookie (decisions/0028).

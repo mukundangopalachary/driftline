@@ -137,3 +137,12 @@ Found when the owner could not save anything after logging in again: reads worke
 - **Cookie names.** Spring's default `XSRF-TOKEN` is also Angular's and Laravel's default, and browsers share cookies between all apps on the same host, whatever the port. A leftover `XSRF-TOKEN` from another localhost app can make the page copy a value that does not match the one the browser sends, so every write fails the CSRF check. Renamed to `DRIFTLINE-XSRF` (cookie) and `X-DRIFTLINE-XSRF` (header).
 - **Error statuses.** Errors are rendered through an internal dispatch to `/error`, and the security rules treated that dispatch as unauthenticated. So every error from the real server (400, 403, 404, 409) reached the browser as 401, and the frontend read it as an expired session. Error dispatches are now permitted. MockMvc tests could not see this because MockMvc skips that dispatch. `RealServerErrorTests` runs the real server on a port and checks 201, 409, 403 and 401.
 - The forms now say "Your session has expired" (401) or "The security check failed" (403), instead of a message about the input.
+
+## Fixed 2026-11-23: the real cause of the failing saves
+
+The 2026-11-22 entry above blamed a cookie name collision. That was a guess and it was wrong, or at most a small part. The renamed cookie kept failing the same way. The real cause:
+
+- Setting the session policy explicitly (`sessionCreationPolicy(IF_REQUIRED)`) added Spring's `SessionManagementFilter`. Driftline authenticates every request from the access cookie and keeps no server session, so that filter treated **every request as a new login** and ran the login strategies, including "clear the CSRF token". The CSRF cookie was deleted on every other request, and a save failed whenever it landed on the deleted half. That is why it looked random.
+- Fix: no explicit session policy (`IF_REQUIRED` is Spring's default anyway) and `requireExplicitAuthenticationStrategy(true)`, which leaves that filter out. The OAuth login still runs its own session strategies.
+- Found by logging why each CSRF check fails ("no CSRF cookie, 0 sent"), then seeing the server answer a request that carried the cookie with a deletion. `BrowserCsrfTests` keeps cookies like a browser and checks the cookie stays the same across reads. It fails with the old setting and passes with the fix.
+- The rename to `DRIFTLINE-XSRF` stays: it is still a sensible guard against other localhost apps.
