@@ -79,6 +79,8 @@ describe('repositories panel', () => {
             kind: 'sdk',
             symbol: 'stripe.customers.create',
             model: null,
+            snippet:
+              "const stripe = new Stripe('sk_live_[masked]')\nawait stripe.customers.create({ email })",
           },
           {
             vendorSlug: 'gemini',
@@ -91,6 +93,7 @@ describe('repositories panel', () => {
             kind: 'model',
             symbol: 'gemini-2.5-flash',
             model: 'gemini-2.5-flash',
+            snippet: null,
           },
         ])
       return undefined
@@ -100,6 +103,8 @@ describe('repositories panel', () => {
     expect(await screen.findByText('src/billing.ts:12')).toBeInTheDocument()
     expect(screen.getByText('POST /v1/customers')).toBeInTheDocument()
     expect(screen.getByText('gemini-2.5-flash')).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Show code at src/billing.ts:12' }))
+    expect(screen.getByText(/sk_live_\[masked\]/)).toBeInTheDocument()
   })
 
   it('after connecting GitHub, lists repositories to add and connects one', async () => {

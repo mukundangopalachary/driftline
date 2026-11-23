@@ -119,7 +119,8 @@ public class FileAnalyzer {
 				bindAll(nodes, scope);
 				nodes.forEach(n -> collectUsage(n, scope));
 				collectModels(nodes, scope);
-				return new ArrayList<>(scope.hits.values());
+				String[] lines = source.split("\\R", -1);
+				return scope.hits.values().stream().map(h -> h.withSnippet(snippet(lines, h.line()))).toList();
 			}
 		}
 	}
@@ -658,7 +659,7 @@ public class FileAnalyzer {
 					continue; // a vendor URL that is not an API operation (docs links, dashboards)
 				}
 			}
-			scope.hit(profile.vendor(), new Endpoint(httpMethodFor(literal), specPath), literal, "url", text);
+			scope.hit(profile.vendor(), new Endpoint(httpMethodFor(literal), specPath), literal, "url", SecretMasker.url(text));
 			return;
 		}
 	}
@@ -685,9 +686,25 @@ public class FileAnalyzer {
 				int line = node.getStartPoint().row() + 1;
 				int column = node.getStartPoint().column() + 1;
 				scope.hits.putIfAbsent(line + ":" + column + ":model", new UsageHit(vendor, null, null, scope.file, line,
-						column, "model", model, model));
+						column, "model", model, model, null));
 			}
 		}
+	}
+
+	static final int SNIPPET_CONTEXT = 1;
+	static final int SNIPPET_LINE_MAX = 200;
+
+	/** The line and one on each side, each cut to 200 characters, secrets masked (decisions/0031). */
+	static String snippet(String[] lines, int line) {
+		StringBuilder out = new StringBuilder();
+		for (int i = Math.max(1, line - SNIPPET_CONTEXT); i <= Math.min(lines.length, line + SNIPPET_CONTEXT); i++) {
+			String text = lines[i - 1];
+			if (text.length() > SNIPPET_LINE_MAX) {
+				text = text.substring(0, SNIPPET_LINE_MAX) + "…";
+			}
+			out.append(out.isEmpty() ? "" : "\n").append(text);
+		}
+		return SecretMasker.mask(out.toString());
 	}
 
 	private static int indexOfAny(String text, String chars) {

@@ -42,6 +42,8 @@ export type Usage = {
   kind: 'sdk' | 'url' | 'model'
   symbol: string
   model: string | null
+  /** The line before, the line and the line after, secrets masked (decisions/0031). */
+  snippet: string | null
 }
 
 const reposKey = (projectId: string) => ['projects', projectId, 'repositories'] as const

@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router'
 import { sessionProblem } from '../projects/api.ts'
 import {
   type ConnectedRepo,
+  type Usage,
   useAvailableRepositories,
   useConnectRepository,
   useGithubStatus,
@@ -20,6 +21,47 @@ const STATUS_LABEL = {
   failed: 'Scan failed',
 } as const
 
+function UsageRow({ usage: u }: { usage: Usage }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <tr className="border-t border-slate-100">
+        <td className="py-1 pr-3">{u.vendorName}</td>
+        <td className="py-1 pr-3 font-mono text-xs">
+          {u.kind === 'model' ? (
+            <span>
+              <span className="font-sans text-slate-500">model </span>
+              {u.model}
+            </span>
+          ) : (
+            `${u.httpMethod ?? 'ANY'} ${u.path}`
+          )}
+        </td>
+        <td className="py-1 font-mono text-xs">
+          {u.file}:{u.line}
+          {u.snippet && (
+            <button
+              type="button"
+              aria-label={`${open ? 'Hide' : 'Show'} code at ${u.file}:${u.line}`}
+              onClick={() => setOpen(!open)}
+              className="ml-2 font-sans text-slate-500 hover:underline"
+            >
+              {open ? 'hide code' : 'code'}
+            </button>
+          )}
+        </td>
+      </tr>
+      {open && u.snippet && (
+        <tr>
+          <td colSpan={3} className="pb-2">
+            <pre className="overflow-x-auto rounded bg-slate-50 px-3 py-2 text-xs">{u.snippet}</pre>
+          </td>
+        </tr>
+      )}
+    </>
+  )
+}
+
 function UsageList({ projectId, repo }: { projectId: string; repo: ConnectedRepo }) {
   const usage = useUsage(projectId, repo.id, true)
   if (usage.isPending) return <p className="text-sm text-slate-600">Loading…</p>
@@ -36,22 +78,7 @@ function UsageList({ projectId, repo }: { projectId: string; repo: ConnectedRepo
       </thead>
       <tbody>
         {usage.data.map((u) => (
-          <tr key={`${u.file}:${u.line}:${u.column}`} className="border-t border-slate-100">
-            <td className="py-1 pr-3">{u.vendorName}</td>
-            <td className="py-1 pr-3 font-mono text-xs">
-              {u.kind === 'model' ? (
-                <span>
-                  <span className="font-sans text-slate-500">model </span>
-                  {u.model}
-                </span>
-              ) : (
-                `${u.httpMethod ?? 'ANY'} ${u.path}`
-              )}
-            </td>
-            <td className="py-1 font-mono text-xs">
-              {u.file}:{u.line}
-            </td>
-          </tr>
+          <UsageRow key={`${u.file}:${u.line}:${u.column}`} usage={u} />
         ))}
       </tbody>
     </table>

@@ -38,7 +38,7 @@ public class RepositoryService {
 
 	/** {@code kind} is sdk, url, or model (a model name found in the code, decisions/0029; path is then null). */
 	public record Usage(String vendorSlug, String vendorName, String httpMethod, String path, String file, int line,
-			int column, String kind, String symbol, String model) {
+			int column, String kind, String symbol, String model, String snippet) {
 	}
 
 	private final JdbcTemplate jdbc;
@@ -163,7 +163,7 @@ public class RepositoryService {
 		projects.get(userId, projectId);
 		get(projectId, repositoryId);
 		return jdbc.query("""
-				select v.slug, v.name, f.http_method, f.path, f.file, f.line, f.col, f.kind, f.symbol, f.model
+				select v.slug, v.name, f.http_method, f.path, f.file, f.line, f.col, f.kind, f.symbol, f.model, f.snippet
 				from found_usage f
 				join vendors v on v.id = f.vendor_id
 				where f.scan_id = (select id from scans where repository_id = ? and status = 'succeeded'
@@ -171,7 +171,7 @@ public class RepositoryService {
 				order by v.name, f.kind = 'model', f.file, f.line
 				limit ?""",
 				(rs, i) -> new Usage(rs.getString(1), rs.getString(2), rs.getString(3), rs.getString(4), rs.getString(5),
-						rs.getInt(6), rs.getInt(7), rs.getString(8), rs.getString(9), rs.getString(10)),
+						rs.getInt(6), rs.getInt(7), rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11)),
 				repositoryId, MAX_USAGE_ROWS);
 	}
 
