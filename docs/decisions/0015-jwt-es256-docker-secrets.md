@@ -41,3 +41,7 @@ Rotation is a manual swap: replace the key pair and restart the API. All existin
 - Key encoding in `.env` and the loader library for Spring Boot (settled when `api/` is scaffolded)
 - Production secret storage (depends on hosting)
 - Whether other services verify tokens at all
+
+## Update 2026-11-23 (Stage 5): least privilege per service
+
+The Compose services no longer load the whole `.env` (`env_file`). Each gets only the variables it reads (`docker-compose.yml`): the collector gets its own database password and the Gemini key; the scan service gets its database settings and the GitHub App id and key (not the webhook secret or the OAuth secrets); only the API gets the JWT keys, OAuth secrets, Resend key and webhook secret. Docker secrets files (this record's original plan) are still the target for production; where they live depends on hosting (`0032`).

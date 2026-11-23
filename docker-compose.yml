@@ -52,14 +52,31 @@ services:
   api:
     profiles: ["app"]
     build: ./api
-    env_file: .env
+    # Least privilege (Stage 5): each service gets only the variables it reads, not the whole .env.
+    # Compose fills ${...} from .env. Defaults match the code's, so an unset value behaves as before.
     environment:
       DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-driftline}
+      POSTGRES_USER: ${POSTGRES_USER:-driftline}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-driftline_dev}
       REDIS_HOST: redis
       # The API queues scan jobs (decisions/0026).
       RABBITMQ_HOST: rabbitmq
+      RABBITMQ_USER: ${RABBITMQ_USER:-driftline}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-driftline_dev}
       # The browser reaches the app through Nginx on host port 8081.
       FRONTEND_URL: http://localhost:8081
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      JWT_PRIVATE_KEY_B64: ${JWT_PRIVATE_KEY_B64:-}
+      JWT_PUBLIC_KEY_B64: ${JWT_PUBLIC_KEY_B64:-}
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-unset}
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:-unset}
+      GITHUB_APP_ID: ${GITHUB_APP_ID:-}
+      GITHUB_APP_SLUG: ${GITHUB_APP_SLUG:-}
+      GITHUB_APP_WEBHOOK_SECRET: ${GITHUB_APP_WEBHOOK_SECRET:-}
+      GITHUB_APP_PRIVATE_KEY_B64: ${GITHUB_APP_PRIVATE_KEY_B64:-}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      ALERT_SENDER_EMAIL: ${ALERT_SENDER_EMAIL:-onboarding@resend.dev}
+      ALERT_JOBS_ENABLED: ${ALERT_JOBS_ENABLED:-true}
     depends_on:
       postgres:
         condition: service_healthy
@@ -78,10 +95,15 @@ services:
   collector:
     profiles: ["app"]
     build: ./collector
-    env_file: .env
     environment:
       POSTGRES_HOST: postgres
+      POSTGRES_DB: ${POSTGRES_DB:-driftline}
+      # Its own limited role (decisions/0019), not the main database user.
+      COLLECTOR_DB_PASSWORD: ${COLLECTOR_DB_PASSWORD:-}
       REDIS_HOST: redis
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-gemini-2.5-flash}
+      LLM_MIN_INTERVAL_SECONDS: ${LLM_MIN_INTERVAL_SECONDS:-13}
     depends_on:
       postgres:
         condition: service_healthy
@@ -92,18 +114,24 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
-  # Scan service (plan.md Stage 4). Until the GitHub App exists, archives come from ./scan/archives
-  # laid out as OWNER/NAME/SHA.tar.gz.
+  # Scan service (plan.md Stage 4). GitHub App repositories are downloaded from GitHub; others come from
+  # ./scan/archives laid out as OWNER/NAME/SHA.tar.gz.
   scan:
     profiles: ["app"]
     build:
       context: .
       dockerfile: scan/Dockerfile
-    env_file: .env
     environment:
       DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-driftline}
+      POSTGRES_USER: ${POSTGRES_USER:-driftline}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-driftline_dev}
       RABBITMQ_HOST: rabbitmq
+      RABBITMQ_USER: ${RABBITMQ_USER:-driftline}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-driftline_dev}
       SCAN_ARCHIVE_DIR: /archives
+      # Only what downloading a tarball needs: the app id and key, not the webhook secret or OAuth secrets.
+      GITHUB_APP_ID: ${GITHUB_APP_ID:-}
+      GITHUB_APP_PRIVATE_KEY_B64: ${GITHUB_APP_PRIVATE_KEY_B64:-}
     volumes:
       - ./scan/archives:/archives:ro
     depends_on:
