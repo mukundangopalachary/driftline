@@ -38,3 +38,9 @@
 - Archives: only source files the scanner reads are unpacked; at most 500 MB written per archive (against archive bombs, Claude's number); entries that are links, or would land outside the work folder, are skipped.
 - The scan service reads the collector's stored specs to report paths in the spec's spelling.
 - The scan service connects to Postgres with the main database user. Owner, 2026-11-22: "lets use that db itself, not an issue". No separate role, unlike the collector (`0019`).
+
+## Changed 2026-11-23 (owner: option B)
+
+- **"Scan now" always rescans** the default branch's current commit and replaces that commit's earlier result, even if it was scanned before. Reason: when Driftline improves (a new vendor, better tables), the code has not changed but the result would. Found when pulsedesk had to be rescanned by hand after Gemini support.
+- Pushes and duplicate messages still follow the once-per-commit rule. A scan already queued or running is not queued twice.
+- Options considered: a scanner version in the scan's identity (automatic rescans after upgrades), or keeping manual rescans.
