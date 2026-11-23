@@ -193,9 +193,9 @@ Stages 0 and 1 can overlap. Stage 6 is deliberately late and optional until user
 - Documentation and onboarding flow
 
 **Decisions needed**
-- Hosting and environments
-- Data retention and deletion policy for scanned data
-- Privacy stance for customer code (what is stored: metadata only, or snippets)
+- ~~Hosting and environments~~ direction decided: managed free tiers per service (`decisions/0032`). Providers, always-on work, domain and backups open
+- ~~Data retention and deletion policy for scanned data~~ decided: 30 days, newest scan always kept, deleted on disconnect or account deletion (`decisions/0031`)
+- ~~Privacy stance for customer code~~ decided: metadata plus snippets, secrets masked (`decisions/0031`)
 
 **Exit criteria**
 - Restore from backup tested
