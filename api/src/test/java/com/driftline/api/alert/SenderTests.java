@@ -27,7 +27,8 @@ class SenderTests {
 		return new AppProperties("http://localhost:5173",
 				new AppProperties.Jwt("k", "k", "driftline", Duration.ofDays(1)), Duration.ofDays(30),
 				new AppProperties.Cookie(true), new AppProperties.RateLimit(300), new AppProperties.Limits(3),
-				new AppProperties.Github("https://api.github.com"),
+				new AppProperties.Github("https://api.github.com", "https://github.com",
+						new AppProperties.App(null, null, null, null)),
 				new AppProperties.Alerts(false, 5, 50,
 						new AppProperties.Resend("https://api.resend.test", apiKey, sender, "Driftline")));
 	}

@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
-import { Link } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import { z } from 'zod'
 import {
   ApiError,
@@ -16,6 +16,9 @@ const schema = z.object({
 type Form = z.infer<typeof schema>
 
 export default function ProjectsPage() {
+  // Set by the API when connecting GitHub failed (for example an installation on someone else's account).
+  const [params] = useSearchParams()
+  const githubError = params.get('github_error')
   const projects = useProjects()
   const create = useCreateProject()
   const remove = useDeleteProject()
@@ -43,6 +46,14 @@ export default function ProjectsPage() {
   return (
     <section>
       <h1 className="text-2xl font-semibold">Projects</h1>
+      {githubError && (
+        <p
+          role="alert"
+          className="mt-2 rounded border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
+        >
+          Could not connect GitHub: {githubError}
+        </p>
+      )}
 
       <form onSubmit={onSubmit} className="mt-4 flex items-start gap-2" noValidate>
         <div>

@@ -4,6 +4,7 @@ import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.test.context.DynamicPropertyRegistrar;
 import org.testcontainers.containers.GenericContainer;
+import org.testcontainers.containers.RabbitMQContainer;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.utility.DockerImageName;
 
@@ -23,10 +24,12 @@ public class TestcontainersConfiguration {
 	private static final PostgreSQLContainer POSTGRES = new PostgreSQLContainer(DockerImageName.parse("postgres:16"));
 	private static final GenericContainer<?> REDIS =
 		new GenericContainer<>(DockerImageName.parse("redis:8")).withExposedPorts(6379);
+	private static final RabbitMQContainer RABBIT = new RabbitMQContainer(DockerImageName.parse("rabbitmq:4.2-management"));
 
 	static {
 		POSTGRES.start();
 		REDIS.start();
+		RABBIT.start();
 	}
 
 	@Bean
@@ -38,6 +41,10 @@ public class TestcontainersConfiguration {
 			registry.add("spring.datasource.password", POSTGRES::getPassword);
 			registry.add("spring.data.redis.host", REDIS::getHost);
 			registry.add("spring.data.redis.port", () -> REDIS.getMappedPort(6379));
+			registry.add("spring.rabbitmq.host", RABBIT::getHost);
+			registry.add("spring.rabbitmq.port", RABBIT::getAmqpPort);
+			registry.add("spring.rabbitmq.username", RABBIT::getAdminUsername);
+			registry.add("spring.rabbitmq.password", RABBIT::getAdminPassword);
 			registry.add("driftline.jwt.private-key-b64", keys::privateKeyB64);
 			registry.add("driftline.jwt.public-key-b64", keys::publicKeyB64);
 		};

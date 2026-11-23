@@ -37,7 +37,20 @@ public record AppProperties(
 	public record Limits(@Positive int maxProjectsPerUser) {
 	}
 
-	public record Github(@NotBlank String apiUrl) {
+	/** GitHub API, and the GitHub App used for repo scans (decisions/0026, 0028). */
+	public record Github(@NotBlank String apiUrl, @NotBlank String webUrl, @Valid @NotNull App app) {
+	}
+
+	/** Blank values mean the GitHub App is not set up: repo connection is off, everything else works. */
+	public record App(String id, String slug, String webhookSecret, String privateKeyB64) {
+
+		public boolean configured() {
+			return notBlank(id) && notBlank(slug) && notBlank(webhookSecret) && notBlank(privateKeyB64);
+		}
+
+		private static boolean notBlank(String s) {
+			return s != null && !s.isBlank();
+		}
 	}
 
 	/** Matcher and notifier jobs (decisions/0024, 0025). */

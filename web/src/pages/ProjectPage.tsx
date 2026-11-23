@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router'
 import { z } from 'zod'
 import AlertSettingsPanel from '../alerts/AlertSettingsPanel.tsx'
 import AlertsPanel from '../alerts/AlertsPanel.tsx'
+import ReposPanel from '../repos/ReposPanel.tsx'
 import {
   ApiError,
   sessionProblem,
@@ -159,6 +160,7 @@ export default function ProjectPage() {
         ))}
       </ul>
 
+      <ReposPanel projectId={projectId} />
       <AlertsPanel projectId={projectId} />
       <AlertSettingsPanel projectId={projectId} usage={usage.data ?? []} />
     </section>

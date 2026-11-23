@@ -39,6 +39,7 @@ public class SecurityConfig {
 
 	public static final String CSRF_COOKIE = "DRIFTLINE-XSRF";
 	public static final String CSRF_HEADER = "X-DRIFTLINE-XSRF";
+	public static final String GITHUB_WEBHOOK = "/api/github/webhook";
 
 	@Bean
 	SecurityFilterChain securityFilterChain(HttpSecurity http, UserService users, AccessTokenService accessTokens,
@@ -55,6 +56,8 @@ public class SecurityConfig {
 			.sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
 			// Plain handler, not the default XOR one, so the frontend can send the cookie value as the header.
 			.csrf(csrf -> csrf
+				// GitHub's webhook proves itself with an HMAC signature, not a browser cookie (decisions/0028).
+				.ignoringRequestMatchers(GITHUB_WEBHOOK)
 				.csrfTokenRepository(csrfRepository)
 				.csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler()))
 			.authorizeHttpRequests(auth -> auth
@@ -62,6 +65,7 @@ public class SecurityConfig {
 				// unauthenticated and every error status (400, 403, 404, 409) reached the browser as 401.
 				.dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
 				.requestMatchers("/actuator/health/**").permitAll()
+				.requestMatchers(GITHUB_WEBHOOK).permitAll()
 				.requestMatchers("/api/auth/oauth2/**").permitAll()
 				// Refresh and logout check their own cookies. The access token may already be expired.
 				.requestMatchers("/api/auth/refresh", "/api/auth/logout").permitAll()
@@ -85,7 +89,7 @@ public class SecurityConfig {
 			.requestCache(cache -> cache.disable())
 			.addFilterAfter(new CsrfCookieFilter(), BasicAuthenticationFilter.class)
 			// Spring skips its CSRF check for cookie-authenticated requests. This filter closes that gap.
-			.addFilterBefore(new CsrfEnforcementFilter(csrfRepository), BearerTokenAuthenticationFilter.class)
+			.addFilterBefore(new CsrfEnforcementFilter(csrfRepository, GITHUB_WEBHOOK), BearerTokenAuthenticationFilter.class)
 			.addFilterAfter(
 				new RateLimitFilter(redis, revocation, cookies, props.rateLimit().requestsPerMinute()),
 				BearerTokenAuthenticationFilter.class);

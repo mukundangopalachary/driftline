@@ -15,6 +15,11 @@ spring:
     open-in-view: false
   flyway:
     enabled: true
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:driftline}
+    password: ${RABBITMQ_PASSWORD:driftline_dev}
   data:
     redis:
       host: ${REDIS_HOST:localhost}
@@ -65,6 +70,13 @@ driftline:
     max-projects-per-user: 3
   github:
     api-url: https://api.github.com
+    web-url: https://github.com
+    # The GitHub App for repo scans (decisions/0028). Blank: repo connection is off.
+    app:
+      id: ${GITHUB_APP_ID:}
+      slug: ${GITHUB_APP_SLUG:}
+      webhook-secret: ${GITHUB_APP_WEBHOOK_SECRET:}
+      private-key-b64: ${GITHUB_APP_PRIVATE_KEY_B64:}
   # Stage 3 jobs inside the API (decisions/0024, 0025).
   alerts:
     jobs-enabled: ${ALERT_JOBS_ENABLED:true}

@@ -28,16 +28,19 @@ public class CsrfEnforcementFilter extends OncePerRequestFilter {
 	private static final Set<String> SAFE = Set.of("GET", "HEAD", "OPTIONS", "TRACE");
 
 	private final CsrfTokenRepository repository;
+	private final Set<String> exemptPaths;
 	private final CsrfTokenRequestAttributeHandler handler = new CsrfTokenRequestAttributeHandler();
 
-	public CsrfEnforcementFilter(CsrfTokenRepository repository) {
+	/** {@code exemptPaths}: endpoints that authenticate another way, such as the signed GitHub webhook. */
+	public CsrfEnforcementFilter(CsrfTokenRepository repository, String... exemptPaths) {
 		this.repository = repository;
+		this.exemptPaths = Set.of(exemptPaths);
 	}
 
 	@Override
 	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
 			throws ServletException, IOException {
-		if (SAFE.contains(request.getMethod())) {
+		if (SAFE.contains(request.getMethod()) || exemptPaths.contains(request.getRequestURI())) {
 			chain.doFilter(request, response);
 			return;
 		}

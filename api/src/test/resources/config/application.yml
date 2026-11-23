@@ -1,6 +1,13 @@
 # Test overrides, merged over the main application.yml. Jobs are called directly by tests, never on a timer,
 # and no test ever reaches the real Resend, whatever the developer's .env holds.
 driftline:
+  github:
+    # Tests set up their own GitHub App key and a fake GitHub (GithubTestSupport). Never the developer's app.
+    app:
+      id: ""
+      slug: ""
+      webhook-secret: ""
+      private-key-b64: ""
   alerts:
     jobs-enabled: false
     resend:
