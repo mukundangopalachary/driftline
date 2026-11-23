@@ -31,7 +31,8 @@ from .severity import severity
 
 log = logging.getLogger(__name__)
 
-PROMPT_VERSION = "changelog-v1"
+# v2: adds `models` (decisions/0029). A new version gives new cache keys, so v1 answers are not reused.
+PROMPT_VERSION = "changelog-v2"
 ACCEPT_AT = 0.80
 ACCEPT_BREAKING_AT = 0.90
 _PATH_PARAM = re.compile(r"\{[^}]*\}")
@@ -57,6 +58,8 @@ Rules:
 - field: the field, property or parameter the change is about, or null.
 - effective_date: the date the entry gives for the change or removal, as YYYY-MM-DD, or null. Never guess a date.
 - api_version: the API version the entry belongs to, from its heading or text, or null.
+- models: every model name the change is about, exactly as written (for example "gemini-2.0-flash"), or an empty
+  list. Shutdowns and deprecations of models must list each model.
 - confidence: from 0 to 1, how sure you are that change_type and the other fields are right."""
 
 OUTPUT_SCHEMA: dict[str, Any] = {
@@ -87,6 +90,7 @@ OUTPUT_SCHEMA: dict[str, Any] = {
                     "field": {"type": ["string", "null"]},
                     "effective_date": {"type": ["string", "null"], "format": "date"},
                     "api_version": {"type": ["string", "null"]},
+                    "models": {"type": "array", "items": {"type": "string"}},
                     "confidence": {"type": "number", "minimum": 0, "maximum": 1},
                 },
                 "required": [
@@ -97,6 +101,7 @@ OUTPUT_SCHEMA: dict[str, Any] = {
                     "field",
                     "effective_date",
                     "api_version",
+                    "models",
                     "confidence",
                 ],
             },
@@ -121,6 +126,7 @@ class ExtractedChange(BaseModel):
     field: str | None = None
     effective_date: date | None = None
     api_version: str | None = None
+    models: list[str] = []
     confidence: float = Field(ge=0, le=1)
 
     @field_validator("summary", "quote")
@@ -374,8 +380,8 @@ def store_entry_results(
                 """
                 insert into api_changes (vendor_id, source_id, from_snapshot_id, to_snapshot_id, llm_extraction_id,
                     api_version, change_type, severity, summary, effective_date, source_url, source_quote,
-                    classifier, confidence, status, review_note, dedup_key, detected_at)
-                values (%s, %s, null, %s, %s, %s, %s, %s, %s, %s, %s, %s, 'llm', %s, %s, %s, %s, %s)
+                    classifier, confidence, status, review_note, dedup_key, detected_at, models)
+                values (%s, %s, null, %s, %s, %s, %s, %s, %s, %s, %s, %s, 'llm', %s, %s, %s, %s, %s, %s)
                 on conflict (dedup_key) do nothing
                 returning id
                 """,
@@ -396,6 +402,7 @@ def store_entry_results(
                     ("held: " + "; ".join(reasons)) if reasons else None,
                     key,
                     detected_at,
+                    _models(maybe_change),
                 ),
             ).fetchone()
             if row is None:
@@ -411,3 +418,15 @@ def store_entry_results(
             else:
                 accepted += 1
     return accepted, held
+
+
+def _models(change: ExtractedChange | None) -> list[str] | None:
+    """Model names the change is about (decisions/0029), cleaned and without duplicates. None when there are none."""
+    if change is None:
+        return None
+    names = []
+    for name in change.models:
+        cleaned = name.strip().removeprefix("models/")
+        if cleaned and cleaned not in names and len(cleaned) <= 200:
+            names.append(cleaned)
+    return names or None

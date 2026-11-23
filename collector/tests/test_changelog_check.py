@@ -107,6 +107,7 @@ def test_new_entries_are_extracted_checked_and_stored(synced: psycopg.Connection
         ),
         ("breaking", "high", "accepted", "llm", 0.95, "2026-03-10", True, True, "GET", "/rate_limit", None),
     ]
+    assert synced.execute("select distinct models from api_changes").fetchall() == [(None,)]
     extraction = synced.execute("select count(*), bool_and(parsed_ok), sum(input_tokens) from llm_extractions")
     assert extraction.fetchone() == (2, True, 20)
 
@@ -193,3 +194,17 @@ def test_review_accepts_with_a_corrected_type_and_rejects(synced: psycopg.Connec
     assert "unknown choice" in said and pending_groups(synced) == []
     with pytest.raises(LookupError):
         find_group(synced, "ffffffff")
+
+
+@respx.mock
+def test_model_names_are_stored_on_the_change(synced: psycopg.Connection, client: httpx.Client) -> None:
+    serve_log(V1, V2)
+    shutdown = change(
+        change_type="deprecation", endpoints=[], models=["models/gemini-2.0-flash", "gemini-2.0-flash", " "]
+    )
+    ex, _ = extractor({"changes": [shutdown]}, {"changes": [change(quote="Remove deprecated `permission`")]})
+    check_source(synced, client, LOG_SOURCE, MAX, ex)
+    check_source(synced, client, LOG_SOURCE, MAX, ex)
+    assert synced.execute("select models from api_changes where change_type = 'deprecation'").fetchone() == (
+        ["gemini-2.0-flash"],
+    )

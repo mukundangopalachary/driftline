@@ -18,7 +18,8 @@ request, or can **return more** (other types, null) in a response, than client c
 | Success status code replaced (no 2xx code kept) | | breaking |
 
 Deprecation markers read: `deprecated: true`, GitHub's `x-github.removalDate` on endpoints (used as the effective
-date), and OpenAI's `x-openai-enum-deprecations` (the date is read from its message).
+date), OpenAI's `x-openai-enum-deprecations` (the date is read from its message), and Google Discovery's
+`enumDeprecated` (converted by discovery.py).
 
 Noise rules (vendor specs change wording far more often than behaviour, `research/vendor-sources.md`):
 descriptions, summaries, titles, examples, `format` and `x-*` extensions are never compared; key and list order are
@@ -201,6 +202,11 @@ class _Differ:
             shape.enum_deprecations = {
                 json.dumps(k, sort_keys=True): json.dumps(v, ensure_ascii=False) for k, v in deps.items()
             }
+        # Google Discovery's enumDeprecated, as converted by discovery.py: a list of deprecated values.
+        flagged = node.get("x-driftline-enum-deprecated")
+        if isinstance(flagged, list):
+            for value in flagged:
+                shape.enum_deprecations.setdefault(json.dumps(value, sort_keys=True), "deprecated")
 
         # allOf: the parts together form one object.
         for i, part in enumerate(node.get("allOf") or []):
@@ -477,7 +483,7 @@ class _Differ:
 
         o_removal, n_removal = _github_removal(o_op), _github_removal(n_op)
         if _flag(n_op) and (not _flag(o_op) or n_removal != o_removal):
-            what = f"endpoint deprecated, removal on {n_removal}" if n_removal else "endpoint deprecated"
+            what = f"deprecated, removal on {n_removal}" if n_removal else "deprecated"
             quote = {k: n_op[k] for k in ("operationId", "deprecated", "x-github") if k in n_op}
             found.append(
                 _Found(

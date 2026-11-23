@@ -74,8 +74,40 @@ public class VendorSpecs {
 		return new Snapshot(Map.copyOf(ids), Map.copyOf(paths));
 	}
 
-	/** The keys of the spec's {@code paths} object, read by streaming so a 14 MB spec is never held as a tree. */
+	/**
+	 * The keys of the spec's {@code paths} object, read by streaming so a 14 MB spec is never held as a tree. A Google
+	 * Discovery document (Gemini, decisions/0029) has no {@code paths}: its methods' {@code flatPath}s are used.
+	 */
 	static Set<String> pathKeys(byte[] gzipped) {
+		Set<String> keys = openApiPathKeys(gzipped);
+		return keys.isEmpty() ? discoveryPaths(gzipped) : keys;
+	}
+
+	private static Set<String> discoveryPaths(byte[] gzipped) {
+		Set<String> paths = new TreeSet<>();
+		try (InputStream in = new GZIPInputStream(new ByteArrayInputStream(gzipped))) {
+			tools.jackson.databind.JsonNode root = JSON.readTree(in);
+			if (root.has("discoveryVersion")) {
+				collect(root.path("resources"), paths);
+			}
+		}
+		catch (IOException ex) {
+			throw new UncheckedIOException(ex);
+		}
+		return paths;
+	}
+
+	private static void collect(tools.jackson.databind.JsonNode resources, Set<String> paths) {
+		for (var resource : resources.properties()) {
+			for (var method : resource.getValue().path("methods").properties()) {
+				var m = method.getValue();
+				paths.add("/" + (m.has("flatPath") ? m.path("flatPath").asString() : m.path("path").asString()));
+			}
+			collect(resource.getValue().path("resources"), paths);
+		}
+	}
+
+	private static Set<String> openApiPathKeys(byte[] gzipped) {
 		Set<String> keys = new TreeSet<>();
 		try (InputStream in = new GZIPInputStream(new ByteArrayInputStream(gzipped));
 				JsonParser parser = JSON.createParser(in)) {

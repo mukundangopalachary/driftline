@@ -9,6 +9,7 @@ PACKAGES=(
   "stripe|stripe|23.2.0|stripe-latest"
   "openai|openai|7.62.0|openai-openapi"
   "github|@octokit/plugin-rest-endpoint-methods|18.0.0|github-rest-2026-03-10"
+  "gemini|@google/genai|3.6.1|gemini-v1beta"
 )
 
 cd "$(dirname "$0")/.."

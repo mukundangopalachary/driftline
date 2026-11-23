@@ -167,7 +167,7 @@ def test_deprecations_carry_the_vendor_date() -> None:
     by_field = {c.field: c for c in changes}
     assert {c.change_type for c in changes} == {"deprecation"}
     assert by_field[None].effective_date == date(2026, 8, 28)
-    assert by_field[None].summary == "GET /assignments/{id}: endpoint endpoint deprecated, removal on 2026-08-28"
+    assert by_field[None].summary == "GET /assignments/{id}: endpoint deprecated, removal on 2026-08-28"
     assert by_field["response.model"].effective_date == date(2026, 12, 11)
     assert by_field["response.a"].effective_date is None
 

@@ -58,3 +58,46 @@ def test_only_new_entries_are_returned() -> None:
 def test_rewrapped_or_moved_entries_are_not_new() -> None:
     rewrapped = CHANGELOG.replace("duplicates information\n  available", "duplicates information available")
     assert new_entries(CHANGELOG, rewrapped) == []
+
+
+# Shape copied from Google's Gemini deprecations page (aistudio.google.com/docs/deprecations.md, 2026-11-23).
+DEPRECATIONS = """# Gemini deprecations
+
+## Gemini 2.0 models  {% id="gemini-2.0-models" %}
+
+### Deprecated models  {% id="gemini-2.0-deprecated-models" %}
+
+{% table %}
+  * Model
+  * Shutdown date
+  * Recommended replacement
+
+  ---
+
+  * `gemini-2.0-flash`
+  * June 1, 2026
+  * `gemini-3.6-flash`
+
+  ---
+
+  * `gemini-2.0-flash-lite`
+  * June 1, 2026
+  * `gemini-3.6-flash-lite`
+{% /table %}
+"""
+
+
+def test_markdoc_table_rows_are_entries_and_tags_leave_headings() -> None:
+    rows = [e for e in split_entries(DEPRECATIONS) if "(columns:" in e.heading]
+    assert [e.heading for e in rows] == [
+        "Deprecated models (columns: Model, Shutdown date, Recommended replacement)"
+    ] * 2
+    assert rows[0].text == "* `gemini-2.0-flash`\n  * June 1, 2026\n  * `gemini-3.6-flash`"
+
+
+def test_a_new_table_row_is_the_only_new_entry() -> None:
+    added = DEPRECATIONS.replace(
+        "{% /table %}",
+        "\n  ---\n\n  * `gemini-2.5-flash`\n  * March 1, 2027\n  * `gemini-3.6-flash`\n{% /table %}",
+    )
+    assert [e.text.splitlines()[0] for e in new_entries(DEPRECATIONS, added)] == ["* `gemini-2.5-flash`"]

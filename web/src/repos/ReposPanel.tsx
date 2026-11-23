@@ -39,7 +39,14 @@ function UsageList({ projectId, repo }: { projectId: string; repo: ConnectedRepo
           <tr key={`${u.file}:${u.line}:${u.column}`} className="border-t border-slate-100">
             <td className="py-1 pr-3">{u.vendorName}</td>
             <td className="py-1 pr-3 font-mono text-xs">
-              {u.httpMethod ?? 'ANY'} {u.path}
+              {u.kind === 'model' ? (
+                <span>
+                  <span className="font-sans text-slate-500">model </span>
+                  {u.model}
+                </span>
+              ) : (
+                `${u.httpMethod ?? 'ANY'} ${u.path}`
+              )}
             </td>
             <td className="py-1 font-mono text-xs">
               {u.file}:{u.line}

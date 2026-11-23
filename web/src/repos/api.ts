@@ -35,12 +35,13 @@ export type Usage = {
   vendorSlug: string
   vendorName: string
   httpMethod: string | null
-  path: string
+  path: string | null
   file: string
   line: number
   column: number
-  kind: 'sdk' | 'url'
+  kind: 'sdk' | 'url' | 'model'
   symbol: string
+  model: string | null
 }
 
 const reposKey = (projectId: string) => ['projects', projectId, 'repositories'] as const

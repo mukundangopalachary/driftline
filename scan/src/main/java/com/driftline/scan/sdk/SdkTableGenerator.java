@@ -30,6 +30,10 @@ import java.util.stream.Stream;
  * <li>{@code openai}: resource classes call {@code this._client.post('/...')} and wire sub-resources with
  * {@code this.completions = new Mod.Completions(...)}, starting from the {@code OpenAI} class in {@code client.js}.</li>
  * <li>{@code @octokit/plugin-rest-endpoint-methods}: a ready table in {@code dist-src/generated/endpoints.js}.</li>
+ * <li>{@code @google/genai} (decisions/0029): each method of a module class has a Vertex AI branch and a Gemini API
+ * branch, each with {@code formatMap('{model}:generateContent', ...)} and {@code httpMethod: 'POST'}. Only the Gemini
+ * API branch is read, and paths are written as in the v1beta Discovery document ({@code /v1beta/models/{model}...}).
+ * The client names the modules: {@code this.models = new Models(this.apiClient)}.</li>
  * </ul>
  */
 public final class SdkTableGenerator {
@@ -44,6 +48,7 @@ public final class SdkTableGenerator {
 			case "stripe" -> stripe(packageDir);
 			case "openai" -> openai(packageDir);
 			case "@octokit/plugin-rest-endpoint-methods" -> octokit(packageDir);
+			case "@google/genai" -> googleGenai(packageDir);
 			default -> throw new IllegalArgumentException("No extractor for package " + sdk);
 		};
 		return new SdkTable(vendor, sdk, version, new TreeMap<>(methods));
@@ -315,5 +320,81 @@ public final class SdkTableGenerator {
 			}
 		}
 		return table;
+	}
+
+	// ---- Google Gemini (@google/genai) -----------------------------------------------------------------------------
+
+	private static final Pattern GENAI_MODULE = Pattern.compile(
+			"^(?:class (\\w+)|let (\\w+\\$\\d+) = class \\w+) extends BaseModule \\{(.*?)^\\}",
+			Pattern.MULTILINE | Pattern.DOTALL);
+	private static final Pattern GENAI_METHOD = Pattern.compile("^    async (\\w+)\\(params\\) \\{(.*?)^    \\}",
+			Pattern.MULTILINE | Pattern.DOTALL);
+	private static final Pattern GENAI_PATH = Pattern.compile("formatMap\\('([^']+)'");
+	private static final Pattern GENAI_VERB = Pattern.compile("httpMethod: '(\\w+)'");
+	private static final Pattern GENAI_WIRING = Pattern.compile("this\\.(\\w+) = new (\\w+(?:\\$\\d+)?)\\(this\\.apiClient\\)");
+	/** The collection a module's {@code {name}} placeholder stands for (resource names look like cachedContents/abc). */
+	private static final Map<String, String> GENAI_COLLECTIONS = Map.of("Models", "models", "Caches", "cachedContents",
+			"Files$1", "files", "Batches", "batches", "Operations", "operations", "Tunings", "tunedModels",
+			"FileSearchStores", "fileSearchStores", "Tokens", "authTokens");
+
+	private static Map<String, Endpoint> googleGenai(Path dir) {
+		String text = read(dir.resolve("dist/index.cjs"));
+		int client = text.indexOf("\nclass GoogleGenAI {");
+		if (client < 0) {
+			throw new IllegalArgumentException("@google/genai: GoogleGenAI class not found");
+		}
+		Map<String, String> propertyOf = new HashMap<>();
+		Matcher wiring = GENAI_WIRING.matcher(text.substring(client, Math.min(text.length(), client + 20_000)));
+		while (wiring.find()) {
+			propertyOf.put(wiring.group(2), wiring.group(1));
+		}
+		Map<String, Endpoint> table = new TreeMap<>();
+		Matcher module = GENAI_MODULE.matcher(text);
+		while (module.find()) {
+			String cls = module.group(1) != null ? module.group(1) : module.group(2);
+			String property = propertyOf.get(cls);
+			String collection = GENAI_COLLECTIONS.get(cls);
+			if (property == null || collection == null) {
+				continue;
+			}
+			Matcher method = GENAI_METHOD.matcher(module.group(3));
+			while (method.find()) {
+				String body = method.group(2);
+				// The Gemini API branch: the else of `if (this.apiClient.isVertexAI())`, or the whole body if there is none.
+				int vertex = body.indexOf("isVertexAI()");
+				String gemini = vertex >= 0 && body.indexOf("else {", vertex) >= 0 ? body.substring(body.indexOf("else {", vertex)) : body;
+				Matcher path = GENAI_PATH.matcher(gemini);
+				Matcher verb = GENAI_VERB.matcher(gemini);
+				if (!path.find() || !verb.find()) {
+					continue;
+				}
+				String name = method.group(1).replaceAll("Internal$", "");
+				String resolved = genaiPath(cls, name, path.group(1).replaceAll("\\?.*$", ""), collection);
+				if (resolved != null) {
+					table.put(property + "." + name, new Endpoint(verb.group(1).toUpperCase(Locale.ROOT), resolved));
+				}
+			}
+		}
+		return table;
+	}
+
+	/** {@code {model}:countTokens} becomes {@code /v1beta/models/{model}:countTokens}, as the Discovery document writes it. */
+	static String genaiPath(String cls, String method, String template, String collection) {
+		if (template.startsWith("upload/") || template.contains("{api_version}")) {
+			return null; // media uploads go to a separate upload URL, not an API method in the spec
+		}
+		String path = switch (template) {
+			case "{models_url}" -> "models";
+			case "{operationName}", "{resourceName}" -> "operations/{name}";
+			default -> template;
+		};
+		if (cls.equals("Models") && (method.equals("update") || method.equals("delete")) && path.startsWith("{name}")) {
+			path = "tunedModels/" + path; // the Gemini API updates and deletes tuned models
+		}
+		else if (path.startsWith("{name}")) {
+			path = collection + "/" + path;
+		}
+		path = path.replace("{model}", "models/{model}").replace("{file_search_store_name}", "fileSearchStores/{name}");
+		return "/v1beta/" + path;
 	}
 }

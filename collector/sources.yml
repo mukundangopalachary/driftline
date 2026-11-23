@@ -34,3 +34,24 @@ vendors:
         url: https://raw.githubusercontent.com/openai/openai-openapi/main/openapi.json
         format: json
         poll_interval: 1h
+
+  # Gemini (decisions/0029, research/gemini.md). v1beta only. Google publishes a Discovery document, not OpenAPI,
+  # and Markdown copies of its release notes and deprecations (listed in aistudio.google.com/llms.txt).
+  - vendor: gemini
+    sources:
+      - id: gemini-v1beta
+        kind: openapi_spec
+        api_version: v1beta
+        url: https://generativelanguage.googleapis.com/$discovery/rest?version=v1beta
+        format: discovery
+        poll_interval: 6h
+      - id: gemini-release-notes
+        kind: changelog_markdown
+        url: https://aistudio.google.com/docs/changelog.md
+        format: markdown
+        poll_interval: 6h
+      - id: gemini-deprecations
+        kind: changelog_markdown
+        url: https://aistudio.google.com/docs/deprecations.md
+        format: markdown
+        poll_interval: 12h

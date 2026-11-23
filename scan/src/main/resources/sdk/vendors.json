@@ -1,26 +1,58 @@
 [
   {
     "vendor": "stripe",
-    "modules": ["stripe"],
-    "constructors": ["default", "Stripe"],
+    "modules": [
+      "stripe"
+    ],
+    "constructors": [
+      "default",
+      "Stripe"
+    ],
     "stripPrefix": null,
     "host": "api.stripe.com",
-    "basePath": ""
+    "basePath": "",
+    "modelPattern": null
   },
   {
     "vendor": "openai",
-    "modules": ["openai"],
-    "constructors": ["default", "OpenAI"],
+    "modules": [
+      "openai"
+    ],
+    "constructors": [
+      "default",
+      "OpenAI"
+    ],
     "stripPrefix": null,
     "host": "api.openai.com",
-    "basePath": "/v1"
+    "basePath": "/v1",
+    "modelPattern": null
   },
   {
     "vendor": "github",
-    "modules": ["octokit", "@octokit/rest", "@octokit/core"],
-    "constructors": ["Octokit"],
+    "modules": [
+      "octokit",
+      "@octokit/rest",
+      "@octokit/core"
+    ],
+    "constructors": [
+      "Octokit"
+    ],
     "stripPrefix": "rest",
     "host": "api.github.com",
-    "basePath": ""
+    "basePath": "",
+    "modelPattern": null
+  },
+  {
+    "vendor": "gemini",
+    "modules": [
+      "@google/genai"
+    ],
+    "constructors": [
+      "GoogleGenAI"
+    ],
+    "stripPrefix": null,
+    "host": "generativelanguage.googleapis.com",
+    "basePath": "",
+    "modelPattern": "^(models/)?(gemini|gemma|imagen|veo|lyria|text-embedding|embedding|aqa)-[a-z0-9][a-z0-9.\\-]*$"
   }
 ]

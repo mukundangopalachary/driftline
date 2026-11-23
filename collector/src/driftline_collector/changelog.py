@@ -3,6 +3,11 @@
 An entry is a top-level list item (`- ` or `* ` at the start of a line) with its indented continuation lines,
 under the nearest heading. A section with a heading but no list items is one entry. This fits GitHub's
 `CHANGELOG.md` (`## Version 2026-03-10`, then `- **Title**` items) and most hand-written changelogs.
+
+Markdoc tables (`{% table %}` ... `{% /table %}`, rows of bullet cells separated by `---`), as on Google's Gemini
+deprecations page, give **one entry per row**, so adding a model row does not make the whole section new. The row
+text stays as written (quotes are checked against it); the column names go into the heading for context.
+Markdoc tags in headings (`{% id="..." %}`) are dropped.
 """
 
 import hashlib
@@ -10,6 +15,10 @@ import re
 from dataclasses import dataclass
 
 _HEADING = re.compile(r"^(#{1,6})\s+(.*\S)\s*$")
+_MARKDOC_TAG = re.compile(r"\s*\{%.*?%\}")
+_TABLE_START = re.compile(r"^\s*\{%\s*table\b.*%\}\s*$")
+_TABLE_END = re.compile(r"^\s*\{%\s*/table\s*%\}\s*$")
+_ROW_RULE = re.compile(r"^\s*---+\s*$")
 _ITEM = re.compile(r"^[-*]\s+")
 
 
@@ -50,12 +59,33 @@ def split_entries(markdown: str) -> list[Entry]:
             entries.append(Entry(heading, text))
         section = []
 
-    for line in markdown.splitlines():
+    lines = markdown.splitlines()
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        i += 1
         match = _HEADING.match(line)
         if match:
             close_item()
             close_section()
-            heading, section_has_items = match.group(2), False
+            heading, section_has_items = _MARKDOC_TAG.sub("", match.group(2)).strip(), False
+            continue
+        if _TABLE_START.match(line):
+            close_item()
+            rows: list[list[str]] = [[]]
+            while i < len(lines) and not _TABLE_END.match(lines[i]):
+                if _ROW_RULE.match(lines[i]):
+                    rows.append([])
+                elif lines[i].strip():
+                    rows[-1].append(lines[i])
+                i += 1
+            i += 1  # the closing tag
+            rows = [r for r in rows if r]
+            if len(rows) > 1:
+                columns = ", ".join(c.strip().lstrip("*- ").strip() for c in rows[0])
+                for row in rows[1:]:
+                    entries.append(Entry(f"{heading} (columns: {columns})", "\n".join(row).strip()))
+                section_has_items = True
             continue
         if _ITEM.match(line):
             close_item()

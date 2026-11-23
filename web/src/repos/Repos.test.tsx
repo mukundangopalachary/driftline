@@ -78,6 +78,19 @@ describe('repositories panel', () => {
             column: 9,
             kind: 'sdk',
             symbol: 'stripe.customers.create',
+            model: null,
+          },
+          {
+            vendorSlug: 'gemini',
+            vendorName: 'Google Gemini',
+            httpMethod: null,
+            path: null,
+            file: 'supabase/functions/ai/index.ts',
+            line: 1,
+            column: 52,
+            kind: 'model',
+            symbol: 'gemini-2.5-flash',
+            model: 'gemini-2.5-flash',
           },
         ])
       return undefined
@@ -86,6 +99,7 @@ describe('repositories panel', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Show usage' }))
     expect(await screen.findByText('src/billing.ts:12')).toBeInTheDocument()
     expect(screen.getByText('POST /v1/customers')).toBeInTheDocument()
+    expect(screen.getByText('gemini-2.5-flash')).toBeInTheDocument()
   })
 
   it('after connecting GitHub, lists repositories to add and connects one', async () => {

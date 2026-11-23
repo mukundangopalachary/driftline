@@ -17,7 +17,7 @@ def valid() -> Any:
 
 def test_the_real_sources_file_loads() -> None:
     registry = load_registry(REAL_FILE)
-    assert {v.vendor for v in registry.vendors} == {"github", "stripe", "openai"}
+    assert {v.vendor for v in registry.vendors} == {"github", "stripe", "openai", "gemini"}
     assert all(s.url.startswith("https://") for _, s in registry.all_sources())
 
 

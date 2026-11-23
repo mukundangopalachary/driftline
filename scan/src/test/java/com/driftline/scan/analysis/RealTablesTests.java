@@ -11,7 +11,7 @@ class RealTablesTests {
 	@Test
 	void shippedTablesResolveCommonCalls() {
 		SdkCatalog catalog = SdkCatalog.load("sdk");
-		assertThat(catalog.tables()).extracting(SdkTable::vendor).containsExactlyInAnyOrder("stripe", "openai", "github");
+		assertThat(catalog.tables()).extracting(SdkTable::vendor).containsExactlyInAnyOrder("stripe", "openai", "github", "gemini");
 		var analyzer = new FileAnalyzer(TreeSitterLanguages.fromSystemProperty(), catalog.profiles(), catalog.tables(),
 				Map.of());
 		var withSpec = new FileAnalyzer(TreeSitterLanguages.fromSystemProperty(), catalog.profiles(), catalog.tables(),

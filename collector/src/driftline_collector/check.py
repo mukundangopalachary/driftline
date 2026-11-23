@@ -28,6 +28,7 @@ import yaml
 
 from .changelog import new_entries
 from .changes import SnapshotPair, store_spec_changes
+from .discovery import is_discovery, to_openapi
 from .extract import ChangelogTarget, EntryResult, Extractor, known_endpoints, store_entry_results
 from .fetch import fetch
 from .llm import LlmError
@@ -52,6 +53,11 @@ class CheckOutcome:
 def parse(body: bytes, fmt: str) -> tuple[Any, str | None]:
     """Parse the body in its declared format. Returns (document, None), or (None, why it does not parse)."""
     try:
+        if fmt == "discovery":
+            document = json.loads(body)
+            if not is_discovery(document):
+                return None, "does not parse as discovery: no discoveryVersion and resources"
+            return document, None
         if fmt == "json":
             return json.loads(body), None
         if fmt == "yaml":
@@ -115,6 +121,9 @@ def check_source(
     if source.kind == "openapi_spec" and previous_body is not None:
         try:
             old_document, _ = parse(previous_body, source.format)
+            if source.format == "discovery":
+                # Google Discovery documents are diffed in OpenAPI shape (decisions/0029).
+                old_document, document = to_openapi(old_document), to_openapi(document)
             changes = diff_specs(old_document, document)
         except Exception as exc:  # a bug in the diff must not lose this version: retry next check
             log.exception("source %s: spec diff failed", source.id)

@@ -1,0 +1,139 @@
+{
+  "vendor" : "gemini",
+  "sdk" : "@google/genai",
+  "sdkVersion" : "3.6.1",
+  "methods" : {
+    "authTokens.create" : {
+      "method" : "POST",
+      "path" : "/v1beta/auth_tokens"
+    },
+    "batches.cancel" : {
+      "method" : "POST",
+      "path" : "/v1beta/batches/{name}:cancel"
+    },
+    "batches.create" : {
+      "method" : "POST",
+      "path" : "/v1beta/models/{model}:batchGenerateContent"
+    },
+    "batches.createEmbeddings" : {
+      "method" : "POST",
+      "path" : "/v1beta/models/{model}:asyncBatchEmbedContent"
+    },
+    "batches.delete" : {
+      "method" : "DELETE",
+      "path" : "/v1beta/batches/{name}"
+    },
+    "batches.get" : {
+      "method" : "GET",
+      "path" : "/v1beta/batches/{name}"
+    },
+    "batches.list" : {
+      "method" : "GET",
+      "path" : "/v1beta/batches"
+    },
+    "caches.create" : {
+      "method" : "POST",
+      "path" : "/v1beta/cachedContents"
+    },
+    "caches.delete" : {
+      "method" : "DELETE",
+      "path" : "/v1beta/cachedContents/{name}"
+    },
+    "caches.get" : {
+      "method" : "GET",
+      "path" : "/v1beta/cachedContents/{name}"
+    },
+    "caches.list" : {
+      "method" : "GET",
+      "path" : "/v1beta/cachedContents"
+    },
+    "caches.update" : {
+      "method" : "PATCH",
+      "path" : "/v1beta/cachedContents/{name}"
+    },
+    "fileSearchStores.create" : {
+      "method" : "POST",
+      "path" : "/v1beta/fileSearchStores"
+    },
+    "fileSearchStores.delete" : {
+      "method" : "DELETE",
+      "path" : "/v1beta/fileSearchStores/{name}"
+    },
+    "fileSearchStores.get" : {
+      "method" : "GET",
+      "path" : "/v1beta/fileSearchStores/{name}"
+    },
+    "fileSearchStores.importFile" : {
+      "method" : "POST",
+      "path" : "/v1beta/fileSearchStores/{name}:importFile"
+    },
+    "fileSearchStores.list" : {
+      "method" : "GET",
+      "path" : "/v1beta/fileSearchStores"
+    },
+    "files.delete" : {
+      "method" : "DELETE",
+      "path" : "/v1beta/files/{file}"
+    },
+    "files.get" : {
+      "method" : "GET",
+      "path" : "/v1beta/files/{file}"
+    },
+    "files.list" : {
+      "method" : "GET",
+      "path" : "/v1beta/files"
+    },
+    "files.registerFiles" : {
+      "method" : "POST",
+      "path" : "/v1beta/files:register"
+    },
+    "models.countTokens" : {
+      "method" : "POST",
+      "path" : "/v1beta/models/{model}:countTokens"
+    },
+    "models.delete" : {
+      "method" : "DELETE",
+      "path" : "/v1beta/tunedModels/{name}"
+    },
+    "models.embedContent" : {
+      "method" : "POST",
+      "path" : "/v1beta/models/{model}:batchEmbedContents"
+    },
+    "models.generateContent" : {
+      "method" : "POST",
+      "path" : "/v1beta/models/{model}:generateContent"
+    },
+    "models.generateContentStream" : {
+      "method" : "POST",
+      "path" : "/v1beta/models/{model}:streamGenerateContent"
+    },
+    "models.get" : {
+      "method" : "GET",
+      "path" : "/v1beta/models/{name}"
+    },
+    "models.list" : {
+      "method" : "GET",
+      "path" : "/v1beta/models"
+    },
+    "models.update" : {
+      "method" : "PATCH",
+      "path" : "/v1beta/tunedModels/{name}"
+    },
+    "operations.getVideosOperation" : {
+      "method" : "GET",
+      "path" : "/v1beta/operations/{name}"
+    },
+    "tunings.cancel" : {
+      "method" : "POST",
+      "path" : "/v1beta/tunedModels/{name}:cancel"
+    },
+    "tunings.get" : {
+      "method" : "GET",
+      "path" : "/v1beta/tunedModels/{name}"
+    },
+    "tunings.tuneMldev" : {
+      "method" : "POST",
+      "path" : "/v1beta/tunedModels"
+    }
+  }
+}

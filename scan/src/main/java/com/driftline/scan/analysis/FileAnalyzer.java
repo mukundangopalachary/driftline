@@ -28,6 +28,10 @@ import java.util.Set;
  * {@code fetch('https://api.openai.com/v1/responses', {method: 'POST'})}.</li>
  * </ol>
  *
+ * <li>Model names written as string literals ({@code 'gemini-2.5-flash'}) are recorded for vendors with a model
+ * pattern, but only in files that use that vendor (a client or a vendor URL), so unrelated strings do not count
+ * (decisions/0029).</li>
+ *
  * Calls made through wrapper functions in other files are not followed (the false-negative risk in plan.md).
  */
 public class FileAnalyzer {
@@ -93,6 +97,7 @@ public class FileAnalyzer {
 				nodes.forEach(n -> collectConstructors(n, scope));
 				nodes.forEach(n -> collectBindings(n, scope));
 				nodes.forEach(n -> collectUsage(n, scope));
+				collectModels(nodes, scope);
 				return new ArrayList<>(scope.hits.values());
 			}
 		}
@@ -440,6 +445,33 @@ public class FileAnalyzer {
 			}
 			scope.hit(profile.vendor(), new Endpoint(httpMethodFor(literal), specPath), literal, "url", text);
 			return;
+		}
+	}
+
+	/** Model names as string literals, for vendors this file uses. */
+	private void collectModels(List<Node> nodes, Scope scope) {
+		Set<String> used = new java.util.HashSet<>(scope.constructors.values());
+		scope.hits.values().forEach(h -> used.add(h.vendor()));
+		for (String vendor : used) {
+			VendorProfile profile = profiles.get(vendor);
+			if (profile == null || profile.modelPattern() == null) {
+				continue;
+			}
+			java.util.regex.Pattern pattern = java.util.regex.Pattern.compile(profile.modelPattern());
+			for (Node node : nodes) {
+				if (!node.getType().equals("string") && !node.getType().equals("template_string")) {
+					continue;
+				}
+				String value = stringValue(node);
+				if (value == null || value.contains("${") || !pattern.matcher(value).matches()) {
+					continue;
+				}
+				String model = value.startsWith("models/") ? value.substring("models/".length()) : value;
+				int line = node.getStartPoint().row() + 1;
+				int column = node.getStartPoint().column() + 1;
+				scope.hits.putIfAbsent(line + ":" + column + ":model", new UsageHit(vendor, null, null, scope.file, line,
+						column, "model", model, model));
+			}
 		}
 	}
 

@@ -9,7 +9,7 @@ import yaml
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 SourceKind = Literal["openapi_spec", "changelog_markdown", "changelog_html", "rss"]
-SourceFormat = Literal["json", "yaml", "markdown", "html", "xml"]
+SourceFormat = Literal["json", "yaml", "discovery", "markdown", "html", "xml"]
 
 _INTERVAL = re.compile(r"^(\d+)([mhd])$")
 _UNITS = {"m": "minutes", "h": "hours", "d": "days"}
@@ -43,8 +43,8 @@ class SourceDef(BaseModel):
 
     @model_validator(mode="after")
     def _kind_matches_format(self) -> SourceDef:
-        if self.kind == "openapi_spec" and self.format not in ("json", "yaml"):
-            raise ValueError(f"{self.id}: an openapi_spec must be json or yaml")
+        if self.kind == "openapi_spec" and self.format not in ("json", "yaml", "discovery"):
+            raise ValueError(f"{self.id}: an openapi_spec must be json, yaml or discovery (Google Discovery JSON)")
         return self
 
 

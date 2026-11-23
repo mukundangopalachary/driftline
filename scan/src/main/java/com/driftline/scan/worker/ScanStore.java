@@ -49,8 +49,8 @@ public class ScanStore {
 			jdbc.update("delete from found_usage where scan_id = ?", scanId);
 			List<UsageHit> hits = result.hits().stream().filter(h -> vendorIds.containsKey(h.vendor())).toList();
 			jdbc.batchUpdate("""
-					insert into found_usage (scan_id, vendor_id, http_method, path, file, line, col, kind, symbol)
-					values (?, ?, ?, ?, ?, ?, ?, ?, ?)""", hits, 500, (ps, h) -> {
+					insert into found_usage (scan_id, vendor_id, http_method, path, file, line, col, kind, symbol, model)
+					values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""", hits, 500, (ps, h) -> {
 				ps.setObject(1, scanId);
 				ps.setObject(2, vendorIds.get(h.vendor()));
 				ps.setString(3, h.httpMethod());
@@ -60,6 +60,7 @@ public class ScanStore {
 				ps.setInt(7, h.column());
 				ps.setString(8, h.kind());
 				ps.setString(9, h.symbol().length() > 500 ? h.symbol().substring(0, 500) : h.symbol());
+				ps.setString(10, h.model());
 			});
 			jdbc.update("""
 					update scans set status = 'succeeded', files_scanned = ?, files_skipped = ?, truncated = ?,

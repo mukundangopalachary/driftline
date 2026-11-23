@@ -46,8 +46,13 @@ public final class GenerateSdkTables {
 	}
 
 	static Set<String> specOperations(Path spec) throws Exception {
-		JsonNode paths = JSON.readTree(spec.toFile()).path("paths");
+		JsonNode root = JSON.readTree(spec.toFile());
 		Set<String> operations = new HashSet<>();
+		if (root.has("discoveryVersion")) {
+			discoveryOperations(root.path("resources"), operations); // Google Discovery (decisions/0029)
+			return operations;
+		}
+		JsonNode paths = root.path("paths");
 		for (Map.Entry<String, JsonNode> path : paths.properties()) {
 			for (String method : METHODS) {
 				if (path.getValue().has(method)) {
@@ -56,5 +61,16 @@ public final class GenerateSdkTables {
 			}
 		}
 		return operations;
+	}
+
+	private static void discoveryOperations(JsonNode resources, Set<String> operations) {
+		for (Map.Entry<String, JsonNode> resource : resources.properties()) {
+			for (Map.Entry<String, JsonNode> method : resource.getValue().path("methods").properties()) {
+				JsonNode m = method.getValue();
+				String path = m.has("flatPath") ? m.path("flatPath").asString() : m.path("path").asString();
+				operations.add(m.path("httpMethod").asString() + " /" + path);
+			}
+			discoveryOperations(resource.getValue().path("resources"), operations);
+		}
 	}
 }

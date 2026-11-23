@@ -81,7 +81,7 @@ class ProjectApiTests {
 		Login me = login();
 		mvc.perform(withAuth(get("/api/vendors"), me))
 			.andExpect(status().isOk())
-			.andExpect(jsonPath("$.length()").value(8))
+			.andExpect(jsonPath("$.length()").value(9)) // the 8 seeded in V3, plus Google Gemini (V9, decisions/0029)
 			.andExpect(jsonPath("$[0].name").value("Anthropic"));
 	}
 
