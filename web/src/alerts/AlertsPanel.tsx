@@ -177,7 +177,8 @@ export default function AlertsPanel({ projectId }: { projectId: string }) {
 
       {alerts.data && groups.length === 0 && (
         <p className="mt-2 text-slate-600">
-          No alerts. Changes found from now on show up here: for the APIs declared above, and for what your connected repositories call.
+          No alerts. Changes found from now on show up here: for the APIs declared above, and for
+          what your connected repositories call.
         </p>
       )}
       {groups.length > 0 && (
