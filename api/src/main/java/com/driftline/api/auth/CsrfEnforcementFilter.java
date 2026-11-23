@@ -8,6 +8,9 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.Set;
+import com.driftline.api.config.SecurityConfig;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.security.web.csrf.CsrfTokenRepository;
 import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
@@ -25,6 +28,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
  */
 public class CsrfEnforcementFilter extends OncePerRequestFilter {
 
+	private static final Logger log = LoggerFactory.getLogger(CsrfEnforcementFilter.class);
 	private static final Set<String> SAFE = Set.of("GET", "HEAD", "OPTIONS", "TRACE");
 
 	private final CsrfTokenRepository repository;
@@ -48,6 +52,12 @@ public class CsrfEnforcementFilter extends OncePerRequestFilter {
 		String actual = expected == null ? null : handler.resolveCsrfTokenValue(request, expected);
 		if (actual == null || !MessageDigest.isEqual(actual.getBytes(StandardCharsets.UTF_8),
 				expected.getToken().getBytes(StandardCharsets.UTF_8))) {
+			// Why, without any token values: helps tell a missing header from a stale or duplicate cookie.
+			String reason = expected == null ? "no CSRF cookie" : actual == null ? "no CSRF header" : "header does not match cookie";
+			long cookies = request.getCookies() == null ? 0
+				: java.util.Arrays.stream(request.getCookies()).filter(c -> c.getName().equals(SecurityConfig.CSRF_COOKIE)).count();
+			log.warn("CSRF check failed on {} {}: {} ({} CSRF cookies sent)", request.getMethod(), request.getRequestURI(),
+					reason, cookies);
 			response.sendError(HttpServletResponse.SC_FORBIDDEN);
 			return;
 		}
