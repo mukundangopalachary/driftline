@@ -56,12 +56,16 @@ services:
     environment:
       DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-driftline}
       REDIS_HOST: redis
+      # The API queues scan jobs (decisions/0026).
+      RABBITMQ_HOST: rabbitmq
       # The browser reaches the app through Nginx on host port 8081.
       FRONTEND_URL: http://localhost:8081
     depends_on:
       postgres:
         condition: service_healthy
       redis:
+        condition: service_healthy
+      rabbitmq:
         condition: service_healthy
     healthcheck:
       test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8082 && printf \"GET /actuator/health HTTP/1.0\\r\\n\\r\\n\" >&3 && grep -q UP <&3'"]
