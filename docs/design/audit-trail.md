@@ -1,6 +1,6 @@
 # Audit trail for customer repository access
 
-> Status: **design, not built** (2026-11-24). Stage 5 item "audit trail for access to customer repos" (`plan.md`). Everything here is **Claude's proposal** for the owner to accept or change. Open choices are marked **OPEN**.
+> Status: **accepted** as proposed (`decisions/0033`), not built yet (2026-11-24). Stage 5 item "audit trail for access to customer repos" (`plan.md`). The OPEN markers below were all resolved by taking the proposal.
 
 ## Why
 
