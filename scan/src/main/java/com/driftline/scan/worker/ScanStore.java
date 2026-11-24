@@ -67,6 +67,14 @@ public class ScanStore {
 					update scans set status = 'succeeded', files_scanned = ?, files_skipped = ?, truncated = ?,
 					    finished_at = now(), updated_at = now()
 					where id = ?""", result.filesScanned(), result.filesSkipped(), result.truncated(), scanId);
+			// Same transaction as the result: a scan is never finished without its audit event (decisions/0033).
+			jdbc.update("""
+					insert into audit_events (action, actor_type, project_id, repository_id, repo_owner, repo_name, scan_id,
+					    commit_sha, detail)
+					select 'scan.finished', 'system', r.project_id, r.id, r.owner, r.name, s.id, s.commit_sha,
+					       jsonb_build_object('files_scanned', ?, 'usages', ?, 'attempts', s.attempts)
+					from scans s join repositories r on r.id = s.repository_id where s.id = ?""",
+					result.filesScanned(), hits.size(), scanId);
 			return hits.size();
 		});
 		return stored == null ? 0 : stored;
@@ -91,9 +99,12 @@ public class ScanStore {
 	}
 
 	public void fail(UUID scanId, String error) {
-		jdbc.update("""
-				update scans set status = 'failed', error = left(?, 2000), finished_at = now(), updated_at = now()
-				where id = ?""", error, scanId);
+		tx.executeWithoutResult(status -> {
+			jdbc.update("""
+					update scans set status = 'failed', error = left(?, 2000), finished_at = now(), updated_at = now()
+					where id = ?""", error, scanId);
+			audit(scanId, "scan.failed", "{}");
+		});
 	}
 
 	/**

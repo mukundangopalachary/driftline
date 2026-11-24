@@ -82,8 +82,6 @@ public class ScanWorker {
 		try {
 			RepoScanner.Result result = scan(job);
 			int stored = store.succeed(scanId, result, specs.get().vendorIds());
-			store.audit(scanId, "scan.finished", "{\"files_scanned\":" + result.filesScanned() + ",\"usages\":" + stored
-					+ ",\"attempts\":" + job.attempts() + "}");
 			log.info("scan {} of {}/{}@{}: {} files, {} usages{}", scanId, job.repository().owner(),
 					job.repository().name(), job.commitSha().substring(0, 7), result.filesScanned(), stored,
 					result.truncated() == null ? "" : " (stopped early: " + result.truncated() + ")");
@@ -104,7 +102,6 @@ public class ScanWorker {
 
 	private void fail(UUID scanId, String error) {
 		store.fail(scanId, error);
-		store.audit(scanId, "scan.failed", "{}");
 		rabbit.convertAndSend(QueueConfig.EXCHANGE, QueueConfig.DEAD_KEY, scanId.toString());
 		log.error("scan {} failed for good, sent to {}: {}", scanId, QueueConfig.DEAD, error);
 	}

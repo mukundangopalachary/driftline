@@ -34,6 +34,10 @@ class ScanWorkerTests {
 	@Autowired RabbitTemplate rabbit;
 	@Autowired AmqpAdmin admin;
 	@Autowired RabbitListenerEndpointRegistry listeners;
+	@Autowired VendorSpecs specs;
+	@Autowired com.driftline.scan.analysis.TreeSitterLanguages languages;
+	@Autowired com.driftline.scan.analysis.SdkCatalog catalog;
+	@Autowired ScanProperties props;
 
 	static final String APP = """
 			import Stripe from 'stripe';
@@ -135,6 +139,30 @@ class ScanWorkerTests {
 		// The same commit is not scanned again.
 		var again = jobs.enqueue(repo.id(), sha);
 		assertThat(again).isEqualTo(new ScanStore.Queued(queued.scanId(), false));
+	}
+
+	@Test
+	void aDownloadFromGithubIsAuditedWithItsSize() throws Exception {
+		Repo repo = repo();
+		jdbc.update("update repositories set installation_id = 4242 where id = ?", repo.id());
+		String sha = sha();
+		long[] size = new long[1];
+		// A worker whose archive source stands in for GitHub (it only needs the repository to carry an installation).
+		ArchiveSource github = (repository, commit, target, maxBytes) -> {
+			Map<String, String> files = new LinkedHashMap<>();
+			files.put("acme-" + repo.name() + "-" + commit.substring(0, 7) + "/src/a.ts", APP);
+			Archives.write(target, files);
+			size[0] = java.nio.file.Files.size(target);
+		};
+		ScanWorker worker = new ScanWorker(store, github, specs, languages, catalog, rabbit, props);
+		UUID scan = jdbc.queryForObject("insert into scans (repository_id, commit_sha) values (?, ?) returning id",
+				UUID.class, repo.id(), sha);
+		worker.process(scan);
+		assertThat(status(scan)).isEqualTo("succeeded:1");
+		assertThat(jdbc.queryForList("select action from audit_events where scan_id = ? order by created_at, id",
+				String.class, scan)).containsExactly("archive.downloaded", "scan.finished");
+		assertThat(jdbc.queryForObject("select (detail->>'bytes')::bigint from audit_events where scan_id = ? and action = 'archive.downloaded'",
+				Long.class, scan)).isEqualTo(size[0]);
 	}
 
 	@Test
