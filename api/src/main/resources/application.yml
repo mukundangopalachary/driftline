@@ -66,6 +66,7 @@ driftline:
     secure: ${COOKIE_SECURE:true}
   rate-limit:
     requests-per-minute: 300
+    auth-requests-per-minute: 30
   limits:
     # Per user. Decisions/0016.
     max-projects-per-user: 3

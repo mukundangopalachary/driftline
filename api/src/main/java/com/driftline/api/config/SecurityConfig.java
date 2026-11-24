@@ -91,6 +91,8 @@ public class SecurityConfig {
 			// The request cache saves denied requests in a session so it can replay them after a form login.
 			// We never replay (the success handler redirects to the frontend), so it would only create sessions.
 			.requestCache(cache -> cache.disable())
+			.addFilterBefore(new com.driftline.api.auth.AuthRateLimitFilter(redis, props.rateLimit().authRequestsPerMinute()),
+				org.springframework.security.web.csrf.CsrfFilter.class)
 			.addFilterAfter(new CsrfCookieFilter(), BasicAuthenticationFilter.class)
 			// Spring skips its CSRF check for cookie-authenticated requests. This filter closes that gap.
 			.addFilterBefore(new CsrfEnforcementFilter(csrfRepository, GITHUB_WEBHOOK), BearerTokenAuthenticationFilter.class)

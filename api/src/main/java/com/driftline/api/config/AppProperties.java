@@ -32,7 +32,8 @@ public record AppProperties(
 	public record Cookie(boolean secure) {
 	}
 
-	public record RateLimit(@Positive int requestsPerMinute) {
+	/** {@code requestsPerMinute}: per signed-in user. {@code authRequestsPerMinute}: per client IP on the auth endpoints. */
+	public record RateLimit(@Positive int requestsPerMinute, @Positive int authRequestsPerMinute) {
 	}
 
 	public record Limits(@Positive int maxProjectsPerUser) {
