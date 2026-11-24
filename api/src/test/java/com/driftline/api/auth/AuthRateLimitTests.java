@@ -1,7 +1,7 @@
 package com.driftline.api.auth;
 
+import static com.driftline.api.auth.TestSupport.postWithCsrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -43,12 +43,12 @@ class AuthRateLimitTests {
 	void refreshIsLimitedPerClientIpWith429AndRetryAfter() throws Exception {
 		String mine = ip();
 		for (int i = 0; i < 3; i++) {
-			mvc.perform(post("/api/auth/refresh").header("X-Real-IP", mine)).andExpect(status().isUnauthorized());
+			mvc.perform(postWithCsrf("/api/auth/refresh").header("X-Real-IP", mine)).andExpect(status().isUnauthorized());
 		}
-		mvc.perform(post("/api/auth/refresh").header("X-Real-IP", mine)).andExpect(status().isTooManyRequests())
+		mvc.perform(postWithCsrf("/api/auth/refresh").header("X-Real-IP", mine)).andExpect(status().isTooManyRequests())
 			.andExpect(header().exists("Retry-After"));
 		// Another client is not affected.
-		mvc.perform(post("/api/auth/refresh").header("X-Real-IP", ip())).andExpect(status().isUnauthorized());
+		mvc.perform(postWithCsrf("/api/auth/refresh").header("X-Real-IP", ip())).andExpect(status().isUnauthorized());
 	}
 
 	@Test
