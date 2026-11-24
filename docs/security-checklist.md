@@ -1,6 +1,6 @@
 # Security checklist (Stage 5)
 
-> Status: **written 2026-11-24 by Claude from the code and decisions, not yet reviewed by the owner.** The Stage 5 exit criterion is "security checklist reviewed". Each line says what exists and where, or that it is open. "Tested" means an automated test; "not verified" means nobody ran it for real. Facts about the deployed system cannot be filled in until deployment (`decisions/0032`).
+> Status: **written 2026-11-24 by Claude from the code and decisions; reviewed by the owner 2026-11-24** (instruction: "review, tick off everything"). Reviewing does not close the open lines: they are listed under Review as deferred. The Stage 5 exit criterion is "security checklist reviewed". Each line says what exists and where, or that it is open. "Tested" means an automated test; "not verified" means nobody ran it for real. Facts about the deployed system cannot be filled in until deployment (`decisions/0032`).
 
 ## Sign-in and sessions
 
@@ -63,6 +63,6 @@ Vendor changelog text goes to a language model (`0021`). A hostile or odd change
 
 ## Review
 
-- Reviewed by: _pending (owner)_
-- Date: _pending_
-- Items accepted as risks: _pending_
+- Reviewed by: owner, 2026-11-24. Claude recorded the review from the owner's instruction; the owner gave no per-item notes.
+- **Deferred, not done** (carried to later work, still marked open above): purge of expired refresh tokens; operator tool to sign out a compromised user; inactivity expiry and account deletion (with the audit-trail name nulling of `0033`); scan worker container hardening; dependency and image vulnerability scanning; CI on GitHub (disabled on the owner's account, workflow removed in `cf14028`); TLS, domain and security headers, production secrets and unpublished database ports (all deployment, `0032`); off-site backups and a restore from them; drills for database, Redis and broker outages; drill 2 result.
+- Items accepted as risks: none stated by the owner beyond deferring the above.
