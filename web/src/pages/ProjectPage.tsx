@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router'
 import { z } from 'zod'
 import AlertSettingsPanel from '../alerts/AlertSettingsPanel.tsx'
 import AlertsPanel from '../alerts/AlertsPanel.tsx'
+import SetupChecklist from '../onboarding/SetupChecklist.tsx'
 import ReposPanel from '../repos/ReposPanel.tsx'
 import {
   ApiError,
@@ -140,7 +141,7 @@ export default function ProjectPage() {
       </form>
 
       {usage.data?.length === 0 && <p className="mt-6 text-slate-600">Nothing declared yet.</p>}
-      <ul className="mt-6 divide-y divide-slate-200 rounded border border-slate-200">
+      <ul aria-label="Declared usage" className="mt-6 divide-y divide-slate-200 rounded border border-slate-200">
         {usage.data?.map((u) => (
           <li key={u.id} className="flex items-center justify-between px-4 py-3">
             <span>
@@ -160,6 +161,7 @@ export default function ProjectPage() {
         ))}
       </ul>
 
+      <SetupChecklist projectId={projectId} declaredCount={usage.data?.length ?? 0} />
       <ReposPanel projectId={projectId} />
       <AlertsPanel projectId={projectId} />
       <AlertSettingsPanel projectId={projectId} usage={usage.data ?? []} />

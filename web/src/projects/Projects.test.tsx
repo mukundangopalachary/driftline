@@ -145,7 +145,7 @@ describe('declare dependencies', () => {
     await userEvent.type(screen.getByLabelText('API version'), '2024-06-20')
     await userEvent.click(screen.getByRole('button', { name: 'Declare' }))
 
-    const list = await screen.findByRole('list')
+    const list = await screen.findByRole('list', { name: 'Declared usage' })
     expect(within(list).getByText('Stripe')).toBeInTheDocument()
     expect(within(list).getByText('2024-06-20')).toBeInTheDocument()
     const post = fetchMock.mock.calls.find((c) => c[1]?.method === 'POST')
