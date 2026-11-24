@@ -39,9 +39,12 @@ public class GithubInstallService {
 	private final UserRepository users;
 	private final ProjectService projects;
 	private final AppProperties props;
+	private final com.driftline.api.audit.AuditService audit;
 
 	public GithubInstallService(GithubAppClient github, StringRedisTemplate redis, JdbcTemplate jdbc,
-			UserRepository users, ProjectService projects, AppProperties props) {
+			UserRepository users, ProjectService projects, AppProperties props,
+			com.driftline.api.audit.AuditService audit) {
+		this.audit = audit;
 		this.github = github;
 		this.redis = redis;
 		this.jdbc = jdbc;
@@ -91,6 +94,9 @@ public class GithubInstallService {
 				on conflict (installation_id) do update set user_id = excluded.user_id,
 				    account_login = excluded.account_login, updated_at = now()""",
 				installationId, userId, installation.accountId(), installation.accountLogin());
+		audit.user("installation.linked", userId,
+				new com.driftline.api.audit.AuditService.Target(projectId, null, null, null), null, null,
+				java.util.Map.of("installation_id", installationId));
 		return new Completed(projectId, installationId, installation.accountLogin());
 	}
 }

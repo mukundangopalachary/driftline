@@ -2,9 +2,12 @@ package com.driftline.api.github;
 
 import com.driftline.api.project.ProjectService;
 import java.time.Instant;
+import com.driftline.api.audit.AuditService;
+import org.springframework.transaction.annotation.Transactional;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import org.slf4j.Logger;
@@ -46,7 +49,11 @@ public class RepositoryService {
 	private final ProjectService projects;
 	private final ScanQueue queue;
 
-	public RepositoryService(JdbcTemplate jdbc, GithubAppClient github, ProjectService projects, ScanQueue queue) {
+	private final AuditService audit;
+
+	public RepositoryService(JdbcTemplate jdbc, GithubAppClient github, ProjectService projects, ScanQueue queue,
+			AuditService audit) {
+		this.audit = audit;
 		this.jdbc = jdbc;
 		this.github = github;
 		this.projects = projects;
@@ -85,7 +92,10 @@ public class RepositoryService {
 					if (inserted.isEmpty()) {
 						throw new ResponseStatusException(HttpStatus.CONFLICT, "Already connected");
 					}
-					scanHead(inserted.get(0), installation, repo.owner(), repo.name(), repo.defaultBranch(), false);
+					AuditService.Target target = new AuditService.Target(projectId, inserted.get(0), repo.owner(), repo.name());
+					audit.user("repository.connected", userId, target, null, null, Map.of("installation_id", installation));
+					scanHead(inserted.get(0), installation, repo.owner(), repo.name(), repo.defaultBranch(), false,
+							userId, target);
 					return get(projectId, inserted.get(0));
 				}
 			}
@@ -127,11 +137,16 @@ public class RepositoryService {
 		return rows.isEmpty() ? null : rows.get(0);
 	}
 
+	@Transactional
 	public void remove(UUID userId, UUID projectId, UUID repositoryId) {
 		projects.get(userId, projectId);
-		if (jdbc.update("delete from repositories where id = ? and project_id = ?", repositoryId, projectId) == 0) {
+		List<String[]> names = jdbc.query("select owner, name from repositories where id = ? and project_id = ?",
+				(rs, i) -> new String[] { rs.getString(1), rs.getString(2) }, repositoryId, projectId);
+		if (names.isEmpty() || jdbc.update("delete from repositories where id = ? and project_id = ?", repositoryId, projectId) == 0) {
 			throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Repository not found");
 		}
+		audit.user("repository.disconnected", userId,
+				new AuditService.Target(projectId, repositoryId, names.get(0)[0], names.get(0)[1]), null, null, Map.of());
 	}
 
 	/** Scan the default branch's current commit now, even if it was scanned before (decisions/0026, option B). */
@@ -146,22 +161,27 @@ public class RepositoryService {
 			throw new ResponseStatusException(HttpStatus.CONFLICT,
 					"Driftline's GitHub App no longer has access. Connect GitHub again from this project.");
 		}
-		return scanHead(repositoryId, installation.get(0), repo.owner(), repo.name(), repo.defaultBranch(), true);
+		return scanHead(repositoryId, installation.get(0), repo.owner(), repo.name(), repo.defaultBranch(), true,
+				userId, new AuditService.Target(projectId, repositoryId, repo.owner(), repo.name()));
 	}
 
 	private ScanQueue.Queued scanHead(UUID repositoryId, long installation, String owner, String name, String branch,
-			boolean rescan) {
+			boolean rescan, UUID userId, AuditService.Target target) {
 		String sha = github.headSha(installation, owner, name, branch);
 		if (sha == null || !sha.matches("[0-9a-f]{40}")) {
 			throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "GitHub did not return a commit for " + branch);
 		}
-		return queue.enqueue(repositoryId, sha, rescan);
+		ScanQueue.Queued queued = queue.enqueue(repositoryId, sha, rescan);
+		audit.user("scan.requested", userId, target, queued.scanId(), sha,
+				Map.of("trigger", rescan ? "rescan" : "connect", "rescan", rescan));
+		return queued;
 	}
 
 	/** Usage found by the newest successful scan. */
 	public List<Usage> usage(UUID userId, UUID projectId, UUID repositoryId) {
 		projects.get(userId, projectId);
-		get(projectId, repositoryId);
+		ConnectedRepo repo = get(projectId, repositoryId);
+		audit.usageViewed(userId, new AuditService.Target(projectId, repositoryId, repo.owner(), repo.name()));
 		return jdbc.query("""
 				select v.slug, v.name, f.http_method, f.path, f.file, f.line, f.col, f.kind, f.symbol, f.model, f.snippet
 				from found_usage f
@@ -173,6 +193,13 @@ public class RepositoryService {
 				(rs, i) -> new Usage(rs.getString(1), rs.getString(2), rs.getString(3), rs.getString(4), rs.getString(5),
 						rs.getInt(6), rs.getInt(7), rs.getString(8), rs.getString(9), rs.getString(10), rs.getString(11)),
 				repositoryId, MAX_USAGE_ROWS);
+	}
+
+	/** The repository's access history, newest first (decisions/0033). */
+	public List<AuditService.Event> activity(UUID userId, UUID projectId, UUID repositoryId) {
+		projects.get(userId, projectId);
+		get(projectId, repositoryId);
+		return audit.forRepository(repositoryId, 100);
 	}
 
 	// ---- webhooks ------------------------------------------------------------------------------------------------
@@ -194,8 +221,12 @@ public class RepositoryService {
 		for (UUID repo : repos) {
 			jdbc.update("update repositories set default_branch = ?, updated_at = now() where id = ?", defaultBranch,
 					repo);
-			if (queue.enqueue(repo, after).created()) {
+			ScanQueue.Queued q = queue.enqueue(repo, after);
+			if (q.created()) {
 				queued++;
+				UUID project = jdbc.queryForObject("select project_id from repositories where id = ?", UUID.class, repo);
+				audit.record("scan.requested", "github", null, new AuditService.Target(project, repo, owner, name),
+						q.scanId(), after, Map.of("trigger", "push", "ref", ref.length() > 100 ? ref.substring(0, 100) : ref));
 			}
 		}
 		if (queued > 0) {
@@ -205,7 +236,9 @@ public class RepositoryService {
 	}
 
 	/** The app was uninstalled: forget the installation. Repositories stay, marked as without access. */
+	@Transactional
 	public void onUninstall(long installationId) {
+		audit.record("installation.removed", "github", null, null, null, null, Map.of("installation_id", installationId));
 		jdbc.update("delete from github_installations where installation_id = ?", installationId);
 	}
 }

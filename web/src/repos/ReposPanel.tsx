@@ -11,6 +11,7 @@ import {
   useRemoveRepository,
   useRepositories,
   useRescan,
+  useActivity,
   useUsage,
 } from './api.ts'
 
@@ -85,8 +86,45 @@ function UsageList({ projectId, repo }: { projectId: string; repo: ConnectedRepo
   )
 }
 
+const ACTION_LABEL: Record<string, string> = {
+  'installation.linked': 'GitHub connected',
+  'installation.removed': 'GitHub app uninstalled',
+  'repository.connected': 'Repository connected',
+  'repository.disconnected': 'Repository removed',
+  'scan.requested': 'Scan requested',
+  'archive.downloaded': 'Code downloaded from GitHub',
+  'scan.finished': 'Scan finished',
+  'scan.failed': 'Scan failed',
+  'usage.viewed': 'Code snippets viewed',
+  'scan_data.purged': 'Old scan data deleted',
+}
+const ACTOR_LABEL = { user: 'you', system: 'Driftline', github: 'GitHub' } as const
+
+function ActivityList({ projectId, repo }: { projectId: string; repo: ConnectedRepo }) {
+  const activity = useActivity(projectId, repo.id, true)
+  if (activity.isPending) return <p className="text-sm text-slate-600">Loading…</p>
+  if (!activity.data?.length) return <p className="text-sm text-slate-600">No activity yet.</p>
+  return (
+    <ul className="mt-2 space-y-1 text-sm" aria-label={`Activity for ${repo.owner}/${repo.name}`}>
+      {activity.data.map((e, i) => (
+        <li key={`${e.at}:${i}`} className="flex flex-wrap gap-x-3">
+          <time className="text-slate-500" dateTime={e.at}>
+            {new Date(e.at).toLocaleString()}
+          </time>
+          <span>{ACTION_LABEL[e.action] ?? e.action}</span>
+          <span className="text-slate-500">by {ACTOR_LABEL[e.actorType]}</span>
+          {e.commitSha && (
+            <span className="font-mono text-xs text-slate-500">{e.commitSha.slice(0, 7)}</span>
+          )}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 function RepoRow({ projectId, repo }: { projectId: string; repo: ConnectedRepo }) {
   const [open, setOpen] = useState(false)
+  const [showActivity, setShowActivity] = useState(false)
   const rescan = useRescan(projectId)
   const remove = useRemoveRepository(projectId)
   const scan = repo.lastScan
@@ -113,6 +151,9 @@ function RepoRow({ projectId, repo }: { projectId: string; repo: ConnectedRepo }
               {open ? 'Hide' : 'Show'} usage
             </button>
           )}
+          <button type="button" onClick={() => setShowActivity(!showActivity)} className="hover:underline">
+            {showActivity ? 'Hide' : 'Show'} activity
+          </button>
           <button
             type="button"
             aria-label={`Scan ${label} now`}
@@ -142,6 +183,7 @@ function RepoRow({ projectId, repo }: { projectId: string; repo: ConnectedRepo }
         </p>
       )}
       {open && <UsageList projectId={projectId} repo={repo} />}
+      {showActivity && <ActivityList projectId={projectId} repo={repo} />}
     </li>
   )
 }

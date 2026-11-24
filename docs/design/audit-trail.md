@@ -1,6 +1,6 @@
 # Audit trail for customer repository access
 
-> Status: **accepted** as proposed (`decisions/0033`), not built yet (2026-11-24). Stage 5 item "audit trail for access to customer repos" (`plan.md`). The OPEN markers below were all resolved by taking the proposal.
+> Status: **accepted** as proposed (`decisions/0033`), built 2026-11-24, see the end of `decisions/0033` for gaps. Stage 5 item "audit trail for access to customer repos" (`plan.md`). The OPEN markers below were all resolved by taking the proposal.
 
 ## Why
 

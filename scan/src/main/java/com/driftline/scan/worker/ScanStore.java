@@ -72,6 +72,18 @@ public class ScanStore {
 		return stored == null ? 0 : stored;
 	}
 
+	/**
+	 * Writes an audit event for this scan (decisions/0033, table audit_events). {@code detail} is a JSON object
+	 * built by the caller from numbers and fixed words only, never from repository content or error text.
+	 */
+	public void audit(UUID scanId, String action, String detailJson) {
+		jdbc.update("""
+				insert into audit_events (action, actor_type, project_id, repository_id, repo_owner, repo_name, scan_id,
+				    commit_sha, detail)
+				select ?, 'system', r.project_id, r.id, r.owner, r.name, s.id, s.commit_sha, ?::jsonb
+				from scans s join repositories r on r.id = s.repository_id where s.id = ?""", action, detailJson, scanId);
+	}
+
 	/** Back to queued for a retry, keeping the error for the record. */
 	public void retrying(UUID scanId, String error) {
 		jdbc.update("update scans set status = 'queued', error = left(?, 2000), updated_at = now() where id = ?",

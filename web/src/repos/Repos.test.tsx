@@ -107,6 +107,22 @@ describe('repositories panel', () => {
     expect(screen.getByText(/sk_live_\[masked\]/)).toBeInTheDocument()
   })
 
+  it('shows who accessed the repository and when', async () => {
+    renderAt('/projects/p1', (url) => {
+      if (url === '/api/github/status') return json({ configured: true })
+      if (url === '/api/projects/p1/repositories') return json([scanned])
+      if (url === '/api/projects/p1/repositories/r1/activity')
+        return json([
+          { at: '2026-11-24T05:00:00Z', action: 'archive.downloaded', actorType: 'system', commitSha: 'a'.repeat(40) },
+          { at: '2026-11-24T04:59:00Z', action: 'scan.requested', actorType: 'github', commitSha: 'a'.repeat(40) },
+        ])
+      return undefined
+    })
+    await userEvent.click(await screen.findByRole('button', { name: 'Show activity' }))
+    expect(await screen.findByText('Code downloaded from GitHub')).toBeInTheDocument()
+    expect(screen.getByText('by GitHub')).toBeInTheDocument()
+  })
+
   it('after connecting GitHub, lists repositories to add and connects one', async () => {
     let connected: unknown = null
     renderAt('/projects/p1?github=connected', (url, init) => {

@@ -82,6 +82,8 @@ public class ScanWorker {
 		try {
 			RepoScanner.Result result = scan(job);
 			int stored = store.succeed(scanId, result, specs.get().vendorIds());
+			store.audit(scanId, "scan.finished", "{\"files_scanned\":" + result.filesScanned() + ",\"usages\":" + stored
+					+ ",\"attempts\":" + job.attempts() + "}");
 			log.info("scan {} of {}/{}@{}: {} files, {} usages{}", scanId, job.repository().owner(),
 					job.repository().name(), job.commitSha().substring(0, 7), result.filesScanned(), stored,
 					result.truncated() == null ? "" : " (stopped early: " + result.truncated() + ")");
@@ -102,6 +104,7 @@ public class ScanWorker {
 
 	private void fail(UUID scanId, String error) {
 		store.fail(scanId, error);
+		store.audit(scanId, "scan.failed", "{}");
 		rabbit.convertAndSend(QueueConfig.EXCHANGE, QueueConfig.DEAD_KEY, scanId.toString());
 		log.error("scan {} failed for good, sent to {}: {}", scanId, QueueConfig.DEAD, error);
 	}
@@ -112,6 +115,9 @@ public class ScanWorker {
 		try {
 			Path archive = work.resolve("source.tar.gz");
 			archives.fetch(job.repository(), job.commitSha(), archive, props.maxArchiveBytes());
+			if (job.repository().installationId() != null) { // a download from GitHub, not a local test archive
+				store.audit(job.scanId(), "archive.downloaded", "{\"bytes\":" + Files.size(archive) + "}");
+			}
 			RepoScanner.Limits limits = new RepoScanner.Limits(props.maxFiles(), RepoScanner.Limits.DEFAULT.maxFileBytes(),
 					props.maxTime());
 			ArchiveExtractor.Result unpacked = ArchiveExtractor.extract(archive, work.resolve("src"),

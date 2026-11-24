@@ -2,6 +2,7 @@ package com.driftline.api.github;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.hasSize;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
@@ -203,6 +204,32 @@ class GithubTests {
 
 		mvc.perform(as(o, post("/api/projects/" + o.projectId() + "/repositories"))
 				.contentType(MediaType.APPLICATION_JSON).content("{\"owner\": \"someone\", \"name\": \"private\"}"))
+			.andExpect(status().isNotFound());
+	}
+
+	@Test
+	void accessToARepositoryLeavesAnAuditTrailThatOutlivesTheRepository() throws Exception {
+		long installation = installationId();
+		Owner o = connected(installation, new FakeGithub.Repo("octo", "shop", "main", sha(7)));
+		String base = "/api/projects/" + o.projectId() + "/repositories";
+		String body = mvc.perform(as(o, post(base)).contentType(MediaType.APPLICATION_JSON)
+				.content("{\"owner\": \"octo\", \"name\": \"shop\"}")).andExpect(status().isCreated())
+			.andReturn().getResponse().getContentAsString();
+		String repoId = JsonPath.read(body, "$.id");
+		mvc.perform(as(o, get(base + "/" + repoId + "/usage"))).andExpect(status().isOk());
+		mvc.perform(as(o, get(base + "/" + repoId + "/usage"))).andExpect(status().isOk());
+		mvc.perform(as(o, get(base + "/" + repoId + "/activity"))).andExpect(status().isOk())
+			.andExpect(jsonPath("$[?(@.action == 'usage.viewed')]", hasSize(1)))
+			.andExpect(jsonPath("$[?(@.action == 'repository.connected')]", hasSize(1)))
+			.andExpect(jsonPath("$[?(@.action == 'scan.requested')]", hasSize(1)));
+		mvc.perform(as(o, delete(base + "/" + repoId))).andExpect(status().isNoContent());
+		List<String> actions = jdbc.queryForList(
+				"select action from audit_events where repository_id = ?::uuid and repo_owner = 'octo' and repo_name = 'shop' order by created_at, id",
+				String.class, repoId);
+		assertThat(actions).containsExactly("repository.connected", "scan.requested", "usage.viewed",
+				"repository.disconnected");
+		Owner stranger = owner();
+		mvc.perform(as(stranger, get("/api/projects/" + o.projectId() + "/repositories/" + repoId + "/activity")))
 			.andExpect(status().isNotFound());
 	}
 

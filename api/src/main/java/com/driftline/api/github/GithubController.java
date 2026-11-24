@@ -111,4 +111,10 @@ public class GithubController {
 			@PathVariable UUID repositoryId) {
 		return repositories.usage(me(authentication), projectId, repositoryId);
 	}
+
+	@GetMapping("/api/projects/{projectId}/repositories/{repositoryId}/activity")
+	public List<com.driftline.api.audit.AuditService.Event> activity(Authentication authentication,
+			@PathVariable UUID projectId, @PathVariable UUID repositoryId) {
+		return repositories.activity(me(authentication), projectId, repositoryId);
+	}
 }

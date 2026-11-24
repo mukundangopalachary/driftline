@@ -126,6 +126,12 @@ class ScanWorkerTests {
 				"stripe POST /v1/subscriptions/{subscription_exposed_id} src/billing.ts:6 sdk",
 				"openai POST /responses src/billing.ts:7 sdk");
 
+		// decisions/0033: the finished scan is in the audit trail, with counts only. A local archive is no GitHub access.
+		assertThat(jdbc.queryForList("select action from audit_events where scan_id = ? order by created_at", String.class,
+				queued.scanId())).containsExactly("scan.finished");
+		assertThat(jdbc.queryForObject("select detail->>'usages' from audit_events where scan_id = ?", String.class,
+				queued.scanId())).isEqualTo("2");
+
 		// The same commit is not scanned again.
 		var again = jobs.enqueue(repo.id(), sha);
 		assertThat(again).isEqualTo(new ScanStore.Queued(queued.scanId(), false));
@@ -141,6 +147,8 @@ class ScanWorkerTests {
 		assertThat(awaitFinished(queued.scanId())).isEqualTo("failed:4");
 		assertThat(jdbc.queryForObject("select error from scans where id = ?", String.class, queued.scanId()))
 			.startsWith("NoSuchFileException");
+		assertThat(jdbc.queryForList("select action from audit_events where scan_id = ?", String.class, queued.scanId()))
+			.containsExactly("scan.failed");
 		Instant until = Instant.now().plusSeconds(5);
 		while (deadCount() == deadBefore && Instant.now().isBefore(until)) {
 			Thread.sleep(50);

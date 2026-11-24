@@ -75,6 +75,21 @@ export const useAvailableRepositories = (projectId: string, enabled: boolean) =>
     enabled,
   })
 
+export type AuditEvent = {
+  at: string
+  action: string
+  actorType: 'user' | 'system' | 'github'
+  commitSha: string | null
+}
+
+export const useActivity = (projectId: string, repoId: string, enabled: boolean) =>
+  useQuery({
+    queryKey: [...reposKey(projectId), repoId, 'activity'],
+    queryFn: () =>
+      request<AuditEvent[]>(`/api/projects/${projectId}/repositories/${repoId}/activity`),
+    enabled,
+  })
+
 export const useUsage = (projectId: string, repoId: string, enabled: boolean) =>
   useQuery({
     queryKey: [...reposKey(projectId), repoId, 'usage'],
