@@ -34,6 +34,25 @@ function UserMenu() {
   )
 }
 
+/** Signed-in users get their own pages; visitors get the public ones. */
+function PrimaryLinks() {
+  const { data: user } = useCurrentUser()
+  const links = user
+    ? [
+        ['/', 'Home'],
+        ['/projects', 'Projects'],
+      ]
+    : [
+        ['/how-it-works', 'How it works'],
+        ['/about', 'About'],
+      ]
+  return links.map(([to, label]) => (
+    <Link key={to} to={to} className="hidden text-sm text-quiet hover:text-ink sm:inline">
+      {label}
+    </Link>
+  ))
+}
+
 /** Pages that need a signed-in user. Signed-out visitors go to the login page. */
 function RequireLogin() {
   const { data: user, isPending } = useCurrentUser()
@@ -50,12 +69,7 @@ export default function App() {
             <Link to="/" className="text-lg font-extrabold tracking-tight">
               Driftline
             </Link>
-            <Link to="/how-it-works" className="hidden text-sm text-quiet hover:text-ink sm:inline">
-              How it works
-            </Link>
-            <Link to="/about" className="hidden text-sm text-quiet hover:text-ink sm:inline">
-              About
-            </Link>
+            <PrimaryLinks />
           </div>
           <UserMenu />
         </nav>

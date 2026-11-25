@@ -31,6 +31,17 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
+const emptyHome = {
+  plan: 'free',
+  perEndpoint: false,
+  openAlerts: 0,
+  inCode: 0,
+  inTraffic: 0,
+  due: [],
+  feed: [],
+  projects: [],
+}
+
 describe('App, signed out', () => {
   // Every API call is 401, including the refresh attempt.
   const signedOut = () =>
@@ -71,7 +82,7 @@ describe('App, signed in', () => {
   it('shows the user and signs out', async () => {
     fetchMock.mockImplementation(async (input) => {
       if (String(input) === '/api/auth/me') return json(me)
-      if (String(input) === '/api/projects') return json([])
+      if (String(input) === '/api/home') return json(emptyHome)
       return new Response(null, { status: 204 }) // logout
     })
     renderApp('/')
@@ -85,11 +96,11 @@ describe('App, signed in', () => {
 
   it('sends a signed-in user away from the login page', async () => {
     fetchMock.mockImplementation(async (input) =>
-      String(input) === '/api/projects' ? json([]) : json(me),
+      String(input) === '/api/home' ? json(emptyHome) : json(me),
     )
     renderApp('/login')
 
-    expect(await screen.findByRole('heading', { name: 'Projects' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: /Welcome/ })).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'Sign in with GitHub' })).not.toBeInTheDocument()
   })
 })

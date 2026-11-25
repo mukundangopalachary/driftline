@@ -1,12 +1,14 @@
-import { Link, Navigate } from 'react-router'
+import { Link } from 'react-router'
 import { useCurrentUser } from '../auth/useAuth.ts'
 import ExampleAlert from '../marketing/ExampleAlert.tsx'
+import DashboardPage from './DashboardPage.tsx'
 
 const VENDORS = ['Stripe', 'OpenAI', 'GitHub', 'Gemini']
 
 export default function HomePage() {
   const { data: user } = useCurrentUser()
-  if (user) return <Navigate to="/projects" replace />
+  // Signed in: the home page is the user's own feed. Signed out: the public landing page.
+  if (user) return <DashboardPage />
   return (
     <div className="space-y-24 pb-8">
       <section className="grid items-center gap-10 pt-4 md:grid-cols-[1.1fr_1fr]">

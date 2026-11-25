@@ -168,4 +168,42 @@ class AlertApiTests {
 			.andExpect(jsonPath("$.groups[0].muted").value(true));
 		mvc.perform(as(o, delete(path))).andExpect(jsonPath("$.mutedVendorIds", hasSize(0)));
 	}
+
+	// ---- home (all projects) ----
+
+	@Test
+	void homeCollectsAlertsAcrossProjectsAndHidesMutedOnes() throws Exception {
+		Owner o = withStripeChanges("free");
+		// A second project of the same user, watching GitHub.
+		UUID second = jdbc.queryForObject("insert into projects (user_id, name) values (?, 'second') returning id",
+				UUID.class, o.userId());
+		declare(jdbc, second, "github", null, DECLARED);
+		change(jdbc, "github", null, "deprecation", "medium", "accepted", java.time.LocalDate.now().plusDays(10), LATER);
+		matcher.matchAll();
+
+		mvc.perform(as(o, get("/api/home"))).andExpect(status().isOk())
+			.andExpect(jsonPath("$.plan").value("free"))
+			.andExpect(jsonPath("$.projects", hasSize(2)))
+			.andExpect(jsonPath("$.feed[?(@.projectName == 'second')]", hasSize(1)))
+			.andExpect(jsonPath("$.feed[?(@.projectName == 'shop')]").isNotEmpty())
+			.andExpect(jsonPath("$.due", hasSize(1)))
+			.andExpect(jsonPath("$.due[0].group.vendorName").value("GitHub"))
+			// Free users get groups, not per-endpoint items.
+			.andExpect(jsonPath("$.feed[0].group.items", hasSize(0)));
+
+		jdbc.update("insert into vendor_mutes (project_id, vendor_id) values (?, ?)", second, vendor(jdbc, "github"));
+		mvc.perform(as(o, get("/api/home"))).andExpect(status().isOk())
+			.andExpect(jsonPath("$.feed[?(@.projectName == 'second')]", hasSize(0)))
+			.andExpect(jsonPath("$.due", hasSize(0)));
+	}
+
+	@Test
+	void homeShowsNothingFromOtherUsersAndNeedsASignIn() throws Exception {
+		Owner mine = owner(jdbc, "free");
+		withStripeChanges("free");
+		mvc.perform(as(mine, get("/api/home"))).andExpect(status().isOk())
+			.andExpect(jsonPath("$.openAlerts").value(0))
+			.andExpect(jsonPath("$.feed", hasSize(0)));
+		mvc.perform(get("/api/home")).andExpect(status().isUnauthorized());
+	}
 }
