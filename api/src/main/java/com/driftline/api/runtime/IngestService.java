@@ -30,7 +30,8 @@ public class IngestService {
 	static final Duration MAX_FUTURE = Duration.ofMinutes(5);
 	static final Set<String> METHODS = Set.of("GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS");
 	static final Set<String> STATUS_CLASSES = Set.of("1xx", "2xx", "3xx", "4xx", "5xx", "other", "error");
-	private static final Pattern VERSION_SEGMENT = Pattern.compile("v\\d{1,3}");
+	private static final Pattern VERSION_SEGMENT = Pattern.compile("v\\d{1,3}(alpha|beta)?\\d{0,2}");
+	private static final Pattern ACTION_SUFFIX = Pattern.compile(":[A-Za-z]{1,40}");
 	private static final Pattern PRINTABLE = Pattern.compile("[\\x20-\\x7e]*");
 
 	private static final JsonMapper JSON = JsonMapper.builder()
@@ -107,15 +108,26 @@ public class IngestService {
 			if (segment.isEmpty() || segment.equals(":id") || VERSION_SEGMENT.matcher(segment).matches()) {
 				out.append(segment);
 			}
-			else if (segment.length() >= 20 || segment.chars().anyMatch(Character::isDigit)) {
-				out.append(":id");
-			}
 			else {
-				out.append(segment);
+				out.append(cleanSegment(segment));
 			}
 		}
 		String result = out.toString();
 		return result.isEmpty() ? "/" : result;
+	}
+
+	/** An id-like name becomes {@code :id}; a trailing {@code :action} word stays so the path still matches the spec. */
+	private static String cleanSegment(String segment) {
+		int colon = segment.indexOf(':');
+		String name = colon > 0 ? segment.substring(0, colon) : segment;
+		String action = colon > 0 && ACTION_SUFFIX.matcher(segment.substring(colon)).matches() ? segment.substring(colon) : "";
+		if (action.isEmpty() && colon > 0) {
+			return ":id";
+		}
+		if (name.length() >= 20 || name.chars().anyMatch(Character::isDigit)) {
+			return ":id" + action;
+		}
+		return segment;
 	}
 
 	private static String text(String value) {

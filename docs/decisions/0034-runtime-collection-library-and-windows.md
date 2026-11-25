@@ -46,6 +46,13 @@ Hourly rows are summed into daily rows then deleted by a daily job in the aggreg
 - Customers must add a dependency to their app. This is the heaviest trust ask in the plan; the library's code and its fixed field list are the answer to "what does it send".
 - Usage shown from runtime is by path template and may miss calls made outside the library's patched client.
 
+## Built (2026-11-25)
+
+- API: migrations V13 (keys) and V14 (rollups), key create, list and revoke, `POST /api/ingest/v1/batches` (strict shape, server-side cleaning, 120 batches a minute per key, 503 when Kafka is down), `KafkaBatchPublisher`. Aggregator service `aggregator/`. Kafka (KRaft, one node) in Compose.
+- Library: `clients/typescript/` (package name `@driftline/runtime`, not published, **both are Claude's placeholders**). Wraps global `fetch`, recognises the four vendors by hostname, sends one batch a minute, resends the same batch id after a 5xx or 429, drops a batch the server refuses for good, never throws into the app, timer does not keep the process alive.
+- **Path rule, refined after a test failed:** version segments are `v1`, `v1beta`, `v1alpha`; a trailing `:action` word is kept, so Gemini's `models/gemini-2.5-flash:generateContent` becomes `models/:id:generateContent` and still matches the spec's template. The same rule is in the library and the server.
+- **Not built:** web panel for keys (keys come from `scripts/create-dev-api-key.sh` or the API), runtime usage in the dashboard, "seen in traffic" alert labels, publishing to npm, a run with one real application (the exit criterion). Only global `fetch` is patched: SDKs that bring their own HTTP client (the Stripe and Octokit SDKs on some versions) will not be seen until a later step.
+
 ## Not decided here
 
 - Package name, distribution (npm), and which HTTP clients the first version patches (global `fetch` first is my suggestion).

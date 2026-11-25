@@ -1,0 +1,21 @@
+{
+  "name": "@driftline/runtime",
+  "version": "0.0.1",
+  "description": "Tells Driftline which vendor API endpoints your app calls, as counts only. No bodies, no query strings, no tokens.",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "engines": { "node": ">=20" },
+  "packageManager": "pnpm@12.21.0",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "typescript": "~7.0.2",
+    "vitest": "^5.1.0"
+  }
+}
