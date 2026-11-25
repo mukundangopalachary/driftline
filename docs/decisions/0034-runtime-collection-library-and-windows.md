@@ -51,10 +51,16 @@ Hourly rows are summed into daily rows then deleted by a daily job in the aggreg
 - API: migrations V13 (keys) and V14 (rollups), key create, list and revoke, `POST /api/ingest/v1/batches` (strict shape, server-side cleaning, 120 batches a minute per key, 503 when Kafka is down), `KafkaBatchPublisher`. Aggregator service `aggregator/`. Kafka (KRaft, one node) in Compose.
 - Library: `clients/typescript/` (package name `@driftline/runtime`, not published, **both are Claude's placeholders**). Wraps global `fetch`, recognises the four vendors by hostname, sends one batch a minute, resends the same batch id after a 5xx or 429, drops a batch the server refuses for good, never throws into the app, timer does not keep the process alive.
 - **Path rule, refined after a test failed:** version segments are `v1`, `v1beta`, `v1alpha`; a trailing `:action` word is kept, so Gemini's `models/gemini-2.5-flash:generateContent` becomes `models/:id:generateContent` and still matches the spec's template. The same rule is in the library and the server.
-- **Not built:** web panel for keys (keys come from `scripts/create-dev-api-key.sh` or the API), runtime usage in the dashboard, "seen in traffic" alert labels, publishing to npm, a run with one real application (the exit criterion). Only global `fetch` is patched: SDKs that bring their own HTTP client (the Stripe and Octokit SDKs on some versions) will not be seen until a later step.
+- **Not built:** runtime usage in the dashboard, "seen in traffic" alert labels, publishing to npm, a run with one real application (the exit criterion). Only global `fetch` is patched: SDKs that bring their own HTTP client (the Stripe and Octokit SDKs on some versions) will not be seen until a later step.
 
 ## Not decided here
 
 - Package name, distribution (npm), and which HTTP clients the first version patches (global `fetch` first is my suggestion).
 - How "seen in traffic" changes alert ranking and wording (a later step, `0030` already labels `declared` and `code`).
 - Which vendors' calls the library recognises (the four covered vendors first).
+
+## Addendum (2026-11-25, owner): every project has a key, and any future SDK uses it
+
+- **Every project gets an API key.** The project key is the only credential for runtime ingest. The project page has an API keys panel: create (full key shown once), list (prefix, created, last used), revoke. A key cannot be shown again after creation because only its hash is stored; a lost key is replaced by creating a new one and revoking the old.
+- **Any SDK Driftline builds later authenticates with the same project key** against `POST /api/ingest/v1/batches`, so the key format and ingest contract are a public interface: change them only with a versioned path (`/v1/`).
+- **Open (not built):** creating a first key automatically when a project is created (returned once in the create response).

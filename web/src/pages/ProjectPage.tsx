@@ -6,6 +6,7 @@ import AlertSettingsPanel from '../alerts/AlertSettingsPanel.tsx'
 import AlertsPanel from '../alerts/AlertsPanel.tsx'
 import SetupChecklist from '../onboarding/SetupChecklist.tsx'
 import ReposPanel from '../repos/ReposPanel.tsx'
+import ApiKeysPanel from '../runtime/ApiKeysPanel.tsx'
 import {
   ApiError,
   sessionProblem,
@@ -163,6 +164,7 @@ export default function ProjectPage() {
 
       <SetupChecklist projectId={projectId} declaredCount={usage.data?.length ?? 0} />
       <ReposPanel projectId={projectId} />
+      <ApiKeysPanel projectId={projectId} />
       <AlertsPanel projectId={projectId} />
       <AlertSettingsPanel projectId={projectId} usage={usage.data ?? []} />
     </section>
