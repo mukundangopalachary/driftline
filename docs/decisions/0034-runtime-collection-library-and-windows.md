@@ -1,0 +1,53 @@
+# 0034: Runtime collection (Stage 6): client library, project API keys, retention, Kafka
+
+- Date: 2026-11-25
+- Decided by: owner for the method ("option A") and for one API key per project. Retention and rollup windows, and the Kafka question, were handed to Claude ("lets have retention and rollup windows, for 3 take the best decision"). Those are marked **Claude's choice**; the owner can change them.
+- Status: accepted, not built
+
+## Decision
+
+1. **Method: a small client library inside the customer's app** (owner). TypeScript first, since the scanner reads TypeScript only. Log ingestion and a proxy were considered and not chosen: logs carry too much that Driftline does not want, a proxy puts Driftline on the customer's request path.
+2. **One API key per project** (owner). The library sends batches with it. Keys are shown once, stored as a SHA-256 hash (they are long random values, so no slow hash is needed), show a short prefix in the UI, and can be revoked. A key reveals only its own project. Rotating means creating a second key, then revoking the first.
+
+## What leaves the customer's process (Claude's choice, the PII posture)
+
+Metadata only. The library aggregates in memory and flushes **one batch per minute**. A batch is a list of counters, each keyed by: vendor slug, HTTP method, path, status class (2xx, 4xx and so on), and API version if the vendor sends it. Each counter has a call count. A batch also has a random `batch_id` and the window start time.
+
+- **Path:** query string and fragment dropped. Any segment that contains a digit or is 20 or more characters becomes `:id`, except version segments like `v1`. So `/v1/customers/cus_Nq81x` is sent as `/v1/customers/:id`. The server matches paths to the vendors' spec templates as for scans (`0030`).
+- **Response headers:** only `Deprecation` and `Sunset`, each cut to 100 characters, kept with the counter they were seen on.
+- **Never sent:** request or response bodies, any other header, hostnames (vendor is resolved from a list inside the library), tokens, IPs.
+- The ingest endpoint rejects unknown fields rather than storing them (same allowlist idea as the audit trail, `0033`).
+- Library failures must never affect the host app: sending is asynchronous, bounded in memory, and errors are swallowed and counted. If the process dies, up to one unflushed minute is lost.
+
+## Path through the system (Claude's choice)
+
+`library --HTTPS batch + key--> API ingest endpoint --> Kafka topic --> aggregator --> Postgres`
+
+- The **API** hosts the ingest endpoint because it already owns keys, the database and rate limiting. It checks the key, validates against the allowlist, rate limits per key, and produces to Kafka. It does no aggregation.
+- The **aggregator** (separate Java service, as already decided) consumes and rolls up.
+- **Kafka stays** (the owner's stack decision), single broker in Compose, one topic partitioned by project id. Reasons: it decouples ingestion from the aggregator so the aggregator can restart without losing batches, and its retention gives a replay window. A simpler design (aggregator reading a Postgres table, or RabbitMQ) would work at beta volume. It would remove Kafka as a thing to run. Keeping Kafka costs one more always-on service on the free-tier hosting of `0032`, which is unresolved: **check that a managed Kafka or a small self-run broker fits before deploying Stage 6.** If it does not fit, falling back to RabbitMQ with the same event shape is the cheapest change.
+- **Exactly-once effect:** delivery is at least once at every hop. The aggregator commits the Kafka offset only after its Postgres transaction commits, and stores each `batch_id` (unique) so a redelivered batch changes nothing. Documented limits: up to one unflushed minute lost when a customer's process dies; a batch older than the `batch_id` retention (7 days) that is redelivered would be counted twice.
+
+## Retention and rollup windows (Claude's choice)
+
+| Data | Kept | Why |
+|---|---|---|
+| Kafka topic | 7 days | Replay window after an aggregator bug or outage. Also bounds double counting |
+| Processed `batch_id`s | 7 days | Same window as the topic |
+| Hourly rollups per project, vendor, method, path template, API version | 30 days | Shows recent traffic and trends, matches the 30-day scan retention (`0031`) |
+| Daily rollups of the same | 13 months | Year-over-year deprecation planning at small size |
+| `last_seen`, first seen, and latest `Deprecation` and `Sunset` per endpoint | while the project exists, endpoint dropped after 13 months unseen | The alert label "seen in traffic" needs it |
+
+Hourly rows are summed into daily rows then deleted by a daily job in the aggregator. Deleting a project, or revoking and deleting its data, removes its rollups at once. No separate time-series store: Postgres holds these tables, and a measured problem is needed before that changes (stack rule).
+
+## Consequences
+
+- A fourth always-on service (aggregator) and possibly a broker in deployment.
+- Customers must add a dependency to their app. This is the heaviest trust ask in the plan; the library's code and its fixed field list are the answer to "what does it send".
+- Usage shown from runtime is by path template and may miss calls made outside the library's patched client.
+
+## Not decided here
+
+- Package name, distribution (npm), and which HTTP clients the first version patches (global `fetch` first is my suggestion).
+- How "seen in traffic" changes alert ranking and wording (a later step, `0030` already labels `declared` and `code`).
+- Which vendors' calls the library recognises (the four covered vendors first).

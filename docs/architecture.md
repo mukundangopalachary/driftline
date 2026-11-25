@@ -97,5 +97,5 @@ Alerts should carry a confidence label by source: declared, found in code, seen 
 - Idempotency of repeated scans of the same repo
 - RabbitMQ consumer timeout and heartbeat for long scans
 - GitHub app webhooks to trigger rescans on push
-- Runtime collection method: SDK, log ingestion, or proxy (metadata only)
+- ~~Runtime collection method~~ decided: client library, key per project, API ingest to Kafka to aggregator (`decisions/0034`)
 - ~~Scan target language for v1~~ decided: TypeScript / JavaScript (`decisions/0026`)

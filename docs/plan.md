@@ -210,6 +210,8 @@ Stages 0 and 1 can overlap. Stage 6 is deliberately late and optional until user
 
 ## Stage 6: Runtime observation (Kafka and aggregator)
 
+> Progress 2026-11-25: decisions made, nothing built (`decisions/0034`). Next: Kafka in Compose, ingest endpoint and project API keys in the API, event schema, aggregator, then the TypeScript library.
+
 **Goal:** Highest-confidence usage from real traffic metadata.
 
 **Work**
@@ -220,9 +222,9 @@ Stages 0 and 1 can overlap. Stage 6 is deliberately late and optional until user
 - Alerts prioritized and labeled by `seen in traffic`
 
 **Decisions needed**
-- Collection method and its security and PII posture
-- Retention and rollup windows
-- Whether volume justifies a time-series store (default stays Postgres)
+- ~~Collection method and its security and PII posture~~ decided: client library, metadata only (`decisions/0034`)
+- ~~Retention and rollup windows~~ decided, Claude's choice: Kafka 7 days, hourly rollups 30 days, daily 13 months (`0034`)
+- ~~Whether volume justifies a time-series store~~ no: Postgres (`0034`). Kafka kept; whether it fits the hosting is open
 
 **Exit criteria**
 - One real application sends metadata and produces a rolled-up usage map
