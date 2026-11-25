@@ -38,3 +38,22 @@ export function useRevokeApiKey(projectId: string) {
     onSuccess: () => client.invalidateQueries({ queryKey: keysKey(projectId) }),
   })
 }
+
+export type RuntimeEndpoint = {
+  vendorSlug: string
+  vendorName: string
+  method: string
+  path: string
+  apiVersion: string | null
+  calls: number
+  errors: number
+  lastSeen: string
+  deprecation: string | null
+  sunset: string | null
+}
+
+export const useRuntimeUsage = (projectId: string) =>
+  useQuery({
+    queryKey: ['projects', projectId, 'runtime-usage'],
+    queryFn: () => request<RuntimeEndpoint[]>(`/api/projects/${projectId}/runtime-usage`),
+  })

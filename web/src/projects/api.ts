@@ -2,7 +2,14 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { apiFetch } from '../lib/api.ts'
 
 export type Vendor = { id: string; slug: string; name: string; versionHint: string | null }
-export type Project = { id: string; name: string; createdAt: string; declaredCount: number }
+export type Project = {
+  id: string
+  name: string
+  createdAt: string
+  declaredCount: number
+  /** Only in the response to creating a project: its first API key, shown once. */
+  apiKey?: string
+}
 export type Usage = {
   id: string
   vendorId: string

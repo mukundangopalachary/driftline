@@ -1,5 +1,6 @@
 package com.driftline.api.project;
 
+import com.driftline.api.runtime.ApiKeyService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -32,13 +33,19 @@ public class ProjectController {
 	public record ProjectResponse(UUID id, String name, Instant createdAt, long declaredCount) {
 	}
 
+	/** The first API key is created with the project and shown once here (decisions/0034). */
+	public record CreatedProjectResponse(UUID id, String name, Instant createdAt, long declaredCount, String apiKey) {
+	}
+
 	public record UsageResponse(UUID id, UUID vendorId, String vendorSlug, String vendorName, String apiVersion) {
 	}
 
 	private final ProjectService service;
+	private final ApiKeyService keys;
 
-	public ProjectController(ProjectService service) {
+	public ProjectController(ProjectService service, ApiKeyService keys) {
 		this.service = service;
+		this.keys = keys;
 	}
 
 	private static UUID me(Authentication authentication) {
@@ -61,8 +68,10 @@ public class ProjectController {
 
 	@PostMapping
 	@ResponseStatus(HttpStatus.CREATED)
-	public ProjectResponse create(Authentication authentication, @Valid @RequestBody CreateProjectRequest body) {
-		return toResponse(service.create(me(authentication), body.name()));
+	public CreatedProjectResponse create(Authentication authentication, @Valid @RequestBody CreateProjectRequest body) {
+		Project project = service.create(me(authentication), body.name());
+		ApiKeyService.Created key = keys.create(project.getId(), "default");
+		return new CreatedProjectResponse(project.getId(), project.getName(), project.getCreatedAt(), 0, key.key());
 	}
 
 	@GetMapping("/{projectId}")

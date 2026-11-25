@@ -51,7 +51,7 @@ Hourly rows are summed into daily rows then deleted by a daily job in the aggreg
 - API: migrations V13 (keys) and V14 (rollups), key create, list and revoke, `POST /api/ingest/v1/batches` (strict shape, server-side cleaning, 120 batches a minute per key, 503 when Kafka is down), `KafkaBatchPublisher`. Aggregator service `aggregator/`. Kafka (KRaft, one node) in Compose.
 - Library: `clients/typescript/` (package name `@driftline/runtime`, not published, **both are Claude's placeholders**). Wraps global `fetch`, recognises the four vendors by hostname, sends one batch a minute, resends the same batch id after a 5xx or 429, drops a batch the server refuses for good, never throws into the app, timer does not keep the process alive.
 - **Path rule, refined after a test failed:** version segments are `v1`, `v1beta`, `v1alpha`; a trailing `:action` word is kept, so Gemini's `models/gemini-2.5-flash:generateContent` becomes `models/:id:generateContent` and still matches the spec's template. The same rule is in the library and the server.
-- **Not built:** runtime usage in the dashboard, "seen in traffic" alert labels, publishing to npm, a run with one real application (the exit criterion). Only global `fetch` is patched: SDKs that bring their own HTTP client (the Stripe and Octokit SDKs on some versions) will not be seen until a later step.
+- **Not built:** publishing to npm, a run with one real application (the exit criterion). Only global `fetch` is patched: SDKs that bring their own HTTP client (the Stripe and Octokit SDKs on some versions) will not be seen until a later step.
 
 ## Not decided here
 
@@ -63,4 +63,11 @@ Hourly rows are summed into daily rows then deleted by a daily job in the aggreg
 
 - **Every project gets an API key.** The project key is the only credential for runtime ingest. The project page has an API keys panel: create (full key shown once), list (prefix, created, last used), revoke. A key cannot be shown again after creation because only its hash is stored; a lost key is replaced by creating a new one and revoking the old.
 - **Any SDK Driftline builds later authenticates with the same project key** against `POST /api/ingest/v1/batches`, so the key format and ingest contract are a public interface: change them only with a versioned path (`/v1/`).
-- **Open (not built):** creating a first key automatically when a project is created (returned once in the create response).
+- **Built:** creating a project also creates a key named `default`. It is returned once in the create response (`apiKey`), and the web app opens the project page with it shown once.
+
+## Addendum (2026-11-25): runtime data in the dashboard and alerts
+
+- **Seen in traffic (alert label `traffic`, the strongest of declared < code < traffic).** The matcher alerts when a change touches an endpoint the project's app was seen calling in the last 30 days, even without a declaration. Method must match unless the spec does not say; paths compare with parameters by position (`:id` from the library equals `{name}` in a spec), with or without a leading version segment (OpenAI's spec has no `/v1`); the runtime API version must be empty, or equal the change's, or the change must have none. Only changes known after the endpoint was first seen count, like declarations.
+- **Live call counts.** The alert list counts calls to the changed endpoints from the last 30 days (`runtime_hourly`) on every read, so a label set at match time is not the only signal. The dashboard shows "seen in your traffic: N calls in 30 days" on a group and per endpoint for premium.
+- **Runtime usage panel.** `GET /api/projects/{id}/runtime-usage`: endpoints seen in 30 days with calls, errors (4xx and 5xx), last seen and the vendor's `Deprecation`/`Sunset` values, at most 200, most called first.
+- **Not verified:** path matching against real vendor specs. Tests use made-up paths; Stripe, OpenAI, GitHub and Gemini spec paths against what the library really sends should be checked in the exit-criterion run.

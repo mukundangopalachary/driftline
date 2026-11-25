@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
-import { Link, useSearchParams } from 'react-router'
+import { Link, useNavigate, useSearchParams } from 'react-router'
 import { z } from 'zod'
 import {
   ApiError,
@@ -21,6 +21,7 @@ export default function ProjectsPage() {
   const githubError = params.get('github_error')
   const projects = useProjects()
   const create = useCreateProject()
+  const navigate = useNavigate()
   const remove = useDeleteProject()
   const {
     register,
@@ -30,7 +31,15 @@ export default function ProjectsPage() {
   } = useForm<Form>({ resolver: zodResolver(schema) })
 
   const onSubmit = handleSubmit((values) =>
-    create.mutate(values.name, { onSuccess: () => reset() }),
+    create.mutate(values.name, {
+      onSuccess: (project) => {
+        reset()
+        // The first API key is shown once, on the project page.
+        if (project.apiKey) {
+          navigate(`/projects/${project.id}`, { state: { newKey: { name: 'default', key: project.apiKey } } })
+        }
+      },
+    }),
   )
 
   const createError =

@@ -62,6 +62,12 @@ function GroupRow({ group, projectId }: { group: AlertGroup; projectId: string }
             {group.inCode === group.count ? 'in your code' : `${group.inCode} in your code`}
           </span>
         )}
+        {group.inTraffic > 0 && (
+          <span className="rounded bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-800">
+            seen in your traffic: {group.trafficCalls.toLocaleString('en')}{' '}
+            {group.trafficCalls === 1 ? 'call' : 'calls'} in 30 days
+          </span>
+        )}
         {group.muted && <span className="text-xs text-slate-500">(vendor muted)</span>}
         {group.snoozedUntil && (
           <span className="text-xs text-slate-500">
@@ -111,6 +117,12 @@ function GroupRow({ group, projectId }: { group: AlertGroup; projectId: string }
                 <div className="text-sky-800">
                   Used in your code:{' '}
                   <span className="font-mono text-xs">{item.locations.join(', ')}</span>
+                </div>
+              )}
+              {item.trafficCalls > 0 && (
+                <div className="text-emerald-800">
+                  Your app called this {item.trafficCalls.toLocaleString('en')}{' '}
+                  {item.trafficCalls === 1 ? 'time' : 'times'} in the last 30 days
                 </div>
               )}
               <a

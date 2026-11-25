@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useLocation } from 'react-router'
 import { sessionProblem } from '../projects/api.ts'
 import { useApiKeys, useCreateApiKey, useRevokeApiKey } from './api.ts'
 
@@ -10,7 +11,11 @@ export default function ApiKeysPanel({ projectId }: { projectId: string }) {
   const create = useCreateApiKey(projectId)
   const revoke = useRevokeApiKey(projectId)
   const [name, setName] = useState('')
-  const [shown, setShown] = useState<{ name: string; key: string } | null>(null)
+  // A new project's first key arrives through the route, from the create response.
+  const location = useLocation()
+  const [shown, setShown] = useState<{ name: string; key: string } | null>(
+    (location.state as { newKey?: { name: string; key: string } } | null)?.newKey ?? null,
+  )
   const [copied, setCopied] = useState(false)
 
   const active = keys.data?.filter((k) => !k.revokedAt) ?? []

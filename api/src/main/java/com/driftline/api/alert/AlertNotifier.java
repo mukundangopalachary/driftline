@@ -157,7 +157,7 @@ public class AlertNotifier {
 				       (select string_agg(coalesce(e.http_method || ' ', '') || e.path
 				                          || coalesce(' (' || e.field || ')', ''), ', ' order by e.path)
 				        from api_change_endpoints e where e.api_change_id = c.id),
-				       a.confidence_label = 'code',
+				       exists (select 1 from alert_locations l0 where l0.alert_id = a.id),
 				       (select string_agg(r.name || '/' || l.file || ':' || l.line, ', ' order by r.name, l.file, l.line)
 				        from alert_locations l join repositories r on r.id = l.repository_id where l.alert_id = a.id)
 				from alerts a

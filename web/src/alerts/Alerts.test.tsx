@@ -41,6 +41,8 @@ const group = (over: Partial<AlertGroup>): AlertGroup => ({
   items: [],
   hiddenItems: 0,
   inCode: 0,
+  inTraffic: 0,
+  trafficCalls: 0,
   ...over,
 })
 
@@ -140,6 +142,7 @@ describe('alerts panel', () => {
                   quoteTruncated: false,
                   inCode: true,
                   locations: ['octo/shop src/billing.ts:12'],
+                  trafficCalls: 0,
                 },
               ],
               inCode: 1,
@@ -158,6 +161,64 @@ describe('alerts panel', () => {
       'href',
       'https://example.test/spec.json#/x',
     )
+  })
+})
+
+describe('seen in traffic', () => {
+  it('labels a group with how often the app called what changed', async () => {
+    renderProject((url) => {
+      if (url.startsWith('/api/projects/p1/alerts?'))
+        return json({
+          plan: 'free',
+          perEndpoint: false,
+          groups: [group({ count: 1, inTraffic: 1, trafficCalls: 1234 })],
+        })
+      if (url === '/api/projects/p1/alert-settings') return json(settings)
+      return undefined
+    })
+    expect(
+      await screen.findByText('seen in your traffic: 1,234 calls in 30 days'),
+    ).toBeInTheDocument()
+  })
+})
+
+describe('runtime usage panel', () => {
+  it('lists endpoints seen with calls, errors and the vendor deprecation notice', async () => {
+    renderProject((url) => {
+      if (url === '/api/projects/p1/runtime-usage')
+        return json([
+          {
+            vendorSlug: 'stripe',
+            vendorName: 'Stripe',
+            method: 'GET',
+            path: '/v1/customers/:id',
+            apiVersion: null,
+            calls: 12,
+            errors: 3,
+            lastSeen: '2026-11-25T10:00:00Z',
+            deprecation: null,
+            sunset: 'Wed, 01 Jul 2026 00:00:00 GMT',
+          },
+        ])
+      if (url.startsWith('/api/projects/p1/alerts?'))
+        return json({ plan: 'free', perEndpoint: false, groups: [] })
+      return undefined
+    })
+    const list = await screen.findByRole('list', { name: 'Runtime usage' })
+    expect(list).toHaveTextContent('GET /v1/customers/:id')
+    expect(list).toHaveTextContent('12 calls')
+    expect(list).toHaveTextContent('3 errors')
+    expect(list).toHaveTextContent('deprecated, sunset Wed, 01 Jul 2026')
+  })
+
+  it('says how to start when nothing was seen', async () => {
+    renderProject((url) => {
+      if (url === '/api/projects/p1/runtime-usage') return json([])
+      if (url.startsWith('/api/projects/p1/alerts?'))
+        return json({ plan: 'free', perEndpoint: false, groups: [] })
+      return undefined
+    })
+    expect(await screen.findByText(/Add the Driftline library/)).toBeInTheDocument()
   })
 })
 

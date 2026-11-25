@@ -93,6 +93,24 @@ class ProjectApiTests {
 	// ---- projects ----
 
 	@Test
+	void everyNewProjectGetsAFirstApiKeyShownOnce() throws Exception {
+		Login me = login();
+		String body = mvc.perform(withAuth(post("/api/projects"), me).contentType(MediaType.APPLICATION_JSON)
+				.content("{\"name\":\"Keyed\"}"))
+			.andExpect(status().isCreated())
+			.andExpect(jsonPath("$.apiKey").value(org.hamcrest.Matchers.startsWith("dlk_")))
+			.andReturn().getResponse().getContentAsString();
+		String id = com.jayway.jsonpath.JsonPath.read(body, "$.id");
+		// Listing shows the prefix only, never the key.
+		mvc.perform(withAuth(get("/api/projects/" + id + "/api-keys"), me))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.length()").value(1))
+			.andExpect(jsonPath("$[0].name").value("default"))
+			.andExpect(jsonPath("$[0].key").doesNotExist());
+		mvc.perform(withAuth(get("/api/projects/" + id), me)).andExpect(jsonPath("$.apiKey").doesNotExist());
+	}
+
+	@Test
 	void createListGetDeleteProject() throws Exception {
 		Login me = login();
 		String id = createProject(me, "Billing service");

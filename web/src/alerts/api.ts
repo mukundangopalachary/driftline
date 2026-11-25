@@ -16,6 +16,8 @@ export type AlertItem = {
   /** Found in the project's code by a repository scan (decisions/0030), with where. */
   inCode: boolean
   locations: string[]
+  /** Calls to what changed seen from the project's app in the last 30 days (decisions/0034). */
+  trafficCalls: number
 }
 
 /** Alerts of one vendor, change type and date. Items are only filled for premium users. */
@@ -36,6 +38,9 @@ export type AlertGroup = {
   hiddenItems: number
   /** How many changes in the group touch the project's code. */
   inCode: number
+  /** How many changes in the group touch endpoints the app was seen calling, and the calls in 30 days. */
+  inTraffic: number
+  trafficCalls: number
 }
 
 export type AlertList = { plan: 'free' | 'premium'; perEndpoint: boolean; groups: AlertGroup[] }

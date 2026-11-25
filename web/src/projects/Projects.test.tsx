@@ -67,6 +67,33 @@ describe('projects list', () => {
     expect(JSON.parse(String(post?.[1]?.body))).toEqual({ name: 'Checkout' })
   })
 
+  it('opens a new project with its first API key shown once', async () => {
+    fetchMock.mockImplementation(async (input, init) => {
+      const url = String(input)
+      if (url === '/api/auth/me') return json(me)
+      if (url === '/api/projects' && init?.method === 'POST')
+        return json(
+          { id: 'p2', name: 'Checkout', createdAt: '', declaredCount: 0, apiKey: 'dlk_firstkeyvalue' },
+          201,
+        )
+      if (url === '/api/projects/p2')
+        return json({ id: 'p2', name: 'Checkout', createdAt: '', declaredCount: 0 })
+      if (url === '/api/projects/p2/api-keys')
+        return json([
+          { id: 'k1', name: 'default', keyPrefix: 'dlk_firs', createdAt: '2026-11-25T00:00:00Z', lastUsedAt: null, revokedAt: null },
+        ])
+      if (url === '/api/projects') return json([])
+      return json([])
+    })
+    renderApp('/projects')
+
+    await userEvent.type(await screen.findByLabelText('Project name'), 'Checkout')
+    await userEvent.click(screen.getByRole('button', { name: 'Create project' }))
+
+    expect(await screen.findByLabelText('New API key')).toHaveTextContent('dlk_firstkeyvalue')
+    expect(screen.getByText(/will not be shown again/)).toBeInTheDocument()
+  })
+
   it('rejects an empty name without calling the API', async () => {
     fetchMock.mockImplementation(async (input) =>
       String(input) === '/api/auth/me' ? json(me) : json([]),

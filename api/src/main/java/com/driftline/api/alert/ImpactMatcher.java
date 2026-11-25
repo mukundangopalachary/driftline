@@ -20,6 +20,9 @@ import org.springframework.transaction.support.TransactionTemplate;
  * <li>Found in code (Stage 4, decisions/0030): a change that touches an endpoint or model a scan found in the
  * project's repositories gets the label {@code code} and the file and line in {@code alert_locations}. Declared
  * vendors still alert at vendor level ({@code declared}).</li>
+ * <li>Seen in traffic (Stage 6, decisions/0034): a change that touches an endpoint the project's app called in the
+ * last 30 days (runtime rollups) gets the label {@code traffic}, the strongest of the three. A runtime call matches
+ * an endpoint by path with parameters compared by position, with or without a leading version segment.</li>
  * </ul>
  */
 @Service
@@ -51,6 +54,35 @@ public class ImpactMatcher {
 			            and regexp_replace(e.path, '\\{[^}]*\\}', '{}', 'g') = regexp_replace(f.path, '\\{[^}]*\\}', '{}', 'g')
 			            and (e.http_method is null or f.http_method is null or e.http_method = f.http_method)))
 			    or (f.kind = 'model' and c.models is not null and f.model = any(c.models)))""";
+
+	/**
+	 * Runtime path pieces (decisions/0034). The library writes ids as {@code :id}; a spec writes {@code {name}}. Both
+	 * become {@code {}} and are compared without a leading slash. A spec that leaves out the version segment
+	 * (OpenAI, for example) matches a runtime path with it stripped.
+	 */
+	public static final String SPEC_PATH = "ltrim(regexp_replace(%s, '\\{[^}]*\\}', '{}', 'g'), '/')";
+	public static final String RUNTIME_PATH = "ltrim(replace(%s, ':id', '{}'), '/')";
+	public static final String STRIP_VERSION = "regexp_replace(%s, '^v[0-9]{1,3}(alpha|beta)?[0-9]{0,2}/', '')";
+
+	/** SQL condition: the runtime endpoint row (alias {@code rt}) is a call to the change's endpoint (alias {@code e}). */
+	public static String endpointMatches() {
+		String spec = SPEC_PATH.formatted("e.path");
+		String runtime = RUNTIME_PATH.formatted("rt.path");
+		return "(e.http_method is null or upper(e.http_method) = upper(rt.method)) and (" + spec + " = " + runtime
+				+ " or " + spec + " = " + STRIP_VERSION.formatted(runtime) + ")";
+	}
+
+	/** Changes (the batch, bound as the one parameter) that touch an endpoint a project's app called recently. */
+	static final String TRAFFIC_HITS = """
+			select distinct c.id as change_id, rt.project_id
+			from api_changes c
+			join vendors v on v.id = c.vendor_id
+			join runtime_endpoints rt on rt.vendor = v.slug
+			     and rt.last_seen >= now() - interval '30 days'
+			     and coalesce(c.reviewed_at, c.detected_at) >= rt.first_seen
+			     and (rt.api_version = '' or c.api_version is null or rt.api_version = c.api_version)
+			where c.id = any(?)
+			  and exists (select 1 from api_change_endpoints e where e.api_change_id = c.id and """ + endpointMatches() + ")";
 
 	public record Result(int changes, int alerts) {
 	}
@@ -104,6 +136,7 @@ public class ImpactMatcher {
 				insert into alerts (project_id, api_change_id, confidence_label)
 				select distinct project_id, change_id, 'code' from (%s) hits
 				on conflict (project_id, api_change_id) do update set confidence_label = 'code', updated_at = now()
+				where alerts.confidence_label = 'declared'
 				""".formatted(CODE_HITS), (Object) ids);
 		jdbc.update("""
 				insert into alert_locations (alert_id, repository_id, file, line, col)
@@ -112,7 +145,13 @@ public class ImpactMatcher {
 				join alerts a on a.project_id = hits.project_id and a.api_change_id = hits.change_id
 				on conflict do nothing
 				""".formatted(CODE_HITS), (Object) ids);
-		int alerts = inCode + jdbc.update("""
+		// Seen in traffic last: the strongest label wins.
+		int inTraffic = jdbc.update("""
+				insert into alerts (project_id, api_change_id, confidence_label)
+				select project_id, change_id, 'traffic' from (%s) hits
+				on conflict (project_id, api_change_id) do update set confidence_label = 'traffic', updated_at = now()
+				""".formatted(TRAFFIC_HITS), (Object) ids);
+		int alerts = inCode + inTraffic + jdbc.update("""
 				insert into alerts (project_id, api_change_id)
 				select distinct u.project_id, c.id
 				from api_changes c
