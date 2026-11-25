@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { observe } from './index.js'
 import { cleanPath } from './clean.js'
+import { pathFor, routeFor } from './route.js'
+import { TEMPLATES } from './templates.js'
 
 const realFetch = globalThis.fetch
 afterEach(() => {
@@ -31,6 +33,39 @@ describe('path cleaning', () => {
     expect(cleanPath('/v1alpha/files/abc123')).toBe('/v1alpha/files/:id')
     expect(cleanPath('/v1/things/x:not-an-action9')).toBe('/v1/things/:id')
     expect(cleanPath('/v1/chat/completions')).toBe('/v1/chat/completions')
+  })
+})
+
+describe('spec paths', () => {
+  it('sends the vendor spec path, never the real values', () => {
+    expect(pathFor('github', '/repos/octocat/hello-world/issues/12')).toBe('/repos/:id/:id/issues/:id')
+    expect(pathFor('openai', '/v1/chat/completions')).toBe('/v1/chat/completions')
+    expect(pathFor('openai', '/v1/threads/thread_abc123/messages')).toBe('/v1/threads/:id/messages')
+    expect(pathFor('stripe', '/v1/balance_transactions')).toBe('/v1/balance_transactions')
+    expect(pathFor('stripe', '/v1/charges/search?query=x')).toBe('/v1/charges/search')
+    expect(pathFor('stripe', '/v1/charges/ch_3NqAbcdefghijk')).toBe('/v1/charges/:id')
+    expect(pathFor('gemini', '/v1beta/models/gemini-2.5-flash:generateContent')).toBe('/v1beta/models/:id:generateContent')
+    expect(pathFor('github', '/orgs/acme/copilot/metrics/reports/users-1-day')).not.toContain('acme')
+  })
+
+  it('scrubs a path the specs do not have, keeping only words the vendor uses', () => {
+    expect(pathFor('github', '/repos/acme-corp/hello-world/not-a-real-endpoint')).toBe('/repos/:id/:id/:id')
+    expect(routeFor('github', '/repos/acme-corp/hello-world/not-a-real-endpoint')).toBeNull()
+    expect(pathFor('stripe', '/v1/some_new_thing/cus_9')).toBe('/v1/:id/:id')
+  })
+
+  it('maps a request built from every spec path back to that spec path without keeping the values', () => {
+    const wrong: string[] = []
+    for (const [vendor, templates] of Object.entries(TEMPLATES)) {
+      for (const template of templates) {
+        const request = template.replaceAll(':id', 'secretrepo')
+        const sent = pathFor(vendor, request)
+        if (sent.includes('secretrepo')) wrong.push(`LEAK ${vendor} ${request} -> ${sent}`)
+        // Two templates can differ only in where the parameters sit; the request then matches the more specific one.
+        else if (sent !== template && !TEMPLATES[vendor]!.includes(sent)) wrong.push(`${vendor} ${request} -> ${sent}`)
+      }
+    }
+    expect(wrong).toEqual([])
   })
 })
 

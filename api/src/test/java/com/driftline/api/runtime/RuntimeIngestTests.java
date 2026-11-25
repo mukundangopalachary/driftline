@@ -191,6 +191,11 @@ class RuntimeIngestTests {
 		assertThat(IngestService.cleanPath("/v1/aVeryLongOpaqueSegmentWithoutDigits")).isEqualTo("/v1/:id");
 		assertThat(IngestService.cleanPath("/v1/customers/:id")).isEqualTo("/v1/customers/:id");
 		assertThat(IngestService.cleanPath("/")).isEqualTo("/");
+		// A path that is one of the vendor's spec paths is kept as the library sent it.
+		assertThat(IngestService.cleanPath("stripe", "/v1/balance_transactions")).isEqualTo("/v1/balance_transactions");
+		assertThat(IngestService.cleanPath("github", "/orgs/:id/copilot/metrics/reports/users-1-day")).isEqualTo("/orgs/:id/copilot/metrics/reports/users-1-day");
+		assertThat(IngestService.cleanPath("openai", "/v1/threads/:id/messages")).isEqualTo("/v1/threads/:id/messages");
+		assertThat(IngestService.cleanPath("stripe", "/v1/made_up_endpoint_name_long/cus_1")).isEqualTo("/v1/:id/:id");
 		assertThat(IngestService.cleanPath("/v1beta/models/gemini-2.5-flash:generateContent")).isEqualTo("/v1beta/models/:id:generateContent");
 		assertThat(IngestService.cleanPath("/v1alpha/files/abc123")).isEqualTo("/v1alpha/files/:id");
 		assertThat(IngestService.cleanPath("/v1/things/x:not-an-action9")).isEqualTo("/v1/things/:id");

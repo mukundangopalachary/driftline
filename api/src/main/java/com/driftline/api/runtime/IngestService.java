@@ -85,8 +85,16 @@ public class IngestService {
 		if (c.count() < 1 || c.count() > 1_000_000_000L) {
 			throw unprocessable("count out of range");
 		}
-		return new IngestBatch.Counter(c.vendor(), c.method(), cleanPath(c.path()), c.statusClass(),
+		return new IngestBatch.Counter(c.vendor(), c.method(), cleanPath(c.vendor(), c.path()), c.statusClass(),
 				text(c.apiVersion()), c.count(), text(c.deprecation()), text(c.sunset()));
+	}
+
+	/** A known spec path of the vendor is kept as the library sent it; anything else goes through {@link #cleanPath(String)}. */
+	static String cleanPath(String vendor, String path) {
+		if (path != null && path.length() <= MAX_PATH && VendorPaths.isKnown(vendor, path)) {
+			return path;
+		}
+		return cleanPath(path);
 	}
 
 	/** Query and fragment removed; id-like segments (a digit, or 20+ characters) become {@code :id}; version segments stay. */

@@ -1,4 +1,5 @@
-import { cleanPath, safeText, statusClass } from './clean.js'
+import { safeText, statusClass } from './clean.js'
+import { pathFor } from './route.js'
 import { vendorFor } from './vendors.js'
 
 /**
@@ -59,7 +60,7 @@ export function observe(options: Options): Observer {
       const entry: Counter = {
         vendor: vendorSlug,
         method,
-        path: cleanPath(url.pathname),
+        path: pathFor(vendorSlug, url.pathname),
         statusClass: status === null ? 'error' : statusClass(status),
         apiVersion: versionHeader ? safeText(request.get(versionHeader)) : null,
         count: 1,
