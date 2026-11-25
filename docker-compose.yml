@@ -47,6 +47,34 @@ services:
       timeout: 5s
       retries: 10
 
+  # Runtime batches (decisions/0034): single node, KRaft (no ZooKeeper). Topic runtime.batches is created on first use
+  # and keeps 7 days (the broker default of 168 hours). 9092 is for containers, 29092 for processes on the host.
+  kafka:
+    image: apache/kafka:3.9.1
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,HOST://:29092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,HOST://localhost:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT,HOST:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_LOG_RETENTION_HOURS: 168
+    ports:
+      - "29092:29092"
+    volumes:
+      - kafkadata:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 20s
+
   # The app services below only start with the "app" profile: docker compose --profile app up -d --build
   # Day to day you can skip them and run the API and web dev server on the host instead.
   api:
@@ -63,6 +91,8 @@ services:
       RABBITMQ_HOST: rabbitmq
       RABBITMQ_USER: ${RABBITMQ_USER:-driftline}
       RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-driftline_dev}
+      # The ingest endpoint hands runtime batches to Kafka (decisions/0034).
+      DRIFTLINE_RUNTIME_KAFKA_BOOTSTRAP: kafka:9092
       # The browser reaches the app through Nginx on host port 8081.
       FRONTEND_URL: http://localhost:8081
       COOKIE_SECURE: ${COOKIE_SECURE:-true}
@@ -86,6 +116,8 @@ services:
       redis:
         condition: service_healthy
       rabbitmq:
+        condition: service_healthy
+      kafka:
         condition: service_healthy
     healthcheck:
       test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8082 && printf \"GET /actuator/health HTTP/1.0\\r\\n\\r\\n\" >&3 && grep -q UP <&3'"]
@@ -114,6 +146,26 @@ services:
       redis:
         condition: service_healthy
       # The API applies the migrations that create the collector's tables.
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Aggregator (plan.md Stage 6, decisions/0034): reads runtime.batches, writes the rollups. Own settings only.
+  aggregator:
+    profiles: ["app"]
+    build: ./aggregator
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-driftline}
+      POSTGRES_USER: ${POSTGRES_USER:-driftline}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-driftline_dev}
+      KAFKA_BOOTSTRAP: kafka:9092
+      LOGGING_STRUCTURED_FORMAT_CONSOLE: ecs
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+      # The API applies the migrations that create the rollup tables.
       api:
         condition: service_healthy
     restart: unless-stopped
@@ -163,3 +215,4 @@ volumes:
   pgdata:
   redisdata:
   rabbitdata:
+  kafkadata:

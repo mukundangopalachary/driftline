@@ -29,7 +29,7 @@ public class KafkaBatchPublisher implements RuntimeBatchPublisher, DisposableBea
 	private final String bootstrap;
 	private KafkaProducer<String, String> producer;
 
-	public KafkaBatchPublisher(@Value("${driftline.runtime.kafka-bootstrap:localhost:9092}") String bootstrap) {
+	public KafkaBatchPublisher(@Value("${driftline.runtime.kafka-bootstrap:localhost:29092}") String bootstrap) {
 		this.bootstrap = bootstrap;
 	}
 

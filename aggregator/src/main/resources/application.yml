@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: driftline-aggregator
+  config:
+    # Local dev: the git-ignored .env at the repo root, like the other services. Ignored when absent.
+    import: optional:file:../.env[.properties]
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/driftline}
+    username: ${POSTGRES_USER:driftline}
+    password: ${POSTGRES_PASSWORD:driftline_dev}
+
+driftline:
+  aggregator:
+    # localhost:29092 is the broker's listener for processes on the host (docker-compose.yml).
+    kafka-bootstrap: ${KAFKA_BOOTSTRAP:localhost:29092}
+    kafka-enabled: true
+    topic: runtime.batches
+    group: driftline-aggregator

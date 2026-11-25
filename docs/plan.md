@@ -210,7 +210,7 @@ Stages 0 and 1 can overlap. Stage 6 is deliberately late and optional until user
 
 ## Stage 6: Runtime observation (Kafka and aggregator)
 
-> Progress 2026-11-25: decisions made, nothing built (`decisions/0034`). Next: Kafka in Compose, ingest endpoint and project API keys in the API, event schema, aggregator, then the TypeScript library.
+> Progress 2026-11-25: decisions in `decisions/0034`. **Built:** migrations V13 (project API keys) and V14 (rollups); API key create, list and revoke; ingest endpoint `POST /api/ingest/v1/batches` (strict shape, server-side path cleaning, 120 batches a minute per key, 503 when Kafka is down); Kafka (KRaft, single node) in Compose; `aggregator/` service (reads `runtime.batches`, dedupes by batch id, hourly rollups plus endpoint last seen and Deprecation/Sunset, daily retention job), tested against real Postgres and Kafka including restarts and duplicate delivery; run end to end through Nginx once. **Not built yet:** the TypeScript client library, a web panel for API keys, showing runtime usage in the dashboard, "seen in traffic" labels on alerts, an exit-criteria run with one real application.
 
 **Goal:** Highest-confidence usage from real traffic metadata.
 

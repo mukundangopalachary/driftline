@@ -44,6 +44,7 @@ API changelog watcher. Watches third-party APIs a team depends on, diffs their s
 - Scan service: `scripts/build-tree-sitter.sh` once (native tree-sitter libraries into `scan/native/`, `docs/decisions/0027`), then `cd scan && ./gradlew test`. `scripts/generate-sdk-tables.sh` regenerates the SDK method tables from pinned npm packages and checks them against the specs in the local DB (`docs/research/sdk-endpoint-tables.md`)
 - Backups: `scripts/backup-postgres.sh` dumps the dev DB to `backups/`; `scripts/restore-test.sh` restores into a scratch DB and compares row counts
 - Failure drills: `scripts/drills/{kill-scan-worker,fill-queue,break-vendor-source}.sh` (app profile up; they restart services and plant temporary rows)
+- Aggregator: `cd aggregator && ./gradlew test` (needs Docker: Postgres and Kafka). Kafka runs in `docker compose up -d` (host port 29092); the ingest endpoint and aggregator need it. Project API keys: `POST /api/projects/{id}/api-keys` (shown once)
 - Web: `cd web && pnpm install`, `pnpm dev` (5173, proxies `/api` to 8082), `pnpm test`, `pnpm build`, `pnpm lint`. pnpm via Corepack: `corepack enable pnpm`
 - Single tests: `./gradlew test --tests 'com.driftline.api.alert.AlertTests'` (append `.methodName` for one method; same in `scan/`), `uv run pytest tests/test_specdiff.py::test_name`, `pnpm exec vitest run src/alerts/Alerts.test.tsx`. Gradle skips unchanged test tasks: add `--rerun` to force
 
@@ -56,6 +57,7 @@ api (Spring Boot)  --reads changes, owns ALL Flyway migrations (api/src/main/res
       notifier: email (Resend) / Slack; digest + reminders 08:00 UTC
       GitHub App: install -> repositories -> ScanQueue publishes scan id to RabbitMQ (scan.jobs)
 scan (Spring Boot) --consumes scan.jobs--> downloads tarball, scans TypeScript, writes scans + found_usage
+client library --batch+key--> api /api/ingest/v1/batches --> Kafka runtime.batches --> aggregator --> runtime_hourly/_daily/_endpoints (decisions/0034)
 web (React)        --/api via Nginx (8081) or Vite proxy (5173)
 ```
 
