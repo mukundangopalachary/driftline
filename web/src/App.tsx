@@ -1,6 +1,8 @@
 import { Link, Navigate, Outlet, Route, Routes } from 'react-router'
 import { useCurrentUser, useLogout } from './auth/useAuth.ts'
+import AboutPage from './pages/AboutPage.tsx'
 import HomePage from './pages/HomePage.tsx'
+import HowItWorksPage from './pages/HowItWorksPage.tsx'
 import LoginPage from './pages/LoginPage.tsx'
 import ProjectPage from './pages/ProjectPage.tsx'
 import ProjectsPage from './pages/ProjectsPage.tsx'
@@ -41,18 +43,28 @@ function RequireLogin() {
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="flex min-h-screen flex-col bg-white text-ink">
       <header className="border-b border-slate-200">
         <nav className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-          <Link to="/" className="font-semibold">
-            Driftline
-          </Link>
+          <div className="flex items-center gap-6">
+            <Link to="/" className="text-lg font-extrabold tracking-tight">
+              Driftline
+            </Link>
+            <Link to="/how-it-works" className="hidden text-sm text-quiet hover:text-ink sm:inline">
+              How it works
+            </Link>
+            <Link to="/about" className="hidden text-sm text-quiet hover:text-ink sm:inline">
+              About
+            </Link>
+          </div>
           <UserMenu />
         </nav>
       </header>
-      <main className="mx-auto max-w-5xl px-4 py-8">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/how-it-works" element={<HowItWorksPage />} />
+          <Route path="/about" element={<AboutPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route element={<RequireLogin />}>
             <Route path="/projects" element={<ProjectsPage />} />
@@ -60,6 +72,17 @@ export default function App() {
           </Route>
         </Routes>
       </main>
+      <footer className="border-t border-slate-200">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-6 text-sm text-quiet">
+          <span>Driftline watches the APIs you depend on.</span>
+          <Link to="/how-it-works" className="hover:text-ink">
+            How it works
+          </Link>
+          <Link to="/about" className="hover:text-ink">
+            About
+          </Link>
+        </div>
+      </footer>
     </div>
   )
 }

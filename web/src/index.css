@@ -1,1 +1,19 @@
 @import 'tailwindcss';
+
+/* Palette for the public pages: a diff's own colors (removed, added) plus one blue for "your code". */
+@theme {
+  --color-ink: #151a23;
+  --color-paper: #f6f8fa;
+  --color-removed: #b42318;
+  --color-removed-bg: #fdecea;
+  --color-added: #067647;
+  --color-added-bg: #e7f6ec;
+  --color-yours: #2447d6;
+  --color-yours-bg: #e8edfd;
+  --color-quiet: #4b5565;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-yours);
+  outline-offset: 2px;
+}

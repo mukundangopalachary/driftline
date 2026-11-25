@@ -39,7 +39,7 @@ describe('App, signed out', () => {
   it('shows the home page with a sign in link', async () => {
     signedOut()
     renderApp('/')
-    expect(screen.getByRole('heading', { name: 'Driftline' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: /which API changes break your code/ })).toBeInTheDocument()
     expect(await screen.findByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/login')
   })
 
