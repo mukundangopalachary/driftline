@@ -39,6 +39,8 @@ public class SecurityConfig {
 	public static final String CSRF_COOKIE = "DRIFTLINE-XSRF";
 	public static final String CSRF_HEADER = "X-DRIFTLINE-XSRF";
 	public static final String GITHUB_WEBHOOK = "/api/github/webhook";
+	/** Runtime batches from the client library: authenticated by project API key, not by cookie (decisions/0034). */
+	public static final String INGEST = "/api/ingest/**";
 
 	@Bean
 	SecurityFilterChain securityFilterChain(HttpSecurity http, UserService users, AccessTokenService accessTokens,
@@ -59,7 +61,7 @@ public class SecurityConfig {
 			// Plain handler, not the default XOR one, so the frontend can send the cookie value as the header.
 			.csrf(csrf -> csrf
 				// GitHub's webhook proves itself with an HMAC signature, not a browser cookie (decisions/0028).
-				.ignoringRequestMatchers(GITHUB_WEBHOOK)
+				.ignoringRequestMatchers(GITHUB_WEBHOOK, INGEST)
 				.csrfTokenRepository(csrfRepository)
 				.csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler()))
 			.authorizeHttpRequests(auth -> auth
@@ -69,7 +71,7 @@ public class SecurityConfig {
 				.requestMatchers("/actuator/health/**").permitAll()
 				// Metrics for a scraper inside the Docker network. Nginx does not route /actuator to the outside.
 				.requestMatchers("/actuator/prometheus").permitAll()
-				.requestMatchers(GITHUB_WEBHOOK).permitAll()
+				.requestMatchers(GITHUB_WEBHOOK, INGEST).permitAll()
 				.requestMatchers("/api/auth/oauth2/**").permitAll()
 				// Refresh and logout check their own cookies. The access token may already be expired.
 				.requestMatchers("/api/auth/refresh", "/api/auth/logout").permitAll()
@@ -95,7 +97,7 @@ public class SecurityConfig {
 				org.springframework.security.web.csrf.CsrfFilter.class)
 			.addFilterAfter(new CsrfCookieFilter(), BasicAuthenticationFilter.class)
 			// Spring skips its CSRF check for cookie-authenticated requests. This filter closes that gap.
-			.addFilterBefore(new CsrfEnforcementFilter(csrfRepository, GITHUB_WEBHOOK), BearerTokenAuthenticationFilter.class)
+			.addFilterBefore(new CsrfEnforcementFilter(csrfRepository, GITHUB_WEBHOOK, "/api/ingest/v1/batches"), BearerTokenAuthenticationFilter.class)
 			.addFilterAfter(
 				new RateLimitFilter(redis, revocation, cookies, props.rateLimit().requestsPerMinute()),
 				BearerTokenAuthenticationFilter.class);
