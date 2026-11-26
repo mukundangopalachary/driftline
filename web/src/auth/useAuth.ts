@@ -40,3 +40,37 @@ export function useLogout() {
     },
   })
 }
+
+/** Sign out of every browser and device. */
+export function useLogoutEverywhere() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async () => {
+      const response = await apiFetch('/api/auth/logout-all', { method: 'POST' })
+      if (!response.ok) throw new Error(`Could not sign out everywhere (${response.status})`)
+    },
+    onSuccess: () => {
+      queryClient.clear()
+      queryClient.setQueryData(ME_KEY, null)
+    },
+  })
+}
+
+/** Deletes the account. `confirm` must be the user's GitHub login. */
+export function useDeleteAccount() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async (confirm: string) => {
+      const response = await apiFetch('/api/auth/account', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ confirm }),
+      })
+      if (!response.ok) throw new Error(response.status === 400 ? 'confirm' : 'failed')
+    },
+    onSuccess: () => {
+      queryClient.clear()
+      queryClient.setQueryData(ME_KEY, null)
+    },
+  })
+}

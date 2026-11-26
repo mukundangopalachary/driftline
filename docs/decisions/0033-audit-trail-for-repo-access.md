@@ -20,5 +20,5 @@
 ## Implemented (2026-11-24)
 
 - Migration V12 (`audit_events`, append-only trigger; the retention job sets `driftline.audit_maintenance` for its own transaction). `api/.../audit/AuditService` (allowlisted detail keys, hourly dedupe of `usage.viewed`). Hooks in `GithubInstallService`, `RepositoryService` (connect, remove and uninstall inside a transaction), webhook push. Scan service: `ScanStore.audit` from `ScanWorker` (`archive.downloaded` only for downloads from GitHub, `scan.finished`, `scan.failed`). `GET /api/projects/{p}/repositories/{r}/activity` and a "Show activity" list on the project page. Retention: 1 year in `ScanRetention`; `scan_data.purged` is written when the 30-day purge deletes rows.
-- **Not built:** the 30-day nulling of user and repository names after account deletion, because account deletion does not exist yet (plan TODO). Build it with that feature.
+- Built with account deletion (`0035`): the 30-day nulling of user and repository names runs in the daily job.
 - **Closed 2026-11-24:** `scan.finished` and `scan.failed` are now written in the same transaction as the scan result, so a scan never ends without its event. `archive.downloaded` has a test (`ScanWorkerTests.aDownloadFromGithubIsAuditedWithItsSize`, with a stand-in archive source for a repository that has an installation). Not yet rebuilt into the running Docker stack.

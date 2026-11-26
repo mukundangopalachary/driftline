@@ -13,8 +13,10 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
@@ -29,9 +31,12 @@ public class AuthController {
 	private final RevocationService revocation;
 	private final JwtDecoder jwtDecoder;
 	private final AuthCookies cookies;
+	private final com.driftline.api.user.AccountService accounts;
 
 	public AuthController(UserRepository users, AccessTokenService accessTokens, RefreshTokenService refreshTokens,
-			RevocationService revocation, JwtDecoder jwtDecoder, AuthCookies cookies) {
+			RevocationService revocation, JwtDecoder jwtDecoder, AuthCookies cookies,
+			com.driftline.api.user.AccountService accounts) {
+		this.accounts = accounts;
 		this.users = users;
 		this.accessTokens = accessTokens;
 		this.refreshTokens = refreshTokens;
@@ -93,6 +98,16 @@ public class AuthController {
 	@PostMapping("/logout-all")
 	public ResponseEntity<Void> logoutAll(Authentication authentication) {
 		revocation.revokeAllForUser(UUID.fromString(authentication.getName()));
+		return cleared();
+	}
+
+	public record DeleteAccountRequest(String confirm) {
+	}
+
+	/** Deletes the account and everything of the user's except the audit trail (decisions/0035). Clears the cookies. */
+	@DeleteMapping("/account")
+	public ResponseEntity<Void> deleteAccount(Authentication authentication, @RequestBody DeleteAccountRequest body) {
+		accounts.delete(UUID.fromString(authentication.getName()), body.confirm());
 		return cleared();
 	}
 

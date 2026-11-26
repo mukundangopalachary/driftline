@@ -1,5 +1,6 @@
 import { Link, Navigate, Outlet, Route, Routes } from 'react-router'
 import { useCurrentUser, useLogout } from './auth/useAuth.ts'
+import AccountPage from './pages/AccountPage.tsx'
 import AboutPage from './pages/AboutPage.tsx'
 import HomePage from './pages/HomePage.tsx'
 import HowItWorksPage from './pages/HowItWorksPage.tsx'
@@ -21,7 +22,9 @@ function UserMenu() {
   }
   return (
     <div className="flex items-center gap-3 text-sm">
-      <span className="text-slate-700">{user.githubLogin}</span>
+      <Link to="/account" className="text-slate-700 hover:underline">
+        {user.githubLogin}
+      </Link>
       <button
         type="button"
         onClick={() => logout.mutate()}
@@ -81,6 +84,7 @@ export default function App() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route element={<RequireLogin />}>
+            <Route path="/account" element={<AccountPage />} />
             <Route path="/projects" element={<ProjectsPage />} />
             <Route path="/projects/:projectId" element={<ProjectPage />} />
           </Route>
