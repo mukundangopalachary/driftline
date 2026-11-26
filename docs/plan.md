@@ -261,7 +261,7 @@ Stages 0 and 1 can overlap. Stage 6 is deliberately late and optional until user
 
 - ~~Collector-to-Java handoff method~~ decided, `decisions/0019`
 - Matcher and notifier placement
-- Scan worker safety limits and idempotency
+- ~~Scan worker safety limits and idempotency~~ limits and idempotency per `0026` (tested); container hardening added 2026-11-26: read-only root, memory-backed `/tmp` and `/work`, all capabilities dropped, no-new-privileges, 2 GB memory and 512 process limits. Service starts under it; a real scan under it is **unverified** (drills need the papermark repo in the dev DB)
 - RabbitMQ consumer timeout and heartbeat for long scans
 - Runtime collection method
 - First scan language
