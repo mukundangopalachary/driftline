@@ -274,7 +274,7 @@ Auth leftovers from Stage 1. Details in `decisions/0009-jwt-sessions.md`. The ow
 
 - **14-day inactivity rule.** Owner deferred it to near the end of the project. Includes the definition of a "visit" and daily activity tracking.
 - ~~**Account deletion.**~~ Built, `decisions/0035`. Endpoint and a confirm step in the UI. The database already cascades to tokens and projects, and the revoke-all call exists. Overlaps with the Stage 5 retention and deletion policy.
-- **Manual revoke tool.** Lets the operator sign out one user whose account may be compromised. No admin role exists, so the form (script, command, or screen) is undecided.
+- ~~**Manual revoke tool.**~~ Built as `scripts/revoke-user.sh LOGIN` (Claude's choice, no admin role or screen; owner can change). Sets the Redis access-token cutoff and deletes the user's refresh tokens. Not audited, and it only reaches the Compose stack it runs against.
 - ~~**Purge expired refresh tokens.**~~ Built (daily job), `decisions/0035`. Old rows stay in Postgres until the user logs out. Needs a scheduled cleanup.
 - ~~**Rate limits on unauthenticated endpoints.**~~ Built 2026-11-24 (`AuthRateLimitFilter`): per client IP, 30 a minute (`driftline.rate-limit.auth-requests-per-minute`) on OAuth login and callback, refresh and logout; 429 with `Retry-After`. Claude's choices, owner can change: the IP comes from Nginx's `X-Real-IP`, so the API must only be reachable through Nginx (as in Compose); Redis down means 503. Account lockout and per-account limits are not built.
 
